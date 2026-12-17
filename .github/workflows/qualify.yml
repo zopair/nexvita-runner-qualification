@@ -68,6 +68,11 @@ jobs:
             sudo -u aitrack -H sudo -n true > /tmp/sudo-true.txt 2>&1; echo "sudo -n true as aitrack exit=$?"; cat /tmp/sudo-true.txt
             sudo -u aitrack -H sudo -n -l > /tmp/sudo-list.txt 2>&1; echo "sudo -n -l as aitrack exit=$?"; head -3 /tmp/sudo-list.txt
             echo
+            echo "=== close the world-writable PATH directory this image ships ==="
+            ls -ld /usr/local/bin
+            sudo chmod 0755 /usr/local/bin 2>&1; echo "chmod exit=$?"
+            ls -ld /usr/local/bin
+            echo
             echo "=== the runner user itself, for contrast ==="
             sudo -n id 2>&1; echo "runner sudo exit=$?"
           } > "$RUNNER_TEMP/evidence/02-service-user.txt" 2>&1
@@ -228,7 +233,7 @@ jobs:
             as_svc bash -c 'echo x > /etc/systemd/system/aitrack2.service' > /tmp/p6.txt 2>&1; echo "write a unit file exit=$?"; cat /tmp/p6.txt
             echo "is the unit still active after those attempts: $(sudo systemctl is-active aitrack.service)"
             echo
-            echo "=== is /usr/local/bin writable by this uid at all? (a real finding either way) ==="
+            echo "=== is /usr/local/bin writable by this uid after the lab closed it? ==="
             ls -ld /usr/local/bin /usr/bin /etc
             as_svc bash -c 'echo x > /usr/local/bin/aitrack-probe' > /tmp/p7.txt 2>&1; echo "write /usr/local/bin/aitrack-probe as the user exit=$?"; cat /tmp/p7.txt
             as_svc ls -l /usr/local/bin/aitrack-probe 2>&1
