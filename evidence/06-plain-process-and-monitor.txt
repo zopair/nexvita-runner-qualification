@@ -1,44 +1,48 @@
+port 8000 listeners before start: 0
 === start service as a plain background process ===
-uvicorn pid=2566
+uvicorn pid=2385
 healthy after 2s
+process alive after start: yes
 === /health response (plain process) ===
 {"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
 http_code=200
+=== listener owner ===
+LISTEN 0      2048       127.0.0.1:8000      0.0.0.0:*    users:(("uvicorn",pid=2385,fd=12))
 === one real POST /rag ===
-{"query":"What is the standard warranty period?","answer":"The standard warranty period is 24 months from the delivery date for the Atlas AH-100. [1] The Atlas AH-200 Pro carries an extended warranty period of 36 months. [1] The warranty covers manufacturing defects and failed components. [1]","citations":[{"number":1,"doc_id":"02_warranty_policy","title":"Warranty policy","score":7.810941},{"number":2,"doc_id":"07_shipping_returns","title":"Shipping and returns","score":2.044399},{"number":3,"doc_id":"04_support_sla","title":"Support service levels","score":1.588436},{"number":4,"doc_id":"07_shipping_returns","title":"Shipping and returns","score":1.337083}],"retrieved":4,"quarantined":[],"blocked":false,"reasons":[],"redactions":[],"mode":"offline","invalid_citations":[]}
-http_code=200
+{"query":"What is the standard warranty period?","answer":"The standard warranty period is 24 months from the delivery date for the Atlas AH-100. [1] The Atlas AH-200 Pro carries an extended warranty period of 36 months. [1] The warranty covers manufacturing defects and failed components. [1]","citations":[{"number":1,"doc_id":"02_warranty_policy","title":"Warranty policy","score":7.810941},{"number":2,"doc_id":"07_shipping_returns","title":"Shipping and returns","score":2.044399},{"number":3,"doc_id":"04_support_sla","title":"Support service levels","score":1.588436},{"number":4,"doc_id":"07_
+=== service log tail ===
+INFO:     127.0.0.1:57648 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57650 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57652 - "POST /rag HTTP/1.1" 200 OK
 
-=== process ===
-    PID    PPID USER         ELAPSED COMMAND
-
-=== independent monitor running; service will be stopped then restarted ===
---- kill service pid 2566 at 08:55:38Z ---
-/home/runner/work/_temp/f5edbf9a-4c38-4e59-baae-ef797cf46027.sh: line 48: kill: (2566) - No such process
-kill exit=1
---- restart service at 08:55:48Z ---
-second uvicorn pid=2666
+=== independent monitor: run, kill the service, restart it ===
+--- kill service pid 2385 at 08:57:50Z ---
+kill exit=0
+port 8000 listeners after kill: 0
+--- restart service at 08:58:00Z ---
+second uvicorn pid=2486
 
 === monitor log ===
-08:55:30Z check=1 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:55:32Z check=2 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:55:34Z check=3 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:55:36Z check=4 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:55:38Z check=5 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:55:40Z check=6 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:55:42Z check=7 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:55:44Z check=8 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:55:46Z check=9 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:55:48Z check=10 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:55:50Z check=11 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:55:52Z check=12 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:55:54Z check=13 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:55:56Z check=14 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:55:58Z check=15 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:56:00Z check=16 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:56:02Z check=17 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-08:56:04Z check=18 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
-=== service log tail ===
-INFO:     Application startup complete.
-ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8000): address already in use
-INFO:     Waiting for application shutdown.
-INFO:     Application shutdown complete.
+08:57:42Z check=1 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:57:44Z check=2 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:57:46Z check=3 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:57:48Z check=4 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:57:50Z check=5 http=000 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:57:52Z check=6 http=000 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:57:54Z check=7 http=000 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:57:56Z check=8 http=000 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:57:58Z check=9 http=000 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:58:00Z check=10 http=000 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:58:02Z check=11 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:58:04Z check=12 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:58:06Z check=13 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:58:08Z check=14 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:58:10Z check=15 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:58:12Z check=16 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:58:14Z check=17 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:58:16Z check=18 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:58:18Z check=19 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+08:58:20Z check=20 http=200 body={"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+=== second service log tail ===
+INFO:     127.0.0.1:33196 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33202 - "GET /health HTTP/1.1" 200 OK

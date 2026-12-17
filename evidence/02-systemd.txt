@@ -34,25 +34,25 @@ exit=0
 === systemctl status dbus ===
 ● dbus.service - D-Bus System Message Bus
      Loaded: loaded (/usr/lib/systemd/system/dbus.service; static)
-     Active: active (running) since Thu 2026-12-17 08:55:15 UTC; 6s ago
- Invocation: 65dced23fadd4815b2d5d0e5d64a6454
+     Active: active (running) since Thu 2026-12-17 08:57:18 UTC; 11s ago
+ Invocation: 46cc45a629ca457786f1adb04226ca8b
 TriggeredBy: ● dbus.socket
        Docs: man:dbus-daemon(1)
-   Main PID: 1100 (dbus-daemon)
-      Tasks: 1 (limit: 17432)
+   Main PID: 897 (dbus-daemon)
+      Tasks: 1 (limit: 17436)
 exit=0
 
 === system bus socket ===
-srw-rw-rw- 1 root root 0 Dec 17 08:55 /run/dbus/system_bus_socket
+srw-rw-rw- 1 root root 0 Dec 17 08:57 /run/dbus/system_bus_socket
 === busctl list ===
 NAME                           PID PROCESS         USER            CONNECTION    UNIT                         SESSION DESCRIPTION
-:1.0                           225 systemd-resolve systemd-resolve :1.0          systemd-resolved.service     -       -
-:1.1                           806 systemd-network systemd-network :1.1          systemd-networkd.service     -       -
-:1.10                         1347 systemd         runner          :1.10         user@1001.service            -       -
-:1.11                         1136 snapd           root            :1.11         snapd.service                -       -
+:1.0                           999 udisksd         root            :1.0          udisks2.service              -       -
+:1.1                           721 systemd-network systemd-network :1.1          systemd-networkd.service     -       -
+:1.10                         1216 ModemManager    root            :1.10         ModemManager.service         -       -
+:1.12                         1362 systemd-timedat root            :1.12         systemd-timedated.service    -       -
 exit=0
 === dbus-send ping ===
-method return time=1797497721.665240 sender=org.freedesktop.DBus -> destination=:1.19 serial=3 reply_serial=2
+method return time=1797497850.155407 sender=org.freedesktop.DBus -> destination=:1.19 serial=3 reply_serial=2
    array [
       string "org.freedesktop.DBus"
       string "org.freedesktop.login1"
@@ -77,9 +77,9 @@ exit=0
       8       2 kworker/R-netns
       9       2 kworker/0:0-events
      10       2 kworker/0:0H-kblockd
-     11       2 kworker/0:1-rcu_gp
+     11       2 kworker/0:1-events
 === journalctl ===
-Dec 17 08:55:20 runnervm5g69j snapd[1136]: standby.go:101: standby conditions met, initiating standby...
-Dec 17 08:55:20 runnervm5g69j snapd[1136]: hookmgr.go:219: gracefully waiting for running hooks
-Dec 17 08:55:20 runnervm5g69j snapd[1136]: hookmgr.go:221: done waiting for running hooks
+Dec 17 08:57:28 runnervmee2he hosted-compute-agent[1768]: {"level":"INFO","ts":1797497848.0309052,"logger":"hosted-compute-agent","msg":"client metric","orchestration_id":"28dc0455-7fcb-4324-b99e-af76b5fa322d.qualify.__default","source_correlation_id":"e3533522-623e-1b0f-fb24-f18328802101","traceparent":"00-02d2152513bc3a7c086fbdc11fe2e70d-60bead52e0c44d30-01","metric_name":"hca.phase.duration","metric_value":1962,"metric_type":"distribution_ms","phase":"job_start","runner_source":"n/a"}
+Dec 17 08:57:28 runnervmee2he hosted-compute-agent[1768]: {"level":"INFO","ts":1797497848.0309463,"logger":"hosted-compute-agent","msg":"client metric","orchestration_id":"28dc0455-7fcb-4324-b99e-af76b5fa322d.qualify.__default","source_correlation_id":"e3533522-623e-1b0f-fb24-f18328802101","traceparent":"00-02d2152513bc3a7c086fbdc11fe2e70d-60bead52e0c44d30-01","metric_name":"hca.phase.duration","metric_value":5927,"metric_type":"distribution_ms","phase":"overall","runner_source":"n/a"}
+Dec 17 08:57:28 runnervmee2he hosted-compute-agent[1768]: {"level":"INFO","ts":1797497848.030993,"logger":"hosted-compute-agent","msg":"Parsed job started message","orchestration_id":"28dc0455-7fcb-4324-b99e-af76b5fa322d.qualify.__default","source_correlation_id":"e3533522-623e-1b0f-fb24-f18328802101","traceparent":"00-02d2152513bc3a7c086fbdc11fe2e70d-60bead52e0c44d30-01","jobName":"hosted-ubuntu-host-qualification"}
 exit=0

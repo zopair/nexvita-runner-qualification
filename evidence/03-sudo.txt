@@ -4,7 +4,7 @@ exit=0
 uid=0(root) gid=0(root) groups=0(root)
 exit=0
 === sudo -n -l ===
-User runner may run the following commands on runnervm5g69j:
+User runner may run the following commands on runnervmee2he:
     (ALL) NOPASSWD: ALL
 exit=0
 === write outside home ===
@@ -15,5 +15,5 @@ exit=5
 === copy a unit into /etc/systemd/system ===
 exit=0
 === apt available as root ===
-apt 3.2.1 (amd64)
+apt 3.2.2 (amd64)
 exit=0

@@ -8,21 +8,38 @@ exit=0
 === systemctl is-active ===
 active
 exit=0
+=== wait up to 30s for /health through the unit ===
+healthy after 2s
+=== /health response through the systemd unit ===
+{"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
+http_code=200
+=== listener owner ===
+LISTEN 0      2048       127.0.0.1:8000      0.0.0.0:*    users:(("uvicorn",pid=2337,fd=12))                     
 === systemctl status ===
 ● aitrack.service - aitrack FastAPI service (qualification)
      Loaded: loaded (/etc/systemd/system/aitrack.service; disabled; preset: enabled)
-     Active: active (running) since Thu 2026-12-17 08:55:29 UTC; 27ms ago
- Invocation: 183cfe946c184b7fa6efef34d46ab396
-   Main PID: 2552 (uvicorn)
-      Tasks: 1 (limit: 17432)
-     Memory: 4.9M (peak: 4.9M)
-        CPU: 21ms
+     Active: active (running) since Thu 2026-12-17 08:57:39 UTC; 1s ago
+ Invocation: 4a2494e48f994249bb48bfa7bc4ffea9
+   Main PID: 2337 (uvicorn)
+      Tasks: 6 (limit: 17436)
+     Memory: 39.6M (peak: 39.8M)
+        CPU: 295ms
      CGroup: /system.slice/aitrack.service
-             └─2552 /home/runner/work/nexvita-runner-qualification/nexvita-runner-qualification/venv/bin/python3 /home/runner/work/nexvita-runner-qualification/nexvita-runner-qualification/venv/bin/uvicorn aitrack.service:app --host 127.0.0.1 --port 8000
+             └─2337 /home/runner/work/nexvita-runner-qualification/nexvita-runner-qualification/venv/bin/python3 /home/runner/work/nexvita-runner-qualification/nexvita-runner-qualification/venv/bin/uvicorn aitrack.service:app --host 127.0.0.1 --port 8000
 
-Dec 17 08:55:29 runnervm5g69j systemd[1]: Started aitrack.service - aitrack FastAPI service (qualification).
-=== curl /health through the unit ===
-curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Could not connect to server
+Dec 17 08:57:39 runnervmee2he systemd[1]: Started aitrack.service - aitrack FastAPI service (qualification).
+Dec 17 08:57:39 runnervmee2he uvicorn[2337]: INFO:     Started server process [2337]
+Dec 17 08:57:39 runnervmee2he uvicorn[2337]: INFO:     Waiting for application startup.
+=== journalctl -u aitrack.service ===
+Dec 17 08:57:39 runnervmee2he uvicorn[2337]: INFO:     Started server process [2337]
+Dec 17 08:57:39 runnervmee2he uvicorn[2337]: INFO:     Waiting for application startup.
+Dec 17 08:57:39 runnervmee2he uvicorn[2337]: INFO:     Application startup complete.
+Dec 17 08:57:39 runnervmee2he uvicorn[2337]: INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+Dec 17 08:57:40 runnervmee2he uvicorn[2337]: INFO:     127.0.0.1:35406 - "GET /health HTTP/1.1" 200 OK
+Dec 17 08:57:40 runnervmee2he uvicorn[2337]: INFO:     127.0.0.1:35412 - "GET /health HTTP/1.1" 200 OK
 
-http_code=000
-exit=7
+=== stop the unit so the next step has a free port ===
+stop exit=0
+inactive
+is-active exit=3
+port 8000 after stop: 0
