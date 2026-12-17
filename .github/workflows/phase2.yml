@@ -56,6 +56,11 @@ jobs:
             echo "groups: $(groups nexvita 2>&1)"
             echo "=== can the lab user use sudo? (expected: no) ==="
             sudo -u nexvita -H sudo -n true 2>&1; echo "sudo -n true as nexvita exit=$?"
+            echo
+            echo "=== close the world-writable PATH directory this image ships ==="
+            ls -ld /usr/local/bin
+            sudo chmod 0755 /usr/local/bin 2>&1; echo "chmod exit=$?"
+            ls -ld /usr/local/bin
           } > "$RUNNER_TEMP/evidence/02-lab-user.txt" 2>&1
           cat "$RUNNER_TEMP/evidence/02-lab-user.txt"
 
