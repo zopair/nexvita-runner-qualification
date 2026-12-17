@@ -1,4 +1,4 @@
-run_id=50018453773 job=persistence date_utc=2026-12-17T09:16:15Z
+run_id=50019169645 job=persistence date_utc=2026-12-17T09:20:30Z
 this job's hostname: runnervm5g69j
 (hostnames come from a recycled pool, so the same name does not mean the same VM;
  the separation proof is the job identity and the absence of every artefact below)

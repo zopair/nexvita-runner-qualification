@@ -1,14 +1,14 @@
-=== the service process environment (from /proc/2445/environ, read as aitrack) ===
+=== the service process environment (from /proc/2473/environ, read as aitrack) ===
 HOME=/home/aitrack
-INVOCATION_ID=f51051ce83b540ac9abfa8eb986a6373
-JOURNAL_STREAM=10:17353
+INVOCATION_ID=ff5d62e06cd6489a8fffb13f0dfd766a
+JOURNAL_STREAM=10:16846
 LANG=C.UTF-8
 LOGNAME=aitrack
 MEMORY_PRESSURE_WATCH=/sys/fs/cgroup/system.slice/aitrack.service/memory.pressure
 MEMORY_PRESSURE_WRITE=c29tZSAyMDAwMDAgMjAwMDAwMAA=
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin
 SGX_AESM_ADDR=1
-SYSTEMD_EXEC_PID=2445
+SYSTEMD_EXEC_PID=2473
 USER=aitrack
 
 token-shaped entries in the service environment: 0
@@ -120,12 +120,13 @@ write a unit file exit=1
 bash: line 1: /etc/systemd/system/aitrack2.service: Permission denied
 is the unit still active after those attempts: active
 
-=== is /usr/local/bin writable by this uid at all? (a real finding either way) ===
-drwxr-xr-x 136 root root 12288 Dec 17 09:15 /etc
+=== is /usr/local/bin writable by this uid after the lab closed it? ===
+drwxr-xr-x 136 root root 12288 Dec 17 09:19 /etc
 drwxr-xr-x   2 root root 69632 Nov 29 21:44 /usr/bin
-drwxrwxrwx   2 root root  4096 Nov 29 21:50 /usr/local/bin
-write /usr/local/bin/aitrack-probe as the user exit=0
--rw-r--r-- 1 aitrack aitrack 2 Dec 17 09:16 /usr/local/bin/aitrack-probe
+drwxr-xr-x   2 root root  4096 Nov 29 21:50 /usr/local/bin
+write /usr/local/bin/aitrack-probe as the user exit=1
+bash: line 1: /usr/local/bin/aitrack-probe: Permission denied
+ls: cannot access '/usr/local/bin/aitrack-probe': No such file or directory
 
 === the service process's own mount namespace: is /usr read-only there? ===
 read-only mounts visible to the service process: 8

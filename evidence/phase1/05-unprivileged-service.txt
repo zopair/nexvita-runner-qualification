@@ -25,14 +25,14 @@ start exit=0
 is-active: active exit=0
 
 === who owns the process ===
-MainPID: 2445
+MainPID: 2473
 User=aitrack
 Group=aitrack
 PrivateTmp=yes
 ProtectSystem=strict
 NoNewPrivileges=yes
     PID USER     GROUP    COMMAND
-   2445 aitrack  aitrack  /srv/lab/venv/bin/python3 /srv/lab/venv/bin/uvicorn aitrack.service:app --host 127.0.0.1 --port 8000
+   2473 aitrack  aitrack  /srv/lab/venv/bin/python3 /srv/lab/venv/bin/uvicorn aitrack.service:app --host 127.0.0.1 --port 8000
 Uid:	1002	1002	1002	1002
 Gid:	1002	1002	1002	1002
 Groups:	1002 
@@ -43,27 +43,27 @@ healthy after 2s
 {"status":"ok","version":"1.0.0","retriever":"bm25","chunks":16,"llm":"extractive-offline-v1","llm_mode":"offline"}
 http_code=200
 === listener owner ===
-LISTEN 0      2048       127.0.0.1:8000      0.0.0.0:*    users:(("uvicorn",pid=2445,fd=12))                     
+LISTEN 0      2048       127.0.0.1:8000      0.0.0.0:*    users:(("uvicorn",pid=2473,fd=12))                     
 
 === systemctl status ===
 ● aitrack.service - aitrack FastAPI service (qualification, unprivileged)
      Loaded: loaded (/etc/systemd/system/aitrack.service; disabled; preset: enabled)
-     Active: active (running) since Thu 2026-12-17 09:16:05 UTC; 1s ago
- Invocation: f51051ce83b540ac9abfa8eb986a6373
-   Main PID: 2445 (uvicorn)
+     Active: active (running) since Thu 2026-12-17 09:20:20 UTC; 1s ago
+ Invocation: ff5d62e06cd6489a8fffb13f0dfd766a
+   Main PID: 2473 (uvicorn)
       Tasks: 6 (limit: 17436)
      Memory: 39.9M (peak: 39.9M)
-        CPU: 376ms
+        CPU: 373ms
      CGroup: /system.slice/aitrack.service
-             └─2445 /srv/lab/venv/bin/python3 /srv/lab/venv/bin/uvicorn aitrack.service:app --host 127.0.0.1 --port 8000
+             └─2473 /srv/lab/venv/bin/python3 /srv/lab/venv/bin/uvicorn aitrack.service:app --host 127.0.0.1 --port 8000
 
-Dec 17 09:16:05 runnervm5g69j systemd[1]: Started aitrack.service - aitrack FastAPI service (qualification, unprivileged).
-Dec 17 09:16:05 runnervm5g69j uvicorn[2445]: INFO:     Started server process [2445]
-Dec 17 09:16:05 runnervm5g69j uvicorn[2445]: INFO:     Waiting for application startup.
+Dec 17 09:20:20 runnervm5g69j systemd[1]: Started aitrack.service - aitrack FastAPI service (qualification, unprivileged).
+Dec 17 09:20:20 runnervm5g69j uvicorn[2473]: INFO:     Started server process [2473]
+Dec 17 09:20:20 runnervm5g69j uvicorn[2473]: INFO:     Waiting for application startup.
 === journalctl -u aitrack.service ===
-Dec 17 09:16:05 runnervm5g69j uvicorn[2445]: INFO:     Started server process [2445]
-Dec 17 09:16:05 runnervm5g69j uvicorn[2445]: INFO:     Waiting for application startup.
-Dec 17 09:16:05 runnervm5g69j uvicorn[2445]: INFO:     Application startup complete.
-Dec 17 09:16:05 runnervm5g69j uvicorn[2445]: INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-Dec 17 09:16:06 runnervm5g69j uvicorn[2445]: INFO:     127.0.0.1:54984 - "GET /health HTTP/1.1" 200 OK
-Dec 17 09:16:06 runnervm5g69j uvicorn[2445]: INFO:     127.0.0.1:54998 - "GET /health HTTP/1.1" 200 OK
+Dec 17 09:20:20 runnervm5g69j uvicorn[2473]: INFO:     Started server process [2473]
+Dec 17 09:20:20 runnervm5g69j uvicorn[2473]: INFO:     Waiting for application startup.
+Dec 17 09:20:20 runnervm5g69j uvicorn[2473]: INFO:     Application startup complete.
+Dec 17 09:20:20 runnervm5g69j uvicorn[2473]: INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+Dec 17 09:20:21 runnervm5g69j uvicorn[2473]: INFO:     127.0.0.1:42036 - "GET /health HTTP/1.1" 200 OK
+Dec 17 09:20:21 runnervm5g69j uvicorn[2473]: INFO:     127.0.0.1:42048 - "GET /health HTTP/1.1" 200 OK
