@@ -1,0 +1,52 @@
+=== cpu ===
+4
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+CPU(s) scaling MHz:                      135%
+=== memory ===
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       909Mi        14Gi        46Mi       866Mi        14Gi
+Swap:          3.0Gi          0B       3.0Gi
+=== disk ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   58G   87G  40% /
+/dev/root       145G   58G   87G  40% /
+=== ulimits ===
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) unlimited
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 58109
+max locked memory           (kbytes, -l) 8192
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 65536
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 16384
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) 58109
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited
+=== load ===
+0.61 0.18 0.06 1/266 2746
+=== docker ===
+/usr/bin/docker
+srw-rw---- 1 root docker 0 Dec 17 08:55 /var/run/docker.sock
+=== outbound network ===
+api.github.com http=200
+=== listening ports ===
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*   
+LISTEN 0      2048       127.0.0.1:8000      0.0.0.0:*   
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*   
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*   
+LISTEN 0      4096            [::]:22           [::]:*   
+=== runner identity ===
+RUNNER_NAME=GitHub Actions 1000013183 RUNNER_OS=Linux RUNNER_ARCH=X64 RUNNER_ENVIRONMENT=github-hosted
+ImageOS=ubuntu26 ImageVersion=20261129.15.1
+GITHUB_WORKFLOW=runner-qualification GITHUB_RUN_ID=50014914422 GITHUB_RUN_ATTEMPT=1

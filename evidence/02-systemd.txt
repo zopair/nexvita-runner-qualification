@@ -1,0 +1,85 @@
+=== command -v systemctl ===
+/usr/bin/systemctl
+=== systemctl --version ===
+systemd 259 (259.9-0ubuntu0.1)
++PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE
+
+=== systemctl is-system-running ===
+starting
+exit=1
+
+=== systemctl list-units --type=service ===
+  UNIT                                                        LOAD   ACTIVE   SUB     JOB   DESCRIPTION
+  apparmor.service                                            loaded active   exited        Load AppArmor profiles
+  blk-availability.service                                    loaded active   exited        Availability of block devices
+  chrony.service                                              loaded active   running       chrony, an NTP client/server
+  cloud-config.service                                        loaded active   exited        Cloud-init: Config Stage
+  cloud-final.service                                         loaded active   exited        Cloud-init: Final Stage
+  cloud-init-local.service                                    loaded active   exited        Cloud-init: Local Stage (pre-network)
+  cloud-init-network.service                                  loaded active   exited        Cloud-init: Network Stage
+  console-setup.service                                       loaded active   exited        Set console font and keymap
+  containerd.service                                          loaded active   running       containerd container runtime
+  cron.service                                                loaded active   running       Regular background program processing daemon
+  dbus.service                                                loaded active   running       D-Bus System Message Bus
+  docker.service                                              loaded active   running       Docker Application Container Engine
+  dracut-shutdown.service                                     loaded active   exited        Restore /run/initramfs on shutdown
+  finalrd.service                                             loaded active   exited        Create final runtime dir for shutdown pivot root
+  getty@tty1.service                                          loaded active   running       Getty on tty1
+  hosted-compute-agent.service                                loaded active   running       Job that runs the Hosted Compute Agent
+  hv-kvp-daemon.service                                       loaded active   running       Hyper-V KVP Protocol Daemon
+  keyboard-setup.service                                      loaded active   exited        Set the console keyboard layout
+  kmod-static-nodes.service                                   loaded active   exited        Create List of Static Device Nodes
+exit=0
+
+=== systemctl status dbus ===
+● dbus.service - D-Bus System Message Bus
+     Loaded: loaded (/usr/lib/systemd/system/dbus.service; static)
+     Active: active (running) since Thu 2026-12-17 08:55:15 UTC; 6s ago
+ Invocation: 65dced23fadd4815b2d5d0e5d64a6454
+TriggeredBy: ● dbus.socket
+       Docs: man:dbus-daemon(1)
+   Main PID: 1100 (dbus-daemon)
+      Tasks: 1 (limit: 17432)
+exit=0
+
+=== system bus socket ===
+srw-rw-rw- 1 root root 0 Dec 17 08:55 /run/dbus/system_bus_socket
+=== busctl list ===
+NAME                           PID PROCESS         USER            CONNECTION    UNIT                         SESSION DESCRIPTION
+:1.0                           225 systemd-resolve systemd-resolve :1.0          systemd-resolved.service     -       -
+:1.1                           806 systemd-network systemd-network :1.1          systemd-networkd.service     -       -
+:1.10                         1347 systemd         runner          :1.10         user@1001.service            -       -
+:1.11                         1136 snapd           root            :1.11         snapd.service                -       -
+exit=0
+=== dbus-send ping ===
+method return time=1797497721.665240 sender=org.freedesktop.DBus -> destination=:1.19 serial=3 reply_serial=2
+   array [
+      string "org.freedesktop.DBus"
+      string "org.freedesktop.login1"
+exit=0
+
+=== systemctl --user is-system-running ===
+running
+exit=0
+
+=== ps -p 1 ===
+    PID    PPID USER     COMMAND         COMMAND
+      1       0 root     systemd         /sbin/init
+=== process table head ===
+    PID    PPID COMMAND
+      1       0 systemd
+      2       0 kthreadd
+      3       2 pool_workqueue_release
+      4       2 kworker/R-rcu_gp
+      5       2 kworker/R-sync_wq
+      6       2 kworker/R-kvfree_rcu_reclaim
+      7       2 kworker/R-slub_flushwq
+      8       2 kworker/R-netns
+      9       2 kworker/0:0-events
+     10       2 kworker/0:0H-kblockd
+     11       2 kworker/0:1-rcu_gp
+=== journalctl ===
+Dec 17 08:55:20 runnervm5g69j snapd[1136]: standby.go:101: standby conditions met, initiating standby...
+Dec 17 08:55:20 runnervm5g69j snapd[1136]: hookmgr.go:219: gracefully waiting for running hooks
+Dec 17 08:55:20 runnervm5g69j snapd[1136]: hookmgr.go:221: done waiting for running hooks
+exit=0

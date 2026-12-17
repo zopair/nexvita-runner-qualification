@@ -1,0 +1,19 @@
+=== sudo -n true ===
+exit=0
+=== sudo -n id ===
+uid=0(root) gid=0(root) groups=0(root)
+exit=0
+=== sudo -n -l ===
+User runner may run the following commands on runnervm5g69j:
+    (ALL) NOPASSWD: ALL
+exit=0
+=== write outside home ===
+exit=0
+=== systemctl start via sudo ===
+Failed to start definitely-not-a-unit.service: Unit definitely-not-a-unit.service not found.
+exit=5
+=== copy a unit into /etc/systemd/system ===
+exit=0
+=== apt available as root ===
+apt 3.2.1 (amd64)
+exit=0

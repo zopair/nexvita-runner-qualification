@@ -1,0 +1,112 @@
+run_id=50014914422 attempt=1 job=qualify
+date_utc=2026-12-17T08:55:21Z
+
+=== uname -a ===
+Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+=== os-release ===
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+=== identity ===
+uid=1001(runner) gid=1001(runner) groups=1001(runner),4(adm),100(users),112(docker),999(systemd-journal)
+whoami: runner
+home: /home/runner
+hostname: runnervm5g69j
+hostname_file: runnervm5g69j
+uptime: up 0 minutes
+
+=== /proc/1/comm ===
+systemd
+=== /proc/1/cmdline ===
+/sbin/init 
+=== /proc/1/exe ===
+ls: cannot open file '/proc/1/exe': Permission denied
+lrwxrwxrwx 1 root root 0 Dec 17 08:55 /proc/1/exe
+=== /proc/1/status (head) ===
+Name:	systemd
+Umask:	0000
+State:	S (sleeping)
+Tgid:	1
+Ngid:	0
+Pid:	1
+PPid:	0
+TracerPid:	0
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+FDSize:	512
+Groups:	 
+=== /proc/1/cgroup ===
+0::/init.scope
+=== /proc/self/cgroup ===
+0::/system.slice/hosted-compute-agent.service
+=== /proc/self/mountinfo (first 8) ===
+28 1 8:1 / / rw,relatime shared:1 - ext4 /dev/root rw,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback
+29 28 0:7 / /dev rw,nosuid,noexec,relatime shared:2 - devtmpfs devtmpfs rw,size=7429960k,nr_inodes=1857490,mode=755,inode64
+30 28 0:25 / /proc rw,nosuid,nodev,noexec,relatime shared:5 - proc proc rw
+31 28 0:26 / /sys rw,nosuid,nodev,noexec,relatime shared:6 - sysfs sysfs rw
+32 31 0:8 / /sys/kernel/security rw,nosuid,nodev,noexec,relatime shared:7 - securityfs securityfs rw
+33 29 0:27 / /dev/shm rw,nosuid,nodev shared:3 - tmpfs tmpfs rw,inode64,usrquota
+34 29 0:28 / /dev/pts rw,nosuid,noexec,relatime shared:4 - devpts devpts rw,gid=5,mode=600,ptmxmode=000
+35 28 0:29 / /run rw,nosuid,nodev shared:12 - tmpfs tmpfs rw,size=3273124k,nr_inodes=819200,mode=755,inode64
+
+=== /.dockerenv ===
+ls: cannot access '/.dockerenv': No such file or directory
+=== /run/.containerenv ===
+ls: cannot access '/run/.containerenv': No such file or directory
+=== /run/systemd/system ===
+drwxr-xr-x 2 root root 40 Dec 17 08:55 /run/systemd/system
+
+=== dmi and hypervisor hints ===
+dmi/sys_vendor: Microsoft Corporation
+dmi/product_name: Virtual Machine
+dmi/product_version: Hyper-V UEFI Release v4.1
+dmi/board_vendor: Microsoft Corporation
+dmi/bios_vendor: Microsoft Corporation
+dmi/chassis_vendor: Microsoft Corporation
+cpu hypervisor flag: hypervisor
+=== lscpu extract ===
+Architecture:                            x86_64
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      134%
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch tpr_shadow ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves vnmi avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm arch_capabilities
+Virtualization:                          VT-x
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+NUMA node0 CPU(s):                       0-3
+=== systemd-detect-virt ===
+microsoft
+exit=0
+=== /proc/version ===
+Linux version 7.0.0-1020-azure (buildd@lcy02-amd64-082) (x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026
+=== mounts (first 12) ===
+/dev/sda1 on / type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+devtmpfs on /dev type devtmpfs (rw,nosuid,noexec,relatime,size=7429960k,nr_inodes=1857490,mode=755,inode64)
+proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
+sysfs on /sys type sysfs (rw,nosuid,nodev,noexec,relatime)
+securityfs on /sys/kernel/security type securityfs (rw,nosuid,nodev,noexec,relatime)
+tmpfs on /dev/shm type tmpfs (rw,nosuid,nodev,inode64,usrquota)
+devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=5,mode=600,ptmxmode=000)
+tmpfs on /run type tmpfs (rw,nosuid,nodev,size=3273124k,nr_inodes=819200,mode=755,inode64)
+cgroup2 on /sys/fs/cgroup type cgroup2 (rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot,memory_hugetlb_accounting)
+none on /sys/fs/pstore type pstore (rw,nosuid,nodev,noexec,relatime)
+efivarfs on /sys/firmware/efi/efivars type efivarfs (rw,nosuid,nodev,noexec,relatime)
+bpf on /sys/fs/bpf type bpf (rw,nosuid,nodev,noexec,relatime,mode=700)
+
+=== runner env ===
+CI=true
+GITHUB_ACTIONS=true
+GITHUB_WORKSPACE=/home/runner/work/nexvita-runner-qualification/nexvita-runner-qualification
+ImageOS=ubuntu26
+ImageVersion=20261129.15.1

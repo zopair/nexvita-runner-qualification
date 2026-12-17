@@ -1,0 +1,28 @@
+=== write unit file ===
+unit lines: 12
+cp exit=0
+=== systemctl daemon-reload ===
+exit=0
+=== systemctl start aitrack.service ===
+exit=0
+=== systemctl is-active ===
+active
+exit=0
+=== systemctl status ===
+● aitrack.service - aitrack FastAPI service (qualification)
+     Loaded: loaded (/etc/systemd/system/aitrack.service; disabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-17 08:55:29 UTC; 27ms ago
+ Invocation: 183cfe946c184b7fa6efef34d46ab396
+   Main PID: 2552 (uvicorn)
+      Tasks: 1 (limit: 17432)
+     Memory: 4.9M (peak: 4.9M)
+        CPU: 21ms
+     CGroup: /system.slice/aitrack.service
+             └─2552 /home/runner/work/nexvita-runner-qualification/nexvita-runner-qualification/venv/bin/python3 /home/runner/work/nexvita-runner-qualification/nexvita-runner-qualification/venv/bin/uvicorn aitrack.service:app --host 127.0.0.1 --port 8000
+
+Dec 17 08:55:29 runnervm5g69j systemd[1]: Started aitrack.service - aitrack FastAPI service (qualification).
+=== curl /health through the unit ===
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Could not connect to server
+
+http_code=000
+exit=7

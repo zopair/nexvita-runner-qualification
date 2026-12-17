@@ -1,0 +1,11 @@
+=== clone zopair/ai-engineering-track ===
+Cloning into 'service'...
+clone exit=0
+commit: 2293f2f0f6fa522a1959464a5d14b5b0ecd88e46
+2293f2f0f6fa522a1959464a5d14b5b0ecd88e46 2026-12-16 20:35:14 +0200 AI engineering track: offline RAG service, tool-calling agent with signed receipts, evals and guardrails
+=== venv ===
+venv exit=0
+pip exit=0
+python 3.14.4
+fastapi 0.168.1
+uvicorn 0.58.0
