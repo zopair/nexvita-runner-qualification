@@ -6,10 +6,10 @@ aitrack:x:1002:1002::/home/aitrack:/usr/sbin/nologin
 groups: aitrack : aitrack
 
 === can aitrack use sudo? (expected: no) ===
-sudo: I'm sorry aitrack. I'm afraid I can't do that
 sudo -n true as aitrack exit=1
+sudo: I'm sorry aitrack. I'm afraid I can't do that
+sudo -n -l as aitrack exit=1
 sudo: Sorry, user aitrack may not run sudo on runnervm5g69j.
-sudo -n -l as aitrack exit=0
 
 === the runner user itself, for contrast ===
 uid=0(root) gid=0(root) groups=0(root)

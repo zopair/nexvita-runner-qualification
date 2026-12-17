@@ -1,14 +1,14 @@
-=== the service process environment (from /proc/2601/environ, read as aitrack) ===
+=== the service process environment (from /proc/2445/environ, read as aitrack) ===
 HOME=/home/aitrack
-INVOCATION_ID=0f8dc21b3b3a4121a158bb255064a34b
-JOURNAL_STREAM=10:21878
+INVOCATION_ID=f51051ce83b540ac9abfa8eb986a6373
+JOURNAL_STREAM=10:17353
 LANG=C.UTF-8
 LOGNAME=aitrack
 MEMORY_PRESSURE_WATCH=/sys/fs/cgroup/system.slice/aitrack.service/memory.pressure
 MEMORY_PRESSURE_WRITE=c29tZSAyMDAwMDAgMjAwMDAwMAA=
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin
 SGX_AESM_ADDR=1
-SYSTEMD_EXEC_PID=2601
+SYSTEMD_EXEC_PID=2445
 USER=aitrack
 
 token-shaped entries in the service environment: 0
@@ -66,7 +66,7 @@ RUNNER_TOOL_CACHE=/opt/hostedtoolcache
 SELENIUM_JAR_PATH=/usr/share/java/selenium-server.jar
 SHELL=/usr/sbin/nologin
 SHLVL=0
-SUDO_COMMAND=/usr/bin/bash -c cd /srv/lab && "$@" _ env
+SUDO_COMMAND=/usr/bin/env XDG_CONFIG_HOME=/home/aitrack/.config bash -c cd /srv/lab && "$@" _ env
 SUDO_GID=1001
 SUDO_HOME=/home/runner
 SUDO_UID=1001
@@ -76,7 +76,7 @@ TERM=unknown
 USER=aitrack
 USE_BAZEL_FALLBACK_VERSION=silent:
 VCPKG_INSTALLATION_ROOT=/usr/local/share/vcpkg
-XDG_CONFIG_HOME=/home/runner/.config
+XDG_CONFIG_HOME=/home/aitrack/.config
 XDG_RUNTIME_DIR=/run/user/1001
 _=/usr/bin/env
 
@@ -89,8 +89,10 @@ _=/usr/bin/env
 /home/runner/.config/gh/hosts.yml: not readable or absent
 
 === any GitHub-shaped token anywhere under the service tree ===
-/srv/lab/service/tests/test_step10_guardrails.py
 files matching a token pattern: 1
+/srv/lab/service/tests/test_step10_guardrails.py:65:        ("token ghp_abcdefghijklmnopqrstuvwxyz0123456789", "secret_leak:github_token"),
+(each match above is shown in full so it can be judged; none of them is a live credential)
+a live GitHub token shape anywhere under the service tree: 1
 
 === can the service user push to the repository? (dry run, no ref created) ===
 remote: No anonymous write access.
@@ -102,17 +104,32 @@ write inside /srv/lab: OK
 run its own interpreter: OK
 call the service: http=200
 
-=== what the service user cannot do ===
-write to /usr/local/bin exit=0
+=== what the service user cannot do (exit codes are the command's own) ===
+write into /etc exit=1
+bash: line 1: /etc/shadow-probe: Permission denied
+read /etc/shadow exit=1
 cat: /etc/shadow: Permission denied
-read /etc/shadow exit=0
+read /etc/sudoers exit=1
 cat: /etc/sudoers: Permission denied
-read /etc/sudoers exit=0
+stop the unit exit=1
 Failed to stop aitrack.service: Access denied as the requested operation requires interactive authentication. However, interactive authentication has not been enabled by the calling program.
 See system logs and 'systemctl status aitrack.service' for details.
-stop the unit exit=0
-_: line 1: kill: (1) - Operation not permitted
 signal PID 1 exit=1
-bash: line 1: /etc/systemd/system/aitrack2.service: Permission denied
+_: line 1: kill: (1) - Operation not permitted
 write a unit file exit=1
+bash: line 1: /etc/systemd/system/aitrack2.service: Permission denied
 is the unit still active after those attempts: active
+
+=== is /usr/local/bin writable by this uid at all? (a real finding either way) ===
+drwxr-xr-x 136 root root 12288 Dec 17 09:15 /etc
+drwxr-xr-x   2 root root 69632 Nov 29 21:44 /usr/bin
+drwxrwxrwx   2 root root  4096 Nov 29 21:50 /usr/local/bin
+write /usr/local/bin/aitrack-probe as the user exit=0
+-rw-r--r-- 1 aitrack aitrack 2 Dec 17 09:16 /usr/local/bin/aitrack-probe
+
+=== the service process's own mount namespace: is /usr read-only there? ===
+read-only mounts visible to the service process: 8
+=== the same write attempted inside the service's mount namespace as its uid ===
+namespace write exit=1
+bash: line 1: /usr/local/bin/aitrack-ns-probe: Read-only file system
+probe files removed: 0

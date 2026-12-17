@@ -1,11 +1,7 @@
 pinned commit: 2293f2f0f6fa522a1959464a5d14b5b0ecd88e46
 === clone as aitrack ===
-warning: unable to access '/home/runner/.config/git/ignore': Permission denied
-warning: unable to access '/home/runner/.config/git/attributes': Permission denied
 clone exit=0
 === check out the pinned commit (never a moving ref) ===
-warning: unable to access '/home/runner/.config/git/attributes': Permission denied
-warning: unable to access '/home/runner/.config/git/ignore': Permission denied
 checkout exit=0
 observed HEAD : 2293f2f0f6fa522a1959464a5d14b5b0ecd88e46
 expected pin  : 2293f2f0f6fa522a1959464a5d14b5b0ecd88e46

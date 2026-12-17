@@ -1,10 +1,10 @@
-run_id=50017457464 attempt=1 job=lab
-date_utc=2026-12-17T09:09:49Z
+run_id=50018453773 attempt=1 job=lab
+date_utc=2026-12-17T09:15:19Z
 hostname=runnervm5g69j
 runner user: uid=1001(runner) gid=1001(runner) groups=1001(runner),4(adm),100(users),112(docker),999(systemd-journal)
 
 === this job's declared permissions, read back from the running definition ===
-workflow bytes: 17952
+workflow bytes: 20308
 10:permissions: {}
 11-
 12-jobs:
@@ -15,15 +15,15 @@ workflow bytes: 17952
 19-      - name: 01 job identity and token inventory
 20-        run: |
 --
-257:    permissions: {}
-258-    steps:
-259-      - name: 08 check for state left behind by the lab job
-260-        run: |
+272:    permissions: {}
+273-    steps:
+274-      - name: 08 check for state left behind by the lab job
+275-        run: |
 --
-296:    permissions:
-297-      contents: write
-298-    steps:
-299-      - uses: actions/checkout@v4
+313:    permissions:
+314-      contents: write
+315-    steps:
+316-      - uses: actions/checkout@v4
 
 === token-shaped variables in the JOB environment ===
 token-shaped variable count: 0
@@ -48,5 +48,5 @@ ls: cannot access '/home/runner/.git-credentials': No such file or directory
 
 === repository checkout present in this job? ===
 total 8
-drwxr-xr-x 2 runner runner 4096 Dec 17 09:09 .
-drwxr-xr-x 3 runner runner 4096 Dec 17 09:09 ..
+drwxr-xr-x 2 runner runner 4096 Dec 17 09:15 .
+drwxr-xr-x 3 runner runner 4096 Dec 17 09:15 ..

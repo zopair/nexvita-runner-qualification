@@ -1,5 +1,7 @@
-run_id=50017457464 job=publish date_utc=2026-12-17T09:11:53Z
+run_id=50018453773 job=publish date_utc=2026-12-17T09:16:26Z
 this job's hostname: runnervm5g69j
+(hostnames come from a recycled pool; this job is separate because it is job publish
+ in run 50018453773, it holds the write credential, and every lab artefact is absent below)
 this job's declared permission: contents: write (this job only)
 
 === service user present here? (expected: absent) ===
@@ -17,17 +19,17 @@ no listener on 8000
 
 === what this job did: downloaded the lab artifacts and committed them ===
 total 48
-drwxr-xr-x 2 runner runner 4096 Dec 17 09:11 .
-drwxr-xr-x 3 runner runner 4096 Dec 17 09:11 ..
--rw-r--r-- 1 runner runner 1691 Dec 17 09:11 01-job-identity.txt
--rw-r--r-- 1 runner runner  567 Dec 17 09:11 02-service-user.txt
--rw-r--r-- 1 runner runner 1612 Dec 17 09:11 03-pinned-service.txt
--rw-r--r-- 1 runner runner  262 Dec 17 09:11 04-dependencies.txt
--rw-r--r-- 1 runner runner 2748 Dec 17 09:11 05-unprivileged-service.txt
--rw-r--r-- 1 runner runner 4673 Dec 17 09:11 06-service-boundary.txt
--rw-r--r-- 1 runner runner  105 Dec 17 09:11 07-cleanup.txt
--rw-r--r-- 1 runner runner  666 Dec 17 09:11 08-state-after-job.txt
--rw-r--r-- 1 runner runner  704 Dec 17 09:11 09-publish-job.txt
+drwxr-xr-x 2 runner runner 4096 Dec 17 09:16 .
+drwxr-xr-x 3 runner runner 4096 Dec 17 09:16 ..
+-rw-r--r-- 1 runner runner 1691 Dec 17 09:16 01-job-identity.txt
+-rw-r--r-- 1 runner runner  567 Dec 17 09:16 02-service-user.txt
+-rw-r--r-- 1 runner runner 1288 Dec 17 09:16 03-pinned-service.txt
+-rw-r--r-- 1 runner runner  262 Dec 17 09:16 04-dependencies.txt
+-rw-r--r-- 1 runner runner 2752 Dec 17 09:16 05-unprivileged-service.txt
+-rw-r--r-- 1 runner runner 5733 Dec 17 09:16 06-service-boundary.txt
+-rw-r--r-- 1 runner runner  105 Dec 17 09:16 07-cleanup.txt
+-rw-r--r-- 1 runner runner  831 Dec 17 09:16 08-state-after-job.txt
+-rw-r--r-- 1 runner runner  881 Dec 17 09:16 09-publish-job.txt
 === the credential this job holds (presence only, no value) ===
 http extraheader entries in this checkout: 1
 GITHUB_TOKEN length: 0
