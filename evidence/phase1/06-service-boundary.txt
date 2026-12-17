@@ -1,0 +1,118 @@
+=== the service process environment (from /proc/2601/environ, read as aitrack) ===
+HOME=/home/aitrack
+INVOCATION_ID=0f8dc21b3b3a4121a158bb255064a34b
+JOURNAL_STREAM=10:21878
+LANG=C.UTF-8
+LOGNAME=aitrack
+MEMORY_PRESSURE_WATCH=/sys/fs/cgroup/system.slice/aitrack.service/memory.pressure
+MEMORY_PRESSURE_WRITE=c29tZSAyMDAwMDAgMjAwMDAwMAA=
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin
+SGX_AESM_ADDR=1
+SYSTEMD_EXEC_PID=2601
+USER=aitrack
+
+token-shaped entries in the service environment: 0
+GITHUB_TOKEN in the service environment: 0
+ACTIONS_RUNTIME_TOKEN in the service environment: 0
+systemd Environment= for the unit: []
+
+=== the service user's own shell environment ===
+ACCEPT_EULA=Y
+ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE=/opt/actionarchivecache
+AGENT_TOOLSDIRECTORY=/opt/hostedtoolcache
+ANDROID_HOME=/usr/local/lib/android/sdk
+ANDROID_NDK=/usr/local/lib/android/sdk/ndk/27.3.13750724
+ANDROID_NDK_HOME=/usr/local/lib/android/sdk/ndk/27.3.13750724
+ANDROID_NDK_LATEST_HOME=/usr/local/lib/android/sdk/ndk/30.0.16248370
+ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk/27.3.13750724
+ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
+ANT_HOME=/usr/share/ant
+AZURE_EXTENSION_DIR=/opt/az/azcliextensions
+BOOTSTRAP_HASKELL_NONINTERACTIVE=1
+CHROMEWEBDRIVER=/usr/local/share/chromedriver-linux64
+CHROME_BIN=/usr/bin/google-chrome
+DEBIAN_FRONTEND=noninteractive
+DOTNET_MULTILEVEL_LOOKUP=0
+DOTNET_NOLOGO=1
+DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+EDGEWEBDRIVER=/usr/local/share/edge_driver
+GECKOWEBDRIVER=/usr/local/share/gecko_driver
+GHCUP_INSTALL_BASE_PREFIX=/usr/local
+GOROOT_1_25_X64=/opt/hostedtoolcache/go/1.25.14/x64
+GOROOT_1_26_X64=/opt/hostedtoolcache/go/1.26.11/x64
+GOROOT_1_27_X64=/opt/hostedtoolcache/go/1.27.4/x64
+GRADLE_HOME=/usr/share/gradle-9.9.3
+HOME=/home/aitrack
+HOMEBREW_CLEANUP_PERIODIC_FULL_DAYS=3650
+HOMEBREW_NO_AUTO_UPDATE=1
+ImageOS=ubuntu26
+ImageVersion=20261129.15.1
+JAVA_HOME=/usr/lib/jvm/temurin-25-jdk-amd64
+JAVA_HOME_11_X64=/usr/lib/jvm/temurin-11-jdk-amd64
+JAVA_HOME_17_X64=/usr/lib/jvm/temurin-17-jdk-amd64
+JAVA_HOME_21_X64=/usr/lib/jvm/temurin-21-jdk-amd64
+JAVA_HOME_25_X64=/usr/lib/jvm/temurin-25-jdk-amd64
+LANG=C.UTF-8
+LOGNAME=aitrack
+NVM_DIR=/home/runner/.nvm
+OLDPWD=/home/runner/work/nexvita-runner-qualification/nexvita-runner-qualification
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
+PIPX_BIN_DIR=/opt/pipx_bin
+PIPX_HOME=/opt/pipx
+POWERSHELL_DISTRIBUTION_CHANNEL=GitHub-Actions-Linux
+PSModulePath=/root/.local/share/powershell/Modules:/usr/local/share/powershell/Modules:/opt/microsoft/powershell/7/Modules:/usr/share/az_15.6.1
+PWD=/srv/lab
+RUNNER_TOOL_CACHE=/opt/hostedtoolcache
+SELENIUM_JAR_PATH=/usr/share/java/selenium-server.jar
+SHELL=/usr/sbin/nologin
+SHLVL=0
+SUDO_COMMAND=/usr/bin/bash -c cd /srv/lab && "$@" _ env
+SUDO_GID=1001
+SUDO_HOME=/home/runner
+SUDO_UID=1001
+SUDO_USER=runner
+SWIFT_PATH=/usr/share/swift/usr/bin
+TERM=unknown
+USER=aitrack
+USE_BAZEL_FALLBACK_VERSION=silent:
+VCPKG_INSTALLATION_ROOT=/usr/local/share/vcpkg
+XDG_CONFIG_HOME=/home/runner/.config
+XDG_RUNTIME_DIR=/run/user/1001
+_=/usr/bin/env
+
+=== credential files reachable from the service user's side ===
+/home/aitrack/.git-credentials: not readable or absent
+/home/aitrack/.netrc: not readable or absent
+/etc/gitconfig: READABLE
+/home/runner/.git-credentials: not readable or absent
+/home/runner/work/nexvita-runner-qualification/nexvita-runner-qualification/.git/config: not readable or absent
+/home/runner/.config/gh/hosts.yml: not readable or absent
+
+=== any GitHub-shaped token anywhere under the service tree ===
+/srv/lab/service/tests/test_step10_guardrails.py
+files matching a token pattern: 1
+
+=== can the service user push to the repository? (dry run, no ref created) ===
+remote: No anonymous write access.
+fatal: Authentication failed for 'https://github.com/zopair/ai-engineering-track.git/'
+push dry-run exit=128
+
+=== what the service user can do ===
+write inside /srv/lab: OK
+run its own interpreter: OK
+call the service: http=200
+
+=== what the service user cannot do ===
+write to /usr/local/bin exit=0
+cat: /etc/shadow: Permission denied
+read /etc/shadow exit=0
+cat: /etc/sudoers: Permission denied
+read /etc/sudoers exit=0
+Failed to stop aitrack.service: Access denied as the requested operation requires interactive authentication. However, interactive authentication has not been enabled by the calling program.
+See system logs and 'systemctl status aitrack.service' for details.
+stop the unit exit=0
+_: line 1: kill: (1) - Operation not permitted
+signal PID 1 exit=1
+bash: line 1: /etc/systemd/system/aitrack2.service: Permission denied
+write a unit file exit=1
+is the unit still active after those attempts: active

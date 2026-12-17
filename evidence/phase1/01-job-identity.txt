@@ -1,0 +1,52 @@
+run_id=50017457464 attempt=1 job=lab
+date_utc=2026-12-17T09:09:49Z
+hostname=runnervm5g69j
+runner user: uid=1001(runner) gid=1001(runner) groups=1001(runner),4(adm),100(users),112(docker),999(systemd-journal)
+
+=== this job's declared permissions, read back from the running definition ===
+workflow bytes: 17952
+10:permissions: {}
+11-
+12-jobs:
+13-  lab:
+--
+17:    permissions: {}
+18-    steps:
+19-      - name: 01 job identity and token inventory
+20-        run: |
+--
+257:    permissions: {}
+258-    steps:
+259-      - name: 08 check for state left behind by the lab job
+260-        run: |
+--
+296:    permissions:
+297-      contents: write
+298-    steps:
+299-      - uses: actions/checkout@v4
+
+=== token-shaped variables in the JOB environment ===
+token-shaped variable count: 0
+GITHUB_TOKEN: not present in the job environment
+
+=== can the job's runtime token act on the repository API? ===
+api.github.com with ACTIONS_RUNTIME_TOKEN -> http=401
+{
+  "message": "Bad credentials",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "401"
+}
+
+=== git credential configuration visible to the job ===
+file:/etc/gitconfig	safe.directory=*
+file:/etc/gitconfig	filter.lfs.clean=git-lfs clean -- %f
+file:/etc/gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
+file:/etc/gitconfig	filter.lfs.process=git-lfs filter-process
+file:/etc/gitconfig	filter.lfs.required=true
+fatal: unable to read config file '/home/runner/.gitconfig': No such file or directory
+ls: cannot access '/home/runner/.git-credentials': No such file or directory
+
+=== repository checkout present in this job? ===
+total 8
+drwxr-xr-x 2 runner runner 4096 Dec 17 09:09 .
+drwxr-xr-x 3 runner runner 4096 Dec 17 09:09 ..

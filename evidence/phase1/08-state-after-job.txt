@@ -1,0 +1,20 @@
+run_id=50017457464 job=persistence date_utc=2026-12-17T09:11:45Z
+this job's hostname: runnervm5g69j
+this job's user: uid=1001(runner) gid=1001(runner) groups=1001(runner),4(adm),100(users),112(docker),999(systemd-journal)
+GITHUB_TOKEN in this job environment: absent
+
+=== service user from the lab job ===
+id: 'aitrack': no such user
+id exit=1
+=== /srv/lab from the lab job ===
+ls: cannot access '/srv/lab': No such file or directory
+ls exit=2
+=== unit file from the lab job ===
+ls: cannot access '/etc/systemd/system/aitrack.service': No such file or directory
+=== listener on port 8000 ===
+no listener on 8000
+=== uvicorn processes ===
+none
+=== workspace ===
+.
+..

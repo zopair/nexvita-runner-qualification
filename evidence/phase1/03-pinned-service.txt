@@ -1,0 +1,31 @@
+pinned commit: 2293f2f0f6fa522a1959464a5d14b5b0ecd88e46
+=== clone as aitrack ===
+warning: unable to access '/home/runner/.config/git/ignore': Permission denied
+warning: unable to access '/home/runner/.config/git/attributes': Permission denied
+clone exit=0
+=== check out the pinned commit (never a moving ref) ===
+warning: unable to access '/home/runner/.config/git/attributes': Permission denied
+warning: unable to access '/home/runner/.config/git/ignore': Permission denied
+checkout exit=0
+observed HEAD : 2293f2f0f6fa522a1959464a5d14b5b0ecd88e46
+expected pin  : 2293f2f0f6fa522a1959464a5d14b5b0ecd88e46
+2293f2f0f6fa522a1959464a5d14b5b0ecd88e46 2026-12-16 20:35:14 +0200 AI engineering track: offline RAG service, tool-calling agent with signed receipts, evals and guardrails
+
+=== the clone's git config (must carry no credential) ===
+file:/etc/gitconfig	safe.directory=*
+file:/etc/gitconfig	filter.lfs.clean=git-lfs clean -- %f
+file:/etc/gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
+file:/etc/gitconfig	filter.lfs.process=git-lfs filter-process
+file:/etc/gitconfig	filter.lfs.required=true
+file:.git/config	core.repositoryformatversion=0
+file:.git/config	core.filemode=true
+file:.git/config	core.bare=false
+file:.git/config	core.logallrefupdates=true
+file:.git/config	remote.origin.url=https://github.com/zopair/ai-engineering-track.git
+file:.git/config	remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*
+file:.git/config	branch.main.remote=origin
+file:.git/config	branch.main.merge=refs/heads/main
+credential helper configured: none
+http extraheader entries: 0
+
+PIN OK: HEAD equals the pinned commit

@@ -1,0 +1,5 @@
+stop exit=0
+inactive
+is-active exit=3
+listeners on 8000 after stop: 0
+unit file present after cleanup: 0

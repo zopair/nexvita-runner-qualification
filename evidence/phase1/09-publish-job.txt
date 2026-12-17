@@ -1,0 +1,33 @@
+run_id=50017457464 job=publish date_utc=2026-12-17T09:11:53Z
+this job's hostname: runnervm5g69j
+this job's declared permission: contents: write (this job only)
+
+=== service user present here? (expected: absent) ===
+id: 'aitrack': no such user
+id exit=1
+=== service tree present here? (expected: absent) ===
+ls: cannot access '/srv/lab': No such file or directory
+ls exit=2
+=== unit present here? (expected: absent) ===
+ls: cannot access '/etc/systemd/system/aitrack.service': No such file or directory
+=== uvicorn or aitrack processes here (expected: none) ===
+none
+=== listener on 8000 (expected: none) ===
+no listener on 8000
+
+=== what this job did: downloaded the lab artifacts and committed them ===
+total 48
+drwxr-xr-x 2 runner runner 4096 Dec 17 09:11 .
+drwxr-xr-x 3 runner runner 4096 Dec 17 09:11 ..
+-rw-r--r-- 1 runner runner 1691 Dec 17 09:11 01-job-identity.txt
+-rw-r--r-- 1 runner runner  567 Dec 17 09:11 02-service-user.txt
+-rw-r--r-- 1 runner runner 1612 Dec 17 09:11 03-pinned-service.txt
+-rw-r--r-- 1 runner runner  262 Dec 17 09:11 04-dependencies.txt
+-rw-r--r-- 1 runner runner 2748 Dec 17 09:11 05-unprivileged-service.txt
+-rw-r--r-- 1 runner runner 4673 Dec 17 09:11 06-service-boundary.txt
+-rw-r--r-- 1 runner runner  105 Dec 17 09:11 07-cleanup.txt
+-rw-r--r-- 1 runner runner  666 Dec 17 09:11 08-state-after-job.txt
+-rw-r--r-- 1 runner runner  704 Dec 17 09:11 09-publish-job.txt
+=== the credential this job holds (presence only, no value) ===
+http extraheader entries in this checkout: 1
+GITHUB_TOKEN length: 0
