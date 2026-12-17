@@ -184,10 +184,25 @@ jobs:
             sudo -n systemctl start aitrack.service 2>&1; echo "exit=$?"
             echo "=== systemctl is-active ==="
             sudo -n systemctl is-active aitrack.service 2>&1; echo "exit=$?"
+            echo "=== wait up to 30s for /health through the unit ==="
+            for i in $(seq 1 30); do
+              code=$(curl -s -o /tmp/h.txt -w '%{http_code}' -m 2 http://127.0.0.1:8000/health 2>/dev/null)
+              if [ "$code" = "200" ]; then echo "healthy after ${i}s"; break; fi
+              sleep 1
+            done
+            echo "=== /health response through the systemd unit ==="
+            curl -sS -m 3 -w '\nhttp_code=%{http_code}\n' http://127.0.0.1:8000/health
+            echo "=== listener owner ==="
+            sudo -n ss -ltnp 2>/dev/null | grep ':8000'
             echo "=== systemctl status ==="
-            sudo -n systemctl status aitrack.service --no-pager 2>&1 | head -15
-            echo "=== curl /health through the unit ==="
-            curl -sS -m 3 -w '\nhttp_code=%{http_code}\n' http://127.0.0.1:8000/health 2>&1; echo "exit=$?"
+            sudo -n systemctl status aitrack.service --no-pager 2>&1 | head -14
+            echo "=== journalctl -u aitrack.service ==="
+            sudo -n journalctl -u aitrack.service -n 6 --no-pager 2>&1
+            echo
+            echo "=== stop the unit so the next step has a free port ==="
+            sudo -n systemctl stop aitrack.service 2>&1; echo "stop exit=$?"
+            sudo -n systemctl is-active aitrack.service 2>&1; echo "is-active exit=$?"
+            echo "port 8000 after stop: $(ss -ltn 2>/dev/null | grep -c ':8000')"
           } > evidence/05-systemd-unit-attempt.txt 2>&1
           cat evidence/05-systemd-unit-attempt.txt
 
@@ -203,45 +218,51 @@ jobs:
           # It does not import, call or share any code with the service.
           URL="${1:-http://127.0.0.1:8000/health}"
           INTERVAL="${2:-2}"
-          COUNT="${3:-18}"
+          COUNT="${3:-20}"
           OUT="${4:-monitor/monitor.log}"
           : > "$OUT"
           for i in $(seq 1 "$COUNT"); do
             ts=$(date -u +%H:%M:%SZ)
             code=$(curl -s -o /tmp/mon.body -w '%{http_code}' --max-time 2 "$URL" 2>/dev/null)
-            body=$(tr -d '\n' < /tmp/mon.body 2>/dev/null | cut -c1-160)
+            body=$(tr -d '\n' < /tmp/mon.body 2>/dev/null | cut -c1-120)
             echo "$ts check=$i http=$code body=$body" >> "$OUT"
             sleep "$INTERVAL"
           done
           MON
           chmod +x monitor/health_monitor.sh
           {
+            echo "port 8000 listeners before start: $(ss -ltn 2>/dev/null | grep -c ':8000')"
             echo "=== start service as a plain background process ==="
             cd "$WS/service"
             nohup "$WS/venv/bin/uvicorn" aitrack.service:app --host 127.0.0.1 --port 8000 > "$WS/service.log" 2>&1 &
             SVC=$!
-            echo "uvicorn pid=$SVC"
             echo "$SVC" > "$WS/service.pid"
+            echo "uvicorn pid=$SVC"
             cd "$WS"
             for i in $(seq 1 30); do
-              if curl -fsS -m 2 http://127.0.0.1:8000/health > /tmp/health.json 2>/dev/null; then echo "healthy after ${i}s"; break; fi
+              if curl -fsS -m 2 http://127.0.0.1:8000/health > /dev/null 2>&1; then echo "healthy after ${i}s"; break; fi
               sleep 1
             done
+            echo "process alive after start: $(kill -0 "$SVC" 2>/dev/null && echo yes || echo no)"
             echo "=== /health response (plain process) ==="
             curl -sS -m 3 -w '\nhttp_code=%{http_code}\n' http://127.0.0.1:8000/health
+            echo "=== listener owner ==="
+            ss -ltnp 2>/dev/null | grep ':8000'
             echo "=== one real POST /rag ==="
-            curl -sS -m 10 -X POST http://127.0.0.1:8000/rag -H 'content-type: application/json' -d '{"query":"What is the standard warranty period?","k":2}' -w '\nhttp_code=%{http_code}\n' | head -c 800
+            curl -sS -m 10 -X POST http://127.0.0.1:8000/rag -H 'content-type: application/json' -d '{"query":"What is the standard warranty period?","k":2}' -w '\nhttp_code=%{http_code}\n' | head -c 600
             echo
-            echo "=== process ==="
-            ps -o pid,ppid,user,etime,args -p "$SVC"
+            echo "=== service log tail ==="
+            tail -3 "$WS/service.log"
             echo
-            echo "=== independent monitor running; service will be stopped then restarted ==="
-            ./monitor/health_monitor.sh http://127.0.0.1:8000/health 2 18 monitor/monitor.log &
+            echo "=== independent monitor: run, kill the service, restart it ==="
+            ./monitor/health_monitor.sh http://127.0.0.1:8000/health 2 20 monitor/monitor.log &
             MONPID=$!
             sleep 8
             echo "--- kill service pid $SVC at $(date -u +%H:%M:%SZ) ---"
             kill "$SVC" 2>&1; echo "kill exit=$?"
-            sleep 10
+            sleep 3
+            echo "port 8000 listeners after kill: $(ss -ltn 2>/dev/null | grep -c ':8000')"
+            sleep 7
             echo "--- restart service at $(date -u +%H:%M:%SZ) ---"
             cd "$WS/service"
             nohup "$WS/venv/bin/uvicorn" aitrack.service:app --host 127.0.0.1 --port 8000 > "$WS/service2.log" 2>&1 &
@@ -252,8 +273,8 @@ jobs:
             echo
             echo "=== monitor log ==="
             cat monitor/monitor.log
-            echo "=== service log tail ==="
-            tail -4 "$WS/service.log"
+            echo "=== second service log tail ==="
+            tail -2 "$WS/service2.log"
             kill "$SVC2" 2>/dev/null
           } > evidence/06-plain-process-and-monitor.txt 2>&1
           cat evidence/06-plain-process-and-monitor.txt
@@ -310,6 +331,7 @@ jobs:
         run: |
           set +e
           set +o pipefail
+          mkdir -p evidence
           {
             echo "this job hostname: $(hostname)"
             echo "=== marker file written by the first job ==="
@@ -328,4 +350,6 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add evidence
           git commit -m "evidence: post-job state check" 2>&1 | tail -3
+          git pull --rebase 2>&1 | tail -2
           git push 2>&1 | tail -3
+          echo "push exit=$?"
