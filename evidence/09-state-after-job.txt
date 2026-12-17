@@ -1,0 +1,15 @@
+this job hostname: runnervm5g69j
+=== marker file written by the first job ===
+ls: cannot access '/tmp/aitrack-marker': No such file or directory
+=== service.pid from the first job ===
+ls: cannot access '/home/runner/work/nexvita-runner-qualification/nexvita-runner-qualification/service.pid': No such file or directory
+=== listener on port 8000 ===
+no listener on 8000
+=== uvicorn processes ===
+none
+=== workspace contents ===
+.
+..
+.git
+.github
+evidence
