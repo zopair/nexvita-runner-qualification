@@ -1,0 +1,408 @@
+name: nexvita-scenario-campaign
+
+on:
+  workflow_dispatch:
+
+# Same rule as the qualification workflow: deny by default. The campaign job that
+# runs NEXVITA code holds no token and never checks the lab repository out; only
+# the publish job is granted contents: write, and it runs no scenario code.
+permissions: {}
+
+jobs:
+  campaign:
+    name: h01-h21-in-disposable-vm
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: {}
+    steps:
+      - name: 01 job identity, declared permissions and token inventory
+        run: |
+          set +e
+          set +o pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          {
+            echo "run_id=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT job=$GITHUB_JOB"
+            echo "date_utc=$(date -u +%FT%TZ)"
+            echo "hostname=$(hostname)"
+            echo "runner user: $(id)"
+            echo
+            echo "=== this job's declared permissions, read back from the running definition ==="
+            curl -sS -m 20 "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/.github/workflows/phase2.yml" -o /tmp/wf2.yml
+            echo "workflow bytes: $(wc -c < /tmp/wf2.yml)"
+            grep -n -A3 -E '^permissions:|^    permissions:' /tmp/wf2.yml
+            echo
+            echo "=== token-shaped variables in the JOB environment ==="
+            env | grep -iE '(^|_)(TOKEN|SECRET|PASSWORD|CREDENTIAL)' | sed 's/=.*/=<value hidden>/' | sort
+            echo "token-shaped variable count: $(env | grep -icE '(^|_)(TOKEN|SECRET|PASSWORD|CREDENTIAL)')"
+            if [ -n "${GITHUB_TOKEN:-}" ]; then echo "GITHUB_TOKEN: PRESENT"; else echo "GITHUB_TOKEN: not present in the job environment"; fi
+            echo
+            echo "=== environment classification inputs (same evidence the harness reads) ==="
+            systemd-detect-virt 2>&1
+            echo "pid1: $(cat /proc/1/comm)"
+            ls -l /.dockerenv 2>&1
+            ls -l /run/.containerenv 2>&1
+            echo "uptime: $(uptime -p)"
+          } > "$RUNNER_TEMP/evidence/01-job-identity.txt" 2>&1
+          cat "$RUNNER_TEMP/evidence/01-job-identity.txt"
+
+      - name: 02 create the unprivileged lab user
+        run: |
+          set +e
+          set +o pipefail
+          {
+            sudo useradd --create-home --shell /usr/sbin/nologin --user-group nexvita 2>&1; echo "useradd exit=$?"
+            id nexvita 2>&1
+            getent passwd nexvita
+            echo "groups: $(groups nexvita 2>&1)"
+            echo "=== can the lab user use sudo? (expected: no) ==="
+            sudo -u nexvita -H sudo -n true 2>&1; echo "sudo -n true as nexvita exit=$?"
+          } > "$RUNNER_TEMP/evidence/02-lab-user.txt" 2>&1
+          cat "$RUNNER_TEMP/evidence/02-lab-user.txt"
+
+      - name: 03 clone NEXVITA read-only at a pinned commit
+        env:
+          NEXVITA_REPO: https://github.com/zopair/NEXVITA.git
+          NEXVITA_COMMIT: 2551d852d3f74c9b78d2c71ce88242f5b5fdf9a5
+        run: |
+          set +e
+          set +o pipefail
+          as_lab() { sudo -H -u nexvita bash -c 'cd /srv/lab && "$@"' _ "$@"; }
+          sudo install -d -o nexvita -g nexvita /srv/lab
+          {
+            echo "pinned commit: $NEXVITA_COMMIT"
+            echo "=== clone as the unprivileged lab user ==="
+            as_lab git clone --quiet "$NEXVITA_REPO" /srv/lab/nexvita 2>&1; echo "clone exit=$?"
+            as_lab git -C /srv/lab/nexvita checkout --quiet "$NEXVITA_COMMIT" 2>&1; echo "checkout exit=$?"
+            head_sha=$(as_lab git -C /srv/lab/nexvita rev-parse HEAD 2>/dev/null)
+            echo "observed HEAD : $head_sha"
+            echo "expected pin  : $NEXVITA_COMMIT"
+            as_lab git -C /srv/lab/nexvita log -1 --format='%H %ci %s' 2>&1
+            echo
+            echo "=== the clone is read-only in intent: this campaign never writes to it ==="
+            echo "porcelain before the campaign: [$(as_lab git -C /srv/lab/nexvita status --porcelain 2>&1)]"
+            echo
+            if [ "$head_sha" = "$NEXVITA_COMMIT" ]; then echo "PIN OK"; else echo "PIN MISMATCH: refusing to continue"; fi
+          } > "$RUNNER_TEMP/evidence/03-pinned-nexvita.txt" 2>&1
+          cat "$RUNNER_TEMP/evidence/03-pinned-nexvita.txt"
+          grep -q "PIN OK" "$RUNNER_TEMP/evidence/03-pinned-nexvita.txt" || exit 1
+
+      - name: 04 run H01-H21 inside this VM, with time bounds, retries and cleanup
+        run: |
+          set +e
+          set +o pipefail
+          as_lab() { sudo -H -u nexvita bash -c 'cd /srv/lab && "$@"' _ "$@"; }
+          sudo install -d -o nexvita -g nexvita /srv/lab/results /srv/lab/logs
+          cat > /tmp/campaign.sh <<'DRIVER'
+          #!/usr/bin/env bash
+          set -u
+          REPO=/srv/lab/nexvita
+          OUT=/srv/lab/results
+          LOGS=/srv/lab/logs
+          CFG=$REPO/experiments/linux-host/config.example.json
+          BOUND=420
+          MAX_ATTEMPTS=2
+          RECORDS=/srv/lab/campaign-records.tsv
+          SCEN="H01 H02 H03 H04 H05 H06 H07 H08 H09 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21"
+          : > "$RECORDS"
+          printf 'scenario\tattempt\trun_exit\tverify_exit\tseconds\tbundle\tleftovers_killed\n' >> "$RECORDS"
+
+          cleanup_leftovers() {
+            local n
+            n=$(pgrep -u "$(id -u)" -f "$OUT" 2>/dev/null | wc -l)
+            if [ "$n" -gt 0 ]; then
+              pkill -9 -u "$(id -u)" -f "$OUT" 2>/dev/null
+              sleep 1
+            fi
+            echo "$n"
+          }
+
+          for s in $SCEN; do
+            attempt=1
+            while : ; do
+              start=$(date +%s)
+              before=$(find "$OUT" -maxdepth 1 -mindepth 1 -type d 2>/dev/null | wc -l)
+              timeout -k 10 "$BOUND" python3 "$REPO/experiments/linux-host/run_experiment.py" \
+                  --config "$CFG" --out "$OUT" --scenario "$s" --no-verify \
+                  > "$LOGS/$s-attempt$attempt.log" 2>&1
+              rc=$?
+              dur=$(( $(date +%s) - start ))
+              after=$(find "$OUT" -maxdepth 1 -mindepth 1 -type d 2>/dev/null | wc -l)
+              killed=$(cleanup_leftovers)
+              if [ "$after" -gt "$before" ]; then
+                bundle=$(ls -dt "$OUT"/*/ 2>/dev/null | head -1)
+                bundle=${bundle%/}
+              else
+                bundle=""
+              fi
+              vrc=99
+              if [ -n "$bundle" ]; then
+                timeout -k 5 180 python3 "$REPO/experiments/linux-host/verify_results.py" "$bundle" --json \
+                    > "$LOGS/$s-attempt$attempt-verify.json" 2>&1
+                vrc=$?
+              fi
+              printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$s" "$attempt" "$rc" "$vrc" "$dur" "$bundle" "$killed" >> "$RECORDS"
+              echo "[$s] attempt $attempt: run_exit=$rc verify_exit=$vrc ${dur}s bundle=${bundle:-none} leftovers_killed=$killed"
+              # A retry only happens when the attempt produced no bundle at all
+              # (infrastructure). A verdict is never retried away.
+              if [ -n "$bundle" ] || [ "$attempt" -ge "$MAX_ATTEMPTS" ]; then
+                break
+              fi
+              attempt=$((attempt + 1))
+            done
+          done
+          echo "campaign loop finished"
+          DRIVER
+          sudo install -o nexvita -g nexvita -m 0755 /tmp/campaign.sh /srv/lab/campaign.sh
+          # the whole campaign is bounded as well as each scenario inside it
+          as_lab timeout -k 30 2700 bash /srv/lab/campaign.sh
+          echo "driver exit=$?"
+          echo "=== records ==="
+          cat /srv/lab/campaign-records.tsv
+
+      - name: 05 classify every scenario from the bundles and the independent verifier
+        run: |
+          set +e
+          set +o pipefail
+          python3 - <<'PY' > "$RUNNER_TEMP/evidence/05-classification.txt" 2>&1
+          import json, os, pathlib, subprocess, sys
+          REPO = "/srv/lab/nexvita"
+          OUT = pathlib.Path("/srv/lab/results")
+          LOGS = pathlib.Path("/srv/lab/logs")
+          RECORDS = pathlib.Path("/srv/lab/campaign-records.tsv")
+          NAMES = {
+              "H01": "start and monitor a test process",
+              "H02": "detect unexpected exit",
+              "H03": "detect a heartbeat stall",
+              "H04": "detect policy modification",
+              "H05": "detect deletion of a monitored file",
+              "H06": "detect state corruption",
+              "H07": "restore a trusted copy",
+              "H08": "restart the process",
+              "H09": "verify the new PID and identity",
+              "H10": "verify heartbeat advance after recovery",
+              "H11": "failed health check after restart",
+              "H12": "prevent restart loops",
+              "H13": "refuse an unsound restore source",
+              "H14": "detect evidence log tampering",
+              "H15": "protect a process outside the test scope",
+              "H16": "stop and clean up",
+              "H17": "clean run with no false alarms",
+              "H18": "repeated incidents",
+              "H19": "monitoring privilege or capability failure",
+              "H20": "resource consumption limits",
+              "H21": "load, latency and stability",
+          }
+          rows = []
+          for line in RECORDS.read_text().splitlines()[1:]:
+              if not line.strip():
+                  continue
+              parts = line.split("\t")
+              rows.append(dict(zip(
+                  ["scenario", "attempt", "run_exit", "verify_exit", "seconds", "bundle", "leftovers"],
+                  parts + [""] * (7 - len(parts)))))
+
+          # the last attempt per scenario is the one that counts
+          last = {}
+          for r in rows:
+              last[r["scenario"]] = r
+
+          results = {}
+          for sid, r in last.items():
+              bundle = pathlib.Path(r["bundle"]) if r["bundle"] else None
+              rec = {
+                  "scenario_id": sid,
+                  "name": NAMES.get(sid, ""),
+                  "attempts": sum(1 for x in rows if x["scenario"] == sid),
+                  "run_exit": int(r["run_exit"]),
+                  "verify_exit": int(r["verify_exit"]),
+                  "seconds": int(r["seconds"]),
+                  "bundle": str(bundle) if bundle else None,
+                  "leftovers_killed": int(r["leftovers"] or 0),
+                  "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+              }
+              metrics = {}
+              envdoc = {}
+              ver = {}
+              if bundle and (bundle / "metrics.json").exists():
+                  metrics = json.loads((bundle / "metrics.json").read_text())
+              if bundle and (bundle / "environment.json").exists():
+                  envdoc = json.loads((bundle / "environment.json").read_text())
+              vpath = LOGS / f"{sid}-attempt{r['attempt']}-verify.json"
+              if vpath.exists():
+                  try:
+                      ver = json.loads(vpath.read_text())
+                  except Exception:
+                      ver = {}
+              ps = (metrics.get("per_scenario") or {}).get(sid) or {}
+              rec["environment_classification"] = envdoc.get("classification")
+              rec["host_experiment_status"] = (metrics.get("host_experiment") or {}).get("status")
+              rec["trials"] = ps.get("trials")
+              rec["successes"] = ps.get("successes")
+              rec["failures"] = ps.get("failures")
+              rec["success_rate"] = ps.get("success_rate")
+              rec["failure_causes"] = ps.get("failure_causes")
+              rec["verification"] = {
+                  "verified": ver.get("verified"),
+                  "checks_passed": ver.get("checks_passed"),
+                  "checks_total": ver.get("checks_total"),
+                  "problems": ver.get("problems"),
+              }
+              host_ok = rec["host_experiment_status"] == "EXECUTED"
+              if not bundle:
+                  rec["classification"] = "NOT EXECUTED"
+                  rec["why"] = "no bundle was produced; the scenario did not run to a recorded result"
+              elif not host_ok:
+                  rec["classification"] = "REFUSED"
+                  rec["why"] = "the harness refused to record host evidence: environment classified " + str(rec["environment_classification"])
+              elif r["run_exit"] in ("124", "137"):
+                  rec["classification"] = "FAILED"
+                  rec["why"] = "the scenario exceeded its time bound and was killed"
+              elif int(r["run_exit"]) != 0:
+                  rec["classification"] = "FAILED"
+                  rec["why"] = "at least one trial missed its recorded expectation, or a trial left a process behind"
+              elif ver.get("verified") is not True:
+                  rec["classification"] = "FAILED"
+                  rec["why"] = "the independent verifier did not verify the bundle"
+              elif rec["leftovers_killed"]:
+                  rec["classification"] = "FAILED"
+                  rec["why"] = "processes were left behind after the scenario"
+              else:
+                  rec["classification"] = "SUCCESS"
+                  rec["why"] = "every trial met its recorded expectation and the bundle verified independently"
+              results[sid] = rec
+
+          for sid in NAMES:
+              results.setdefault(sid, {"scenario_id": sid, "name": NAMES[sid], "classification": "NOT EXECUTED",
+                                        "why": "the scenario has no record in this run"})
+
+          counts = {}
+          for rec in results.values():
+              counts[rec["classification"]] = counts.get(rec["classification"], 0) + 1
+
+          env = {}
+          any_bundle = next((pathlib.Path(r["bundle"]) for r in last.values() if r["bundle"]), None)
+          if any_bundle and (any_bundle / "environment.json").exists():
+              doc = json.loads((any_bundle / "environment.json").read_text())
+              env = {k: doc.get(k) for k in ("classification", "confidence", "host_indicators",
+                                             "container_indicators", "missing_proof_for_host",
+                                             "unsupported_capabilities")}
+
+          summary = {
+              "run_id": os.environ.get("GITHUB_RUN_ID"),
+              "nexvita_commit": subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"],
+                                               capture_output=True, text=True).stdout.strip(),
+              "environment": env,
+              "classification_rule": {
+                  "SUCCESS": "bundle produced, every trial met the expectation recorded in the scenario, the independent verifier passed, nothing left behind",
+                  "FAILED": "the scenario ran and did not meet its expectation, or the verifier failed, or the time bound was hit, or a process was left behind",
+                  "REFUSED": "the harness refused to record host evidence for this environment",
+                  "NOT EXECUTED": "no bundle was produced at all",
+                  "retry": "one retry only when an attempt produced no bundle (infrastructure); a verdict is never retried away",
+              },
+              "counts": counts,
+              "scenarios": [results[sid] for sid in NAMES],
+          }
+          print(json.dumps(summary, indent=2, sort_keys=True))
+          pathlib.Path(os.environ["RUNNER_TEMP"] + "/evidence/05-summary.json").write_text(
+              json.dumps(summary, indent=2, sort_keys=True) + "\n")
+          print()
+          print(f"{'scenario':8} {'class':12} {'trials':>6} {'ok':>4} {'fail':>4} {'verify':>10} {'secs':>5}")
+          for rec in summary["scenarios"]:
+              v = rec.get("verification") or {}
+              print(f"{rec['scenario_id']:8} {rec['classification']:12} "
+                    f"{str(rec.get('trials')):>6} {str(rec.get('successes')):>4} {str(rec.get('failures')):>4} "
+                    f"{str(v.get('verified')):>10} {str(rec.get('seconds')):>5}")
+          print()
+          print("counts:", counts)
+          PY
+          cat "$RUNNER_TEMP/evidence/05-classification.txt"
+
+      - name: 06 prove NEXVITA and the host were left untouched
+        run: |
+          set +e
+          set +o pipefail
+          as_lab() { sudo -H -u nexvita bash -c 'cd /srv/lab && "$@"' _ "$@"; }
+          {
+            echo "=== NEXVITA checkout state after the campaign ==="
+            echo "HEAD: $(as_lab git -C /srv/lab/nexvita rev-parse HEAD)"
+            echo "porcelain: [$(as_lab git -C /srv/lab/nexvita status --porcelain 2>&1)]"
+            echo "diff --stat: [$(as_lab git -C /srv/lab/nexvita diff --stat 2>&1)]"
+            echo "untracked: [$(as_lab git -C /srv/lab/nexvita ls-files --others --exclude-standard 2>&1)]"
+            echo
+            echo "=== ai-engineering-track was not part of this campaign ==="
+            ls -d /srv/lab/*/ 2>&1
+            echo
+            echo "=== processes left behind by the lab user ==="
+            pgrep -u nexvita -a . 2>&1 || echo "none"
+            echo
+            echo "=== systemd unit state (nothing installed by this campaign) ==="
+            ls -l /etc/systemd/system/nexvita*.service 2>&1
+          } > "$RUNNER_TEMP/evidence/06-untouched.txt" 2>&1
+          cat "$RUNNER_TEMP/evidence/06-untouched.txt"
+
+      - name: 07 stop the lab user and collect the raw bundles
+        if: always()
+        run: |
+          set +e
+          sudo pkill -9 -u nexvita 2>/dev/null
+          sudo userdel -r nexvita 2>&1 | tail -2
+          mkdir -p "$RUNNER_TEMP/evidence/bundles"
+          cp -a /srv/lab/results/. "$RUNNER_TEMP/evidence/bundles/" 2>/dev/null
+          cp -a /srv/lab/logs/. "$RUNNER_TEMP/evidence/bundles/" 2>/dev/null
+          cp -a /srv/lab/campaign-records.tsv "$RUNNER_TEMP/evidence/" 2>/dev/null
+          du -sh "$RUNNER_TEMP/evidence" 2>&1
+          ls "$RUNNER_TEMP/evidence" 2>&1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidence-phase2
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: error
+
+  publish:
+    name: publish-evidence-no-scenario-code
+    needs: campaign
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: evidence-phase2
+          path: evidence/phase2
+
+      - name: 08 prove this job runs no scenario code, then commit the evidence
+        run: |
+          set +e
+          set +o pipefail
+          {
+            echo "run_id=$GITHUB_RUN_ID job=$GITHUB_JOB date_utc=$(date -u +%FT%TZ)"
+            echo "this job's hostname: $(hostname)"
+            echo "this job's declared permission: contents: write (this job only)"
+            echo
+            echo "=== lab user present here? (expected: absent) ==="
+            id nexvita 2>&1; echo "id exit=$?"
+            echo "=== scenario tree present here? (expected: absent) ==="
+            ls -la /srv/lab 2>&1; echo "ls exit=$?"
+            echo "=== python scenario processes here (expected: none) ==="
+            pgrep -af 'run_experiment|host_scenarios|nexvita' || echo "none"
+            echo
+            echo "=== what this job did: downloaded the campaign artifacts and committed them ==="
+            du -sh evidence/phase2 2>&1
+            ls evidence/phase2 2>&1
+            echo "=== the credential this job holds (presence only, no value) ==="
+            echo "http extraheader entries in this checkout: $(git config --get-all http.https://github.com/.extraheader | wc -l)"
+            echo "GITHUB_TOKEN length: ${#GITHUB_TOKEN}"
+          } > evidence/phase2/08-publish-job.txt 2>&1
+          cat evidence/phase2/08-publish-job.txt
+          git config user.name "qualification-evidence"
+          git config user.email "actions@users.noreply.github.com"
+          git add evidence/phase2
+          git commit -m "evidence: H01-H21 campaign, run $GITHUB_RUN_ID" 2>&1 | tail -3 || echo "nothing new to commit"
+          git pull --rebase 2>&1 | tail -2
+          git push 2>&1 | tail -3
+          echo "push exit=$?"
+          echo "published commit: $(git rev-parse HEAD)"
