@@ -80,22 +80,25 @@ jobs:
         run: |
           set +e
           set +o pipefail
+          # every command as the service user starts inside its own tree, never in
+          # the runner's workspace, which the service user cannot read.
+          as_svc() { sudo -H -u aitrack bash -c 'cd /srv/lab && "$@"' _ "$@"; }
           sudo install -d -o aitrack -g aitrack /srv/lab
           {
             echo "pinned commit: $SERVICE_COMMIT"
             echo "=== clone as aitrack ==="
-            sudo -u aitrack -H git clone --quiet "$SERVICE_REPO" /srv/lab/service 2>&1; echo "clone exit=$?"
+            as_svc git clone --quiet "$SERVICE_REPO" /srv/lab/service 2>&1; echo "clone exit=$?"
             echo "=== check out the pinned commit (never a moving ref) ==="
-            sudo -u aitrack -H git -C /srv/lab/service checkout --quiet "$SERVICE_COMMIT" 2>&1; echo "checkout exit=$?"
-            head_sha=$(sudo -u aitrack -H git -C /srv/lab/service rev-parse HEAD)
+            as_svc git -C /srv/lab/service checkout --quiet "$SERVICE_COMMIT" 2>&1; echo "checkout exit=$?"
+            head_sha=$(as_svc git -C /srv/lab/service rev-parse HEAD 2>/dev/null)
             echo "observed HEAD : $head_sha"
             echo "expected pin  : $SERVICE_COMMIT"
-            sudo -u aitrack -H git -C /srv/lab/service log -1 --format='%H %ci %s'
+            as_svc git -C /srv/lab/service log -1 --format='%H %ci %s' 2>&1
             echo
             echo "=== the clone's git config (must carry no credential) ==="
-            sudo -u aitrack -H git -C /srv/lab/service config --list --show-origin 2>&1
-            echo "credential helper configured: $(sudo -u aitrack -H git -C /srv/lab/service config --get credential.helper || echo none)"
-            echo "http extraheader entries: $(sudo -u aitrack -H git -C /srv/lab/service config --get-all http.https://github.com/.extraheader | wc -l)"
+            as_svc git -C /srv/lab/service config --list --show-origin 2>&1
+            echo "credential helper configured: $(as_svc git -C /srv/lab/service config --get credential.helper 2>/dev/null || echo none)"
+            echo "http extraheader entries: $(as_svc git -C /srv/lab/service config --get-all http.https://github.com/.extraheader 2>/dev/null | wc -l)"
             echo
             if [ "$head_sha" = "$SERVICE_COMMIT" ]; then echo "PIN OK: HEAD equals the pinned commit"; else echo "PIN MISMATCH: refusing to continue"; fi
           } > "$RUNNER_TEMP/evidence/03-pinned-service.txt" 2>&1
@@ -106,13 +109,14 @@ jobs:
         run: |
           set +e
           set +o pipefail
+          as_svc() { sudo -H -u aitrack bash -c 'cd /srv/lab && "$@"' _ "$@"; }
           {
             echo "=== venv as aitrack ==="
-            sudo -u aitrack -H python3 -m venv /srv/lab/venv 2>&1; echo "venv exit=$?"
+            as_svc python3 -m venv /srv/lab/venv 2>&1; echo "venv exit=$?"
             echo "=== pip install as aitrack ==="
-            sudo -u aitrack -H /srv/lab/venv/bin/pip install -q -r /srv/lab/service/requirements.txt > /tmp/pip.log 2>&1; echo "pip exit=$?"
+            as_svc /srv/lab/venv/bin/pip install -q -r /srv/lab/service/requirements.txt > /tmp/pip.log 2>&1; echo "pip exit=$?"
             tail -3 /tmp/pip.log
-            sudo -u aitrack -H /srv/lab/venv/bin/python -c "import sys, fastapi, uvicorn; print('python', sys.version.split()[0]); print('fastapi', fastapi.__version__); print('uvicorn', uvicorn.__version__)"
+            as_svc /srv/lab/venv/bin/python -c "import sys, fastapi, uvicorn; print('python', sys.version.split()[0]); print('fastapi', fastapi.__version__); print('uvicorn', uvicorn.__version__)"
             echo
             echo "=== ownership of the service tree ==="
             stat -c '%U:%G %a %n' /srv/lab /srv/lab/service /srv/lab/venv
@@ -182,43 +186,44 @@ jobs:
         run: |
           set +e
           set +o pipefail
+          as_svc() { sudo -H -u aitrack bash -c 'cd /srv/lab && "$@"' _ "$@"; }
           main_pid=$(sudo systemctl show aitrack -p MainPID --value)
           {
             echo "=== the service process environment (from /proc/$main_pid/environ, read as aitrack) ==="
-            sudo -u aitrack -H cat "/proc/$main_pid/environ" | tr '\0' '\n' | sort
+            as_svc cat "/proc/$main_pid/environ" | tr '\0' '\n' | sort
             echo
-            echo "token-shaped entries in the service environment: $(sudo -u aitrack -H cat "/proc/$main_pid/environ" | tr '\0' '\n' | grep -icE '(^|_)(TOKEN|SECRET|PASSWORD|CREDENTIAL)')"
-            echo "GITHUB_TOKEN in the service environment: $(sudo -u aitrack -H cat "/proc/$main_pid/environ" | tr '\0' '\n' | grep -c '^GITHUB_TOKEN=')"
-            echo "ACTIONS_RUNTIME_TOKEN in the service environment: $(sudo -u aitrack -H cat "/proc/$main_pid/environ" | tr '\0' '\n' | grep -c '^ACTIONS_RUNTIME_TOKEN=')"
+            echo "token-shaped entries in the service environment: $(as_svc cat "/proc/$main_pid/environ" | tr '\0' '\n' | grep -icE '(^|_)(TOKEN|SECRET|PASSWORD|CREDENTIAL)')"
+            echo "GITHUB_TOKEN in the service environment: $(as_svc cat "/proc/$main_pid/environ" | tr '\0' '\n' | grep -c '^GITHUB_TOKEN=')"
+            echo "ACTIONS_RUNTIME_TOKEN in the service environment: $(as_svc cat "/proc/$main_pid/environ" | tr '\0' '\n' | grep -c '^ACTIONS_RUNTIME_TOKEN=')"
             echo "systemd Environment= for the unit: [$(sudo systemctl show aitrack -p Environment --value)]"
             echo
             echo "=== the service user's own shell environment ==="
-            sudo -u aitrack -H env | sort
+            as_svc env | sort
             echo
             echo "=== credential files reachable from the service user's side ==="
             for p in /home/aitrack/.git-credentials /home/aitrack/.netrc /etc/gitconfig "$HOME/.git-credentials" "$GITHUB_WORKSPACE/.git/config" /home/runner/.config/gh/hosts.yml; do
-              printf '%s: ' "$p"; sudo -u aitrack -H test -r "$p" && echo "READABLE" || echo "not readable or absent"
+              printf '%s: ' "$p"; as_svc test -r "$p" && echo "READABLE" || echo "not readable or absent"
             done
             echo
             echo "=== any GitHub-shaped token anywhere under the service tree ==="
-            sudo -u aitrack -H grep -RIlE '(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|GITHUB_TOKEN=|ACTIONS_RUNTIME_TOKEN=)' /srv/lab 2>/dev/null | head -5
-            echo "files matching a token pattern: $(sudo -u aitrack -H grep -RIlE '(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|GITHUB_TOKEN=|ACTIONS_RUNTIME_TOKEN=)' /srv/lab 2>/dev/null | wc -l)"
+            as_svc grep -RIlE '(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|GITHUB_TOKEN=|ACTIONS_RUNTIME_TOKEN=)' /srv/lab 2>/dev/null | head -5
+            echo "files matching a token pattern: $(as_svc grep -RIlE '(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|GITHUB_TOKEN=|ACTIONS_RUNTIME_TOKEN=)' /srv/lab 2>/dev/null | wc -l)"
             echo
             echo "=== can the service user push to the repository? (dry run, no ref created) ==="
-            sudo -u aitrack -H env GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/bin/true git -C /srv/lab/service -c credential.helper= push --dry-run origin HEAD:refs/heads/lab-write-probe 2>&1; echo "push dry-run exit=$?"
+            as_svc env GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/bin/true git -C /srv/lab/service -c credential.helper= push --dry-run origin HEAD:refs/heads/lab-write-probe 2>&1; echo "push dry-run exit=$?"
             echo
             echo "=== what the service user can do ==="
-            sudo -u aitrack -H sh -c 'echo write-ok > /srv/lab/write-probe && echo "write inside /srv/lab: OK" && rm -f /srv/lab/write-probe' 2>&1
-            sudo -u aitrack -H /srv/lab/venv/bin/python -c "print('run its own interpreter: OK')" 2>&1
-            sudo -u aitrack -H curl -sS -m 3 -o /dev/null -w 'call the service: http=%{http_code}\n' http://127.0.0.1:8000/health 2>&1
+            as_svc bash -c 'echo write-ok > /srv/lab/write-probe && echo "write inside /srv/lab: OK" && rm -f /srv/lab/write-probe' 2>&1
+            as_svc /srv/lab/venv/bin/python -c "print('run its own interpreter: OK')" 2>&1
+            as_svc curl -sS -m 3 -o /dev/null -w 'call the service: http=%{http_code}\n' http://127.0.0.1:8000/health 2>&1
             echo
             echo "=== what the service user cannot do ==="
-            sudo -u aitrack -H sh -c 'echo x > /usr/local/bin/aitrack-probe' 2>&1; echo "write to /usr/local/bin exit=$?"
-            sudo -u aitrack -H cat /etc/shadow 2>&1 | head -1; echo "read /etc/shadow exit=$?"
-            sudo -u aitrack -H cat /etc/sudoers 2>&1 | head -1; echo "read /etc/sudoers exit=$?"
-            sudo -u aitrack -H systemctl stop aitrack.service 2>&1 | head -3; echo "stop the unit exit=$?"
-            sudo -u aitrack -H kill -0 1 2>&1; echo "signal PID 1 exit=$?"
-            sudo -u aitrack -H sh -c 'echo x > /etc/systemd/system/aitrack2.service' 2>&1; echo "write a unit file exit=$?"
+            as_svc bash -c 'echo x > /usr/local/bin/aitrack-probe' 2>&1; echo "write to /usr/local/bin exit=$?"
+            as_svc cat /etc/shadow 2>&1 | head -1; echo "read /etc/shadow exit=$?"
+            as_svc cat /etc/sudoers 2>&1 | head -1; echo "read /etc/sudoers exit=$?"
+            as_svc systemctl stop aitrack.service 2>&1 | head -3; echo "stop the unit exit=$?"
+            as_svc kill -0 1 2>&1; echo "signal PID 1 exit=$?"
+            as_svc bash -c 'echo x > /etc/systemd/system/aitrack2.service' 2>&1; echo "write a unit file exit=$?"
             echo "is the unit still active after those attempts: $(sudo systemctl is-active aitrack.service)"
           } > "$RUNNER_TEMP/evidence/06-service-boundary.txt" 2>&1
           cat "$RUNNER_TEMP/evidence/06-service-boundary.txt"
