@@ -1,0 +1,18 @@
+=== NEXVITA checkout state after the campaign ===
+HEAD: 2551d852d3f74c9b78d2c71ce88242f5b5fdf9a5
+porcelain: [warning: unable to access '/home/runner/.config/git/attributes': Permission denied
+warning: unable to access '/home/runner/.config/git/ignore': Permission denied
+warning: unable to access '/home/runner/.config/git/ignore': Permission denied]
+diff --stat: []
+untracked: [warning: unable to access '/home/runner/.config/git/ignore': Permission denied]
+
+=== ai-engineering-track was not part of this campaign ===
+/srv/lab/logs/
+/srv/lab/nexvita/
+/srv/lab/results/
+
+=== processes left behind by the lab user ===
+none
+
+=== systemd unit state (nothing installed by this campaign) ===
+ls: cannot access '/etc/systemd/system/nexvita*.service': No such file or directory

@@ -1,0 +1,44 @@
+NEXVITA Linux Host Operational Immunity Experiment v1
+run id       : 20261217T092551Z-f22878b5
+environment  : LINUX_HOST (confidence medium, host indicators 3, container indicators 0)
+bundle       : /srv/lab/results/20261217T092551Z-f22878b5
+
+[H06] detect state corruption — 30 trial(s)
+  H06-T001 PASSED
+  H06-T002 PASSED
+  H06-T003 PASSED
+  H06-T004 PASSED
+  H06-T005 PASSED
+  H06-T006 PASSED
+  H06-T007 PASSED
+  H06-T008 PASSED
+  H06-T009 PASSED
+  H06-T010 PASSED
+  H06-T011 PASSED
+  H06-T012 PASSED
+  H06-T013 PASSED
+  H06-T014 PASSED
+  H06-T015 PASSED
+  H06-T016 PASSED
+  H06-T017 PASSED
+  H06-T018 PASSED
+  H06-T019 PASSED
+  H06-T020 PASSED
+  H06-T021 PASSED
+  H06-T022 PASSED
+  H06-T023 PASSED
+  H06-T024 PASSED
+  H06-T025 PASSED
+  H06-T026 PASSED
+  H06-T027 PASSED
+  H06-T028 PASSED
+  H06-T029 PASSED
+  H06-T030 PASSED
+  -> 30/30 trials met their expectation
+
+trials       : 30 (30 met their expectation)
+wall time    : 23.5 s
+events       : 270 chained
+manifest     : c5eb8689b78ed6000c7feff450fbcb12d54887944920a115e7753d689f1aa2b3
+verification : skipped (--no-verify)
+result       : PASSED (exit 0)

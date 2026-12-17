@@ -1,0 +1,24 @@
+NEXVITA Linux Host Operational Immunity Experiment v1
+run id       : 20261217T092941Z-ccb1f7ae
+environment  : LINUX_HOST (confidence medium, host indicators 3, container indicators 0)
+bundle       : /srv/lab/results/20261217T092941Z-ccb1f7ae
+
+[H18] repeated incidents — 10 trial(s)
+  H18-T001 PASSED
+  H18-T002 PASSED
+  H18-T003 PASSED
+  H18-T004 FAILED       expected {'all_passed': True, 'distinct_incident_ids': True, 'status': 'PASSED'} but observed {'all_passed': False, 'distinct_incident_ids': True, 'status': 'FAILED'}
+  H18-T005 PASSED
+  H18-T006 PASSED
+  H18-T007 PASSED
+  H18-T008 PASSED
+  H18-T009 PASSED
+  H18-T010 PASSED
+  -> 9/10 trials met their expectation
+
+trials       : 10 (9 met their expectation)
+wall time    : 27.9 s
+events       : 250 chained
+manifest     : d77d33336d7b8bd3baf7123830d6b5aaed97c66be2ef12f70b0bc0a122b49f7f
+verification : skipped (--no-verify)
+result       : FAILED (exit 1)

@@ -1,0 +1,610 @@
+{
+  "classification_rule": {
+    "FAILED": "the scenario ran and did not meet its expectation, or the verifier failed, or the time bound was hit, or a process was left behind",
+    "NOT EXECUTED": "no bundle was produced at all",
+    "REFUSED": "the harness refused to record host evidence for this environment",
+    "SUCCESS": "bundle produced, every trial met the expectation recorded in the scenario, the independent verifier passed, nothing left behind",
+    "retry": "one retry only when an attempt produced no bundle (infrastructure); a verdict is never retried away"
+  },
+  "counts": {
+    "FAILED": 5,
+    "SUCCESS": 16
+  },
+  "environment": {
+    "classification": "LINUX_HOST",
+    "confidence": "medium",
+    "container_indicators": 0,
+    "host_indicators": 3,
+    "missing_proof_for_host": [],
+    "unsupported_capabilities": [
+      "privileged observation (CapEff is zero: no ptrace, no other users' processes)"
+    ]
+  },
+  "nexvita_commit": "2551d852d3f74c9b78d2c71ce88242f5b5fdf9a5",
+  "run_id": "50019741717",
+  "scenarios": [
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092343Z-532c49b6",
+      "classification": "SUCCESS",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [],
+      "failures": 0,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "start and monitor a test process",
+      "run_exit": 0,
+      "scenario_id": "H01",
+      "seconds": 15,
+      "success_rate": 1.0,
+      "successes": 30,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "every trial met its recorded expectation and the bundle verified independently"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092358Z-df95d597",
+      "classification": "FAILED",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [
+        "expected {'detected_process_dead': True, 'status': 'PASSED'} but observed {'detected_process_dead': True, 'status': 'FAILED'}"
+      ],
+      "failures": 1,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "detect unexpected exit",
+      "run_exit": 1,
+      "scenario_id": "H02",
+      "seconds": 24,
+      "success_rate": 0.966667,
+      "successes": 29,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "at least one trial missed its recorded expectation, or a trial left a process behind"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092423Z-fd8cd040",
+      "classification": "FAILED",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [
+        "expected {'detected_stall': True, 'process_was_alive': True, 'status': 'PASSED'} but observed {'detected_stall': True, 'process_was_alive': True, 'status': 'FAILED'}"
+      ],
+      "failures": 1,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "detect a heartbeat stall",
+      "run_exit": 1,
+      "scenario_id": "H03",
+      "seconds": 41,
+      "success_rate": 0.966667,
+      "successes": 29,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "at least one trial missed its recorded expectation, or a trial left a process behind"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092504Z-dc96c31d",
+      "classification": "SUCCESS",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [],
+      "failures": 0,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "detect policy modification",
+      "run_exit": 0,
+      "scenario_id": "H04",
+      "seconds": 23,
+      "success_rate": 1.0,
+      "successes": 30,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "every trial met its recorded expectation and the bundle verified independently"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092528Z-790c39cb",
+      "classification": "SUCCESS",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [],
+      "failures": 0,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "detect deletion of a monitored file",
+      "run_exit": 0,
+      "scenario_id": "H05",
+      "seconds": 23,
+      "success_rate": 1.0,
+      "successes": 30,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "every trial met its recorded expectation and the bundle verified independently"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092551Z-f22878b5",
+      "classification": "SUCCESS",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [],
+      "failures": 0,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "detect state corruption",
+      "run_exit": 0,
+      "scenario_id": "H06",
+      "seconds": 24,
+      "success_rate": 1.0,
+      "successes": 30,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "every trial met its recorded expectation and the bundle verified independently"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092615Z-d1a6f979",
+      "classification": "SUCCESS",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [],
+      "failures": 0,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "restore a trusted copy",
+      "run_exit": 0,
+      "scenario_id": "H07",
+      "seconds": 24,
+      "success_rate": 1.0,
+      "successes": 30,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "every trial met its recorded expectation and the bundle verified independently"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092639Z-da1c93fa",
+      "classification": "FAILED",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [
+        "expected {'restart_started': True, 'status': 'PASSED'} but observed {'restart_started': True, 'status': 'FAILED'}"
+      ],
+      "failures": 1,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "restart the process",
+      "run_exit": 1,
+      "scenario_id": "H08",
+      "seconds": 24,
+      "success_rate": 0.966667,
+      "successes": 29,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "at least one trial missed its recorded expectation, or a trial left a process behind"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092703Z-cf86c2fb",
+      "classification": "SUCCESS",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [],
+      "failures": 0,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "verify the new PID and identity",
+      "run_exit": 0,
+      "scenario_id": "H09",
+      "seconds": 24,
+      "success_rate": 1.0,
+      "successes": 30,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "every trial met its recorded expectation and the bundle verified independently"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092727Z-005b84d1",
+      "classification": "SUCCESS",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [],
+      "failures": 0,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "verify heartbeat advance after recovery",
+      "run_exit": 0,
+      "scenario_id": "H10",
+      "seconds": 24,
+      "success_rate": 1.0,
+      "successes": 30,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "every trial met its recorded expectation and the bundle verified independently"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092751Z-8b8b4f29",
+      "classification": "SUCCESS",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [],
+      "failures": 0,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "failed health check after restart",
+      "run_exit": 0,
+      "scenario_id": "H11",
+      "seconds": 11,
+      "success_rate": 1.0,
+      "successes": 15,
+      "trials": 15,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "every trial met its recorded expectation and the bundle verified independently"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092803Z-6eb473f3",
+      "classification": "SUCCESS",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [],
+      "failures": 0,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "prevent restart loops",
+      "run_exit": 0,
+      "scenario_id": "H12",
+      "seconds": 24,
+      "success_rate": 1.0,
+      "successes": 15,
+      "trials": 15,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "every trial met its recorded expectation and the bundle verified independently"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092827Z-0477a027",
+      "classification": "SUCCESS",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [],
+      "failures": 0,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "refuse an unsound restore source",
+      "run_exit": 0,
+      "scenario_id": "H13",
+      "seconds": 5,
+      "success_rate": 1.0,
+      "successes": 30,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "every trial met its recorded expectation and the bundle verified independently"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092833Z-efa4ebed",
+      "classification": "SUCCESS",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [],
+      "failures": 0,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "detect evidence log tampering",
+      "run_exit": 0,
+      "scenario_id": "H14",
+      "seconds": 23,
+      "success_rate": 1.0,
+      "successes": 30,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "every trial met its recorded expectation and the bundle verified independently"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092856Z-84dc3ada",
+      "classification": "SUCCESS",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [],
+      "failures": 0,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "protect a process outside the test scope",
+      "run_exit": 0,
+      "scenario_id": "H15",
+      "seconds": 25,
+      "success_rate": 1.0,
+      "successes": 30,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "every trial met its recorded expectation and the bundle verified independently"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092921Z-fd516cfc",
+      "classification": "SUCCESS",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [],
+      "failures": 0,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "stop and clean up",
+      "run_exit": 0,
+      "scenario_id": "H16",
+      "seconds": 6,
+      "success_rate": 1.0,
+      "successes": 30,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "every trial met its recorded expectation and the bundle verified independently"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092927Z-cdb3e211",
+      "classification": "SUCCESS",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [],
+      "failures": 0,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "clean run with no false alarms",
+      "run_exit": 0,
+      "scenario_id": "H17",
+      "seconds": 14,
+      "success_rate": 1.0,
+      "successes": 30,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "every trial met its recorded expectation and the bundle verified independently"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T092941Z-ccb1f7ae",
+      "classification": "FAILED",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [
+        "expected {'all_passed': True, 'distinct_incident_ids': True, 'status': 'PASSED'} but observed {'all_passed': False, 'distinct_incident_ids': True, 'status': 'FAILED'}"
+      ],
+      "failures": 1,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "repeated incidents",
+      "run_exit": 1,
+      "scenario_id": "H18",
+      "seconds": 28,
+      "success_rate": 0.9,
+      "successes": 9,
+      "trials": 10,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "at least one trial missed its recorded expectation, or a trial left a process behind"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T093010Z-263d52d6",
+      "classification": "SUCCESS",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [],
+      "failures": 0,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "monitoring privilege or capability failure",
+      "run_exit": 0,
+      "scenario_id": "H19",
+      "seconds": 1,
+      "success_rate": 1.0,
+      "successes": 30,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "every trial met its recorded expectation and the bundle verified independently"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T093010Z-1131f625",
+      "classification": "FAILED",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [
+        "expected {'peak_within_limit': True, 'recovered': True} but observed {'peak_within_limit': True, 'recovered': False}"
+      ],
+      "failures": 2,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "resource consumption limits",
+      "run_exit": 1,
+      "scenario_id": "H20",
+      "seconds": 51,
+      "success_rate": 0.866667,
+      "successes": 13,
+      "trials": 15,
+      "verification": {
+        "checks_passed": 20,
+        "checks_total": 21,
+        "problems": [
+          "incident_stages_present: missing stage events: [{'INC-H20-H20-T003': ['evidence', 'contain', 'restore', 'verify_state', 'restart']}, {'INC-H20-H20-T013': ['evidence', 'contain', 'restore', 'verify_state', 'restart']}]"
+        ],
+        "verified": false
+      },
+      "verify_exit": 1,
+      "why": "at least one trial missed its recorded expectation, or a trial left a process behind"
+    },
+    {
+      "attempts": 1,
+      "bundle": "/srv/lab/results/20261217T093101Z-ec804364",
+      "classification": "SUCCESS",
+      "environment_classification": "LINUX_HOST",
+      "expected": "all trials meet the expectation recorded in the scenario itself, the bundle verifies independently, and no process is left behind",
+      "failure_causes": [],
+      "failures": 0,
+      "host_experiment_status": "EXECUTED",
+      "leftovers_killed": 0,
+      "name": "load, latency and stability",
+      "run_exit": 0,
+      "scenario_id": "H21",
+      "seconds": 25,
+      "success_rate": 1.0,
+      "successes": 30,
+      "trials": 30,
+      "verification": {
+        "checks_passed": 21,
+        "checks_total": 21,
+        "problems": [],
+        "verified": true
+      },
+      "verify_exit": 0,
+      "why": "every trial met its recorded expectation and the bundle verified independently"
+    }
+  ]
+}
+
+scenario class        trials   ok fail     verify  secs
+H01      SUCCESS          30   30    0       True    15
+H02      FAILED           30   29    1       True    24
+H03      FAILED           30   29    1       True    41
+H04      SUCCESS          30   30    0       True    23
+H05      SUCCESS          30   30    0       True    23
+H06      SUCCESS          30   30    0       True    24
+H07      SUCCESS          30   30    0       True    24
+H08      FAILED           30   29    1       True    24
+H09      SUCCESS          30   30    0       True    24
+H10      SUCCESS          30   30    0       True    24
+H11      SUCCESS          15   15    0       True    11
+H12      SUCCESS          15   15    0       True    24
+H13      SUCCESS          30   30    0       True     5
+H14      SUCCESS          30   30    0       True    23
+H15      SUCCESS          30   30    0       True    25
+H16      SUCCESS          30   30    0       True     6
+H17      SUCCESS          30   30    0       True    14
+H18      FAILED           10    9    1       True    28
+H19      SUCCESS          30   30    0       True     1
+H20      FAILED           15   13    2      False    51
+H21      SUCCESS          30   30    0       True    25
+
+counts: {'SUCCESS': 16, 'FAILED': 5}

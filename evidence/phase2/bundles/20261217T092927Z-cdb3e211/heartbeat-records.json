@@ -1,0 +1,2196 @@
+{
+  "records": [
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T001",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0062,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0155,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.101,
+          "healthy": true,
+          "heartbeat_age_s": 0.0249,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0343,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2018,
+          "healthy": true,
+          "heartbeat_age_s": 0.0025,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0098,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T001"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T002",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0064,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0158,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1009,
+          "healthy": true,
+          "heartbeat_age_s": 0.0132,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0225,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2018,
+          "healthy": true,
+          "heartbeat_age_s": 0.0318,
+          "process_alive": true,
+          "sequence": 6,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0392,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T002"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T003",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0047,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.014,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1009,
+          "healthy": true,
+          "heartbeat_age_s": 0.0232,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0325,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2018,
+          "healthy": true,
+          "heartbeat_age_s": 0.0263,
+          "process_alive": true,
+          "sequence": 6,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0338,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T003"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T004",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0064,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0157,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1009,
+          "healthy": true,
+          "heartbeat_age_s": 0.0249,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0342,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2017,
+          "healthy": true,
+          "heartbeat_age_s": 0.0021,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0095,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T004"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T005",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0017,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0111,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1009,
+          "healthy": true,
+          "heartbeat_age_s": 0.0203,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0297,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2018,
+          "healthy": true,
+          "heartbeat_age_s": 0.0391,
+          "process_alive": true,
+          "sequence": 6,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2503,
+          "healthy": true,
+          "heartbeat_age_s": 0.0054,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T005"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T006",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0061,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.01,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.101,
+          "healthy": true,
+          "heartbeat_age_s": 0.0193,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0285,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2019,
+          "healthy": true,
+          "heartbeat_age_s": 0.0378,
+          "process_alive": true,
+          "sequence": 6,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2503,
+          "healthy": true,
+          "heartbeat_age_s": 0.0041,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T006"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T007",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.006,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0153,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.101,
+          "healthy": true,
+          "heartbeat_age_s": 0.0234,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1515,
+          "healthy": true,
+          "heartbeat_age_s": 0.0326,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2019,
+          "healthy": true,
+          "heartbeat_age_s": 0.0006,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.008,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T007"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T008",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0057,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0151,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.101,
+          "healthy": true,
+          "heartbeat_age_s": 0.0243,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0337,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2018,
+          "healthy": true,
+          "heartbeat_age_s": 0.0016,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.009,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T008"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T009",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0051,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0143,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.101,
+          "healthy": true,
+          "heartbeat_age_s": 0.0222,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0315,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2019,
+          "healthy": true,
+          "heartbeat_age_s": 0.0408,
+          "process_alive": true,
+          "sequence": 6,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0071,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T009"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T010",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0061,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0151,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1008,
+          "healthy": true,
+          "heartbeat_age_s": 0.0233,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1513,
+          "healthy": true,
+          "heartbeat_age_s": 0.032,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2017,
+          "healthy": true,
+          "heartbeat_age_s": 0.0413,
+          "process_alive": true,
+          "sequence": 6,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2503,
+          "healthy": true,
+          "heartbeat_age_s": 0.0076,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T010"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T011",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0074,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0167,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1008,
+          "healthy": true,
+          "heartbeat_age_s": 0.0261,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1512,
+          "healthy": true,
+          "heartbeat_age_s": 0.0296,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2016,
+          "healthy": true,
+          "heartbeat_age_s": 0.039,
+          "process_alive": true,
+          "sequence": 6,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2503,
+          "healthy": true,
+          "heartbeat_age_s": 0.0058,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T011"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T012",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.007,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0573,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1007,
+          "healthy": true,
+          "heartbeat_age_s": 0.0665,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1511,
+          "healthy": true,
+          "heartbeat_age_s": 0.0115,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2015,
+          "healthy": true,
+          "heartbeat_age_s": 0.0205,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0281,
+          "process_alive": true,
+          "sequence": 6,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T012"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T013",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0061,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0154,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1009,
+          "healthy": true,
+          "heartbeat_age_s": 0.0246,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.034,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2017,
+          "healthy": true,
+          "heartbeat_age_s": 0.002,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2503,
+          "healthy": true,
+          "heartbeat_age_s": 0.0095,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T013"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T014",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0066,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0159,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.101,
+          "healthy": true,
+          "heartbeat_age_s": 0.0253,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0344,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2018,
+          "healthy": true,
+          "heartbeat_age_s": 0.0025,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0099,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T014"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T015",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0108,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.02,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.101,
+          "healthy": true,
+          "heartbeat_age_s": 0.0292,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0386,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2018,
+          "healthy": true,
+          "heartbeat_age_s": 0.0067,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2503,
+          "healthy": true,
+          "heartbeat_age_s": 0.0552,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T015"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T016",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0068,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0162,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.101,
+          "healthy": true,
+          "heartbeat_age_s": 0.0256,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0349,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2019,
+          "healthy": true,
+          "heartbeat_age_s": 0.0443,
+          "process_alive": true,
+          "sequence": 6,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0257,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T016"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T017",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0066,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.016,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.101,
+          "healthy": true,
+          "heartbeat_age_s": 0.0252,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0346,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2019,
+          "healthy": true,
+          "heartbeat_age_s": 0.0425,
+          "process_alive": true,
+          "sequence": 6,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0367,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T017"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T018",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.007,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0162,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.101,
+          "healthy": true,
+          "heartbeat_age_s": 0.0254,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0347,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2018,
+          "healthy": true,
+          "heartbeat_age_s": 0.0028,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2503,
+          "healthy": true,
+          "heartbeat_age_s": 0.0101,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T018"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T019",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0071,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0163,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1009,
+          "healthy": true,
+          "heartbeat_age_s": 0.0256,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1513,
+          "healthy": true,
+          "heartbeat_age_s": 0.0349,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2017,
+          "healthy": true,
+          "heartbeat_age_s": 0.0853,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2503,
+          "healthy": true,
+          "heartbeat_age_s": 0.0016,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T019"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T020",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0064,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0157,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1009,
+          "healthy": true,
+          "heartbeat_age_s": 0.0241,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0333,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2018,
+          "healthy": true,
+          "heartbeat_age_s": 0.0014,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0086,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T020"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T021",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0067,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.016,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1009,
+          "healthy": true,
+          "heartbeat_age_s": 0.0252,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0345,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2018,
+          "healthy": true,
+          "heartbeat_age_s": 0.0024,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0098,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T021"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T022",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0067,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.016,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1009,
+          "healthy": true,
+          "heartbeat_age_s": 0.0252,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1513,
+          "healthy": true,
+          "heartbeat_age_s": 0.0345,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2017,
+          "healthy": true,
+          "heartbeat_age_s": 0.0026,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.01,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T022"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T023",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0051,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0144,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1009,
+          "healthy": true,
+          "heartbeat_age_s": 0.0237,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1513,
+          "healthy": true,
+          "heartbeat_age_s": 0.0329,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2017,
+          "healthy": true,
+          "heartbeat_age_s": 0.0009,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0083,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T023"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T024",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0061,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0154,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.101,
+          "healthy": true,
+          "heartbeat_age_s": 0.0246,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0339,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2018,
+          "healthy": true,
+          "heartbeat_age_s": 0.0017,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.009,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T024"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T025",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0048,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.014,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1009,
+          "healthy": true,
+          "heartbeat_age_s": 0.0233,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1513,
+          "healthy": true,
+          "heartbeat_age_s": 0.0326,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2017,
+          "healthy": true,
+          "heartbeat_age_s": 0.0007,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2503,
+          "healthy": true,
+          "heartbeat_age_s": 0.008,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T025"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T026",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0057,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0151,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.101,
+          "healthy": true,
+          "heartbeat_age_s": 0.0245,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0338,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2018,
+          "healthy": true,
+          "heartbeat_age_s": 0.043,
+          "process_alive": true,
+          "sequence": 6,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0049,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T026"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T027",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0038,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0131,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1009,
+          "healthy": true,
+          "heartbeat_age_s": 0.0223,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0315,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2018,
+          "healthy": true,
+          "heartbeat_age_s": 0.0408,
+          "process_alive": true,
+          "sequence": 6,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2503,
+          "healthy": true,
+          "heartbeat_age_s": 0.007,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T027"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T028",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0061,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0155,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1009,
+          "healthy": true,
+          "heartbeat_age_s": 0.0659,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1513,
+          "healthy": true,
+          "heartbeat_age_s": 0.1163,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2018,
+          "healthy": true,
+          "heartbeat_age_s": 0.0337,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0412,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T028"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T029",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0069,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0163,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1015,
+          "healthy": true,
+          "heartbeat_age_s": 0.0252,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.152,
+          "healthy": true,
+          "heartbeat_age_s": 0.0332,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2024,
+          "healthy": true,
+          "heartbeat_age_s": 0.0412,
+          "process_alive": true,
+          "sequence": 6,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0067,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T029"
+    },
+    {
+      "checks": {
+        "external_health_check": true,
+        "healthy_flag_set": true,
+        "heartbeat_advancing": true,
+        "heartbeat_fresh": true,
+        "heartbeat_origin_verified": true,
+        "heartbeat_present": true,
+        "heartbeat_sequence_monotonic": true,
+        "heartbeat_state_running": true,
+        "observed_over_window": true,
+        "policy_file_present": true,
+        "policy_hash_intact": true,
+        "process_identity_alive": true,
+        "run_id_consistent": true,
+        "state_file_valid": true
+      },
+      "expected_identity": null,
+      "heartbeat_identity": null,
+      "incident_id": "INC-H17-H17-T030",
+      "samples": [
+        {
+          "at_s": 0.0001,
+          "healthy": true,
+          "heartbeat_age_s": 0.0069,
+          "process_alive": true,
+          "sequence": 2,
+          "state": "running"
+        },
+        {
+          "at_s": 0.0505,
+          "healthy": true,
+          "heartbeat_age_s": 0.0162,
+          "process_alive": true,
+          "sequence": 3,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1009,
+          "healthy": true,
+          "heartbeat_age_s": 0.0256,
+          "process_alive": true,
+          "sequence": 4,
+          "state": "running"
+        },
+        {
+          "at_s": 0.1514,
+          "healthy": true,
+          "heartbeat_age_s": 0.0349,
+          "process_alive": true,
+          "sequence": 5,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2017,
+          "healthy": true,
+          "heartbeat_age_s": 0.003,
+          "process_alive": true,
+          "sequence": 7,
+          "state": "running"
+        },
+        {
+          "at_s": 0.2504,
+          "healthy": true,
+          "heartbeat_age_s": 0.0099,
+          "process_alive": true,
+          "sequence": 8,
+          "state": "running"
+        }
+      ],
+      "scenario_id": "H17",
+      "trial_id": "H17-T030"
+    }
+  ],
+  "run_id": "20261217T092927Z-cdb3e211",
+  "schema_version": "1.0"
+}

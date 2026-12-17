@@ -1,0 +1,23 @@
+{
+  "container_replication": false,
+  "environment_classification": "LINUX_HOST",
+  "experiment": "NEXVITA Linux Host Operational Immunity Experiment v1",
+  "heartbeat_interval_ms": 40,
+  "host_experiment_status": "EXECUTED",
+  "keep_workspaces": false,
+  "observation_seconds": 0.25,
+  "run_id": "20261217T092639Z-da1c93fa",
+  "scenario_trials": {
+    "H11": 15,
+    "H12": 15,
+    "H18": 10,
+    "H20": 15
+  },
+  "scenarios": [
+    "H08"
+  ],
+  "schema_version": "1.0",
+  "stall_threshold_s": 0.5,
+  "trials_per_scenario": 30,
+  "verify_after_run": true
+}

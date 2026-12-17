@@ -1,0 +1,1551 @@
+{
+  "records": [
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T001-r1",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3386,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T001-r1",
+        "start_ticks": 35139
+      },
+      "recovery_ms": 67.10212999996656,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T001-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T001-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T001-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T001-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T001",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T001-r2",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3388,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T001-r1-r2",
+        "start_ticks": 35213
+      },
+      "recovery_ms": 67.10212999996656,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T001-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T001-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T001-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T001-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T001",
+      "verified": true
+    },
+    {
+      "health_verified": null,
+      "incident_id": "INC-H12-H12-T001-r3",
+      "new_identity": null,
+      "recovery_ms": 67.10212999996656,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T001-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T001-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T001-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T001-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T001",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T002-r1",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3391,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T002-r1",
+        "start_ticks": 35291
+      },
+      "recovery_ms": 67.05872600002749,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T002-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T002-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T002-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T002-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T002",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T002-r2",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3393,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T002-r1-r2",
+        "start_ticks": 35369
+      },
+      "recovery_ms": 67.05872600002749,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T002-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T002-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T002-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T002-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T002",
+      "verified": true
+    },
+    {
+      "health_verified": null,
+      "incident_id": "INC-H12-H12-T002-r3",
+      "new_identity": null,
+      "recovery_ms": 67.05872600002749,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T002-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T002-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T002-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T002-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T002",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T003-r1",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3396,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T003-r1",
+        "start_ticks": 35446
+      },
+      "recovery_ms": 69.03677100007144,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T003-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T003-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T003-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T003-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T003",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T003-r2",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3398,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T003-r1-r2",
+        "start_ticks": 35523
+      },
+      "recovery_ms": 69.03677100007144,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T003-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T003-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T003-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T003-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T003",
+      "verified": true
+    },
+    {
+      "health_verified": null,
+      "incident_id": "INC-H12-H12-T003-r3",
+      "new_identity": null,
+      "recovery_ms": 69.03677100007144,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T003-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T003-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T003-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T003-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T003",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T004-r1",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3402,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T004-r1",
+        "start_ticks": 35602
+      },
+      "recovery_ms": 115.2274190000071,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T004-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T004-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T004-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T004-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T004",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T004-r2",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3404,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T004-r1-r2",
+        "start_ticks": 35676
+      },
+      "recovery_ms": 115.2274190000071,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T004-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T004-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T004-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T004-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T004",
+      "verified": true
+    },
+    {
+      "health_verified": null,
+      "incident_id": "INC-H12-H12-T004-r3",
+      "new_identity": null,
+      "recovery_ms": 115.2274190000071,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T004-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T004-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T004-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T004-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T004",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T005-r1",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3407,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T005-r1",
+        "start_ticks": 35762
+      },
+      "recovery_ms": 67.1844530000385,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T005-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T005-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T005-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T005-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T005",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T005-r2",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3409,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T005-r1-r2",
+        "start_ticks": 35839
+      },
+      "recovery_ms": 67.1844530000385,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T005-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T005-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T005-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T005-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T005",
+      "verified": true
+    },
+    {
+      "health_verified": null,
+      "incident_id": "INC-H12-H12-T005-r3",
+      "new_identity": null,
+      "recovery_ms": 67.1844530000385,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T005-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T005-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T005-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T005-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T005",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T006-r1",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3412,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T006-r1",
+        "start_ticks": 35917
+      },
+      "recovery_ms": 35.05718700006355,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T006-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T006-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T006-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T006-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T006",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T006-r2",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3414,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T006-r1-r2",
+        "start_ticks": 35994
+      },
+      "recovery_ms": 35.05718700006355,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T006-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T006-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T006-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T006-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T006",
+      "verified": true
+    },
+    {
+      "health_verified": null,
+      "incident_id": "INC-H12-H12-T006-r3",
+      "new_identity": null,
+      "recovery_ms": 35.05718700006355,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T006-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T006-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T006-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T006-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T006",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T007-r1",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3417,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T007-r1",
+        "start_ticks": 36069
+      },
+      "recovery_ms": 67.21155299999282,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T007-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T007-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T007-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T007-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T007",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T007-r2",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3419,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T007-r1-r2",
+        "start_ticks": 36146
+      },
+      "recovery_ms": 67.21155299999282,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T007-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T007-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T007-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T007-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T007",
+      "verified": true
+    },
+    {
+      "health_verified": null,
+      "incident_id": "INC-H12-H12-T007-r3",
+      "new_identity": null,
+      "recovery_ms": 67.21155299999282,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T007-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T007-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T007-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T007-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T007",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T008-r1",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3422,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T008-r1",
+        "start_ticks": 36225
+      },
+      "recovery_ms": 67.08045899995341,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T008-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T008-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T008-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T008-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T008",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T008-r2",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3425,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T008-r1-r2",
+        "start_ticks": 36302
+      },
+      "recovery_ms": 67.08045899995341,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T008-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T008-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T008-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T008-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T008",
+      "verified": true
+    },
+    {
+      "health_verified": null,
+      "incident_id": "INC-H12-H12-T008-r3",
+      "new_identity": null,
+      "recovery_ms": 67.08045899995341,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T008-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T008-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T008-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T008-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T008",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T009-r1",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3429,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T009-r1",
+        "start_ticks": 36380
+      },
+      "recovery_ms": 67.20223800004987,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T009-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T009-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T009-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T009-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T009",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T009-r2",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3431,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T009-r1-r2",
+        "start_ticks": 36458
+      },
+      "recovery_ms": 67.20223800004987,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T009-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T009-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T009-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T009-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T009",
+      "verified": true
+    },
+    {
+      "health_verified": null,
+      "incident_id": "INC-H12-H12-T009-r3",
+      "new_identity": null,
+      "recovery_ms": 67.20223800004987,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T009-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T009-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T009-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T009-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T009",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T010-r1",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3434,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T010-r1",
+        "start_ticks": 36545
+      },
+      "recovery_ms": 67.22606400006725,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T010-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T010-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T010-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T010-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T010",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T010-r2",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3436,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T010-r1-r2",
+        "start_ticks": 36648
+      },
+      "recovery_ms": 67.22606400006725,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T010-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T010-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T010-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T010-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T010",
+      "verified": true
+    },
+    {
+      "health_verified": null,
+      "incident_id": "INC-H12-H12-T010-r3",
+      "new_identity": null,
+      "recovery_ms": 67.22606400006725,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T010-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T010-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T010-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T010-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T010",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T011-r1",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3439,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T011-r1",
+        "start_ticks": 36726
+      },
+      "recovery_ms": 67.26856699998507,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T011-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T011-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T011-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T011-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T011",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T011-r2",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3441,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T011-r1-r2",
+        "start_ticks": 36804
+      },
+      "recovery_ms": 67.26856699998507,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T011-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T011-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T011-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T011-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T011",
+      "verified": true
+    },
+    {
+      "health_verified": null,
+      "incident_id": "INC-H12-H12-T011-r3",
+      "new_identity": null,
+      "recovery_ms": 67.26856699998507,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T011-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T011-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T011-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T011-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T011",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T012-r1",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3444,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T012-r1",
+        "start_ticks": 36896
+      },
+      "recovery_ms": 67.23625999995875,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T012-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T012-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T012-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T012-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T012",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T012-r2",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3446,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T012-r1-r2",
+        "start_ticks": 36976
+      },
+      "recovery_ms": 67.23625999995875,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T012-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T012-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T012-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T012-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T012",
+      "verified": true
+    },
+    {
+      "health_verified": null,
+      "incident_id": "INC-H12-H12-T012-r3",
+      "new_identity": null,
+      "recovery_ms": 67.23625999995875,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T012-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T012-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T012-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T012-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T012",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T013-r1",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3449,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T013-r1",
+        "start_ticks": 37054
+      },
+      "recovery_ms": 68.01316799999313,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T013-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T013-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T013-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T013-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T013",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T013-r2",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3451,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T013-r1-r2",
+        "start_ticks": 37132
+      },
+      "recovery_ms": 68.01316799999313,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T013-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T013-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T013-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T013-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T013",
+      "verified": true
+    },
+    {
+      "health_verified": null,
+      "incident_id": "INC-H12-H12-T013-r3",
+      "new_identity": null,
+      "recovery_ms": 68.01316799999313,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T013-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T013-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T013-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T013-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T013",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T014-r1",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3454,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T014-r1",
+        "start_ticks": 37222
+      },
+      "recovery_ms": 67.17009099997995,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T014-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T014-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T014-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T014-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T014",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T014-r2",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3456,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T014-r1-r2",
+        "start_ticks": 37300
+      },
+      "recovery_ms": 67.17009099997995,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T014-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T014-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T014-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T014-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T014",
+      "verified": true
+    },
+    {
+      "health_verified": null,
+      "incident_id": "INC-H12-H12-T014-r3",
+      "new_identity": null,
+      "recovery_ms": 67.17009099997995,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T014-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T014-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T014-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T014-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T014",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T015-r1",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3459,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T015-r1",
+        "start_ticks": 37380
+      },
+      "recovery_ms": 69.70424699994737,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T015-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T015-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T015-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T015-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T015",
+      "verified": true
+    },
+    {
+      "health_verified": true,
+      "incident_id": "INC-H12-H12-T015-r2",
+      "new_identity": {
+        "boot_id": "b61ba1ab-d27b-4e7c-96d5-dcff17cffce6",
+        "pid": 3463,
+        "run_id": "20261217T092803Z-6eb473f3-H12-T015-r1-r2",
+        "start_ticks": 37457
+      },
+      "recovery_ms": 69.70424699994737,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T015-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T015-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T015-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T015-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T015",
+      "verified": true
+    },
+    {
+      "health_verified": null,
+      "incident_id": "INC-H12-H12-T015-r3",
+      "new_identity": null,
+      "recovery_ms": 69.70424699994737,
+      "restart_attempts": [
+        {
+          "attempt": 1,
+          "backoff_s": 0.15,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T015-r1",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T015-r1",
+          "started": true,
+          "success": true
+        },
+        {
+          "attempt": 2,
+          "backoff_s": 0.3,
+          "detail": "health verified",
+          "health_verified": true,
+          "incident_id": "INC-H12-H12-T015-r2",
+          "run_id": "20261217T092803Z-6eb473f3-H12-T015-r1-r2",
+          "started": true,
+          "success": true
+        }
+      ],
+      "scenario_id": "H12",
+      "trial_id": "H12-T015",
+      "verified": true
+    }
+  ],
+  "run_id": "20261217T092803Z-6eb473f3",
+  "schema_version": "1.0"
+}

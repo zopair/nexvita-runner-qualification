@@ -1,0 +1,44 @@
+NEXVITA Linux Host Operational Immunity Experiment v1
+run id       : 20261217T092358Z-df95d597
+environment  : LINUX_HOST (confidence medium, host indicators 3, container indicators 0)
+bundle       : /srv/lab/results/20261217T092358Z-df95d597
+
+[H02] detect unexpected exit — 30 trial(s)
+  H02-T001 PASSED
+  H02-T002 PASSED
+  H02-T003 PASSED
+  H02-T004 PASSED
+  H02-T005 PASSED
+  H02-T006 PASSED
+  H02-T007 PASSED
+  H02-T008 FAILED       expected {'detected_process_dead': True, 'status': 'PASSED'} but observed {'detected_process_dead': True, 'status': 'FAILED'}
+  H02-T009 PASSED
+  H02-T010 PASSED
+  H02-T011 PASSED
+  H02-T012 PASSED
+  H02-T013 PASSED
+  H02-T014 PASSED
+  H02-T015 PASSED
+  H02-T016 PASSED
+  H02-T017 PASSED
+  H02-T018 PASSED
+  H02-T019 PASSED
+  H02-T020 PASSED
+  H02-T021 PASSED
+  H02-T022 PASSED
+  H02-T023 PASSED
+  H02-T024 PASSED
+  H02-T025 PASSED
+  H02-T026 PASSED
+  H02-T027 PASSED
+  H02-T028 PASSED
+  H02-T029 PASSED
+  H02-T030 PASSED
+  -> 29/30 trials met their expectation
+
+trials       : 30 (29 met their expectation)
+wall time    : 24.1 s
+events       : 270 chained
+manifest     : 81562c671ec5d0ace4c45d9c6dd95878a7e5b7108cbd83d8d99ee89038524871
+verification : skipped (--no-verify)
+result       : FAILED (exit 1)

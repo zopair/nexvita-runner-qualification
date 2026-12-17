@@ -1,0 +1,122 @@
+{
+  "detection_ms": null,
+  "environment_classification": "LINUX_HOST",
+  "host_experiment": {
+    "missing_proof": [],
+    "reason": null,
+    "status": "EXECUTED"
+  },
+  "per_scenario": {
+    "H01": {
+      "detection_ms": {
+        "max": 1.311,
+        "mean": 0.766,
+        "mean_ci95_normal": [
+          0.728,
+          0.803
+        ],
+        "median": 0.751,
+        "min": 0.718,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.105
+      },
+      "failure_causes": [],
+      "failures": 0,
+      "goal": "prove a started process is monitored with a real heartbeat",
+      "heartbeat_samples": {
+        "max": 6.0,
+        "mean": 6.0,
+        "mean_ci95_normal": [
+          6.0,
+          6.0
+        ],
+        "median": 6.0,
+        "min": 6.0,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.0
+      },
+      "name": "start and monitor a test process",
+      "recovery_ms": {
+        "max": 330.65,
+        "mean": 324.931,
+        "mean_ci95_normal": [
+          324.322,
+          325.541
+        ],
+        "median": 324.832,
+        "min": 322.505,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 1.703
+      },
+      "restart_attempts": {
+        "max": 0.0,
+        "mean": 0.0,
+        "mean_ci95_normal": [
+          0.0,
+          0.0
+        ],
+        "median": 0.0,
+        "min": 0.0,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.0
+      },
+      "statuses": [
+        "NO_ACTION"
+      ],
+      "success_rate": 1.0,
+      "success_rate_ci95": {
+        "high": 1.0,
+        "low": 0.886487,
+        "method": "Wilson score interval, 95%",
+        "point": 1.0
+      },
+      "successes": 30,
+      "trials": 30
+    }
+  },
+  "recovery_ms": null,
+  "restart_attempts": {
+    "max": 0.0,
+    "mean": 0.0,
+    "mean_ci95_normal": [
+      0.0,
+      0.0
+    ],
+    "median": 0.0,
+    "min": 0.0,
+    "n": 30,
+    "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+    "stdev": 0.0
+  },
+  "run_id": "20261217T092343Z-532c49b6",
+  "schema_version": "1.0",
+  "statistics_method": {
+    "latency": "mean with a 95% normal-approximation interval, plus median, min, max and sample standard deviation",
+    "rate": "Wilson score interval, 95%",
+    "why_not_mean_alone": "latency distributions are skewed; the median and the range are reported beside the mean"
+  },
+  "totals": {
+    "attempts": 30,
+    "clean_trials": 30,
+    "cleanup_failures": 0,
+    "failures": 0,
+    "false_alarm_rate": 0.0,
+    "false_alarms": 0,
+    "fault_trials": 0,
+    "incidents": 30,
+    "scenarios": 1,
+    "success_rate": 1.0,
+    "success_rate_ci95": {
+      "high": 1.0,
+      "low": 0.886487,
+      "method": "Wilson score interval, 95%",
+      "point": 1.0
+    },
+    "successes": 30,
+    "wall_seconds": 15.094
+  }
+}

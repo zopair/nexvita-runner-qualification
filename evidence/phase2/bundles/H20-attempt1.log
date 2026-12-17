@@ -1,0 +1,29 @@
+NEXVITA Linux Host Operational Immunity Experiment v1
+run id       : 20261217T093010Z-1131f625
+environment  : LINUX_HOST (confidence medium, host indicators 3, container indicators 0)
+bundle       : /srv/lab/results/20261217T093010Z-1131f625
+
+[H20] resource consumption limits — 15 trial(s)
+  H20-T001 PASSED
+  H20-T002 PASSED
+  H20-T003 FAILED       expected {'peak_within_limit': True, 'recovered': True} but observed {'peak_within_limit': True, 'recovered': False}
+  H20-T004 PASSED
+  H20-T005 PASSED
+  H20-T006 PASSED
+  H20-T007 PASSED
+  H20-T008 PASSED
+  H20-T009 PASSED
+  H20-T010 PASSED
+  H20-T011 PASSED
+  H20-T012 PASSED
+  H20-T013 FAILED       expected {'peak_within_limit': True, 'recovered': True} but observed {'peak_within_limit': True, 'recovered': False}
+  H20-T014 PASSED
+  H20-T015 PASSED
+  -> 13/15 trials met their expectation
+
+trials       : 15 (13 met their expectation)
+wall time    : 50.8 s
+events       : 125 chained
+manifest     : c68eecd5be419922bf3e3ce8a3b065b822e40bbe6f1b38b1ff0fcfff8c86a4b9
+verification : skipped (--no-verify)
+result       : FAILED (exit 1)

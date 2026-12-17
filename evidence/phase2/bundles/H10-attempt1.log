@@ -1,0 +1,44 @@
+NEXVITA Linux Host Operational Immunity Experiment v1
+run id       : 20261217T092727Z-005b84d1
+environment  : LINUX_HOST (confidence medium, host indicators 3, container indicators 0)
+bundle       : /srv/lab/results/20261217T092727Z-005b84d1
+
+[H10] verify heartbeat advance after recovery — 30 trial(s)
+  H10-T001 PASSED
+  H10-T002 PASSED
+  H10-T003 PASSED
+  H10-T004 PASSED
+  H10-T005 PASSED
+  H10-T006 PASSED
+  H10-T007 PASSED
+  H10-T008 PASSED
+  H10-T009 PASSED
+  H10-T010 PASSED
+  H10-T011 PASSED
+  H10-T012 PASSED
+  H10-T013 PASSED
+  H10-T014 PASSED
+  H10-T015 PASSED
+  H10-T016 PASSED
+  H10-T017 PASSED
+  H10-T018 PASSED
+  H10-T019 PASSED
+  H10-T020 PASSED
+  H10-T021 PASSED
+  H10-T022 PASSED
+  H10-T023 PASSED
+  H10-T024 PASSED
+  H10-T025 PASSED
+  H10-T026 PASSED
+  H10-T027 PASSED
+  H10-T028 PASSED
+  H10-T029 PASSED
+  H10-T030 PASSED
+  -> 30/30 trials met their expectation
+
+trials       : 30 (30 met their expectation)
+wall time    : 23.7 s
+events       : 270 chained
+manifest     : e87bb5561424b42fb2fe66df1de07accc1c9f0a3b2d30f5d64406d83ac0dc35f
+verification : skipped (--no-verify)
+result       : PASSED (exit 0)

@@ -1,0 +1,44 @@
+NEXVITA Linux Host Operational Immunity Experiment v1
+run id       : 20261217T092528Z-790c39cb
+environment  : LINUX_HOST (confidence medium, host indicators 3, container indicators 0)
+bundle       : /srv/lab/results/20261217T092528Z-790c39cb
+
+[H05] detect deletion of a monitored file — 30 trial(s)
+  H05-T001 PASSED
+  H05-T002 PASSED
+  H05-T003 PASSED
+  H05-T004 PASSED
+  H05-T005 PASSED
+  H05-T006 PASSED
+  H05-T007 PASSED
+  H05-T008 PASSED
+  H05-T009 PASSED
+  H05-T010 PASSED
+  H05-T011 PASSED
+  H05-T012 PASSED
+  H05-T013 PASSED
+  H05-T014 PASSED
+  H05-T015 PASSED
+  H05-T016 PASSED
+  H05-T017 PASSED
+  H05-T018 PASSED
+  H05-T019 PASSED
+  H05-T020 PASSED
+  H05-T021 PASSED
+  H05-T022 PASSED
+  H05-T023 PASSED
+  H05-T024 PASSED
+  H05-T025 PASSED
+  H05-T026 PASSED
+  H05-T027 PASSED
+  H05-T028 PASSED
+  H05-T029 PASSED
+  H05-T030 PASSED
+  -> 30/30 trials met their expectation
+
+trials       : 30 (30 met their expectation)
+wall time    : 23.4 s
+events       : 270 chained
+manifest     : 24464bb302f24b5530b1ff9689778d50892fee978c59f5bfeb13116c06130f8d
+verification : skipped (--no-verify)
+result       : PASSED (exit 0)

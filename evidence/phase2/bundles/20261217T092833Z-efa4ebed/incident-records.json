@@ -1,0 +1,1686 @@
+{
+  "incidents": [
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T001-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T001-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T001-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7455019999724755,
+        "recovery_ms": 35.03458499994849
+      },
+      "trial_id": "H14-T001"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T002-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T002-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T002-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7511009999916496,
+        "recovery_ms": 67.11606300001449
+      },
+      "trial_id": "H14-T002"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T003-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T003-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T003-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7614060000378231,
+        "recovery_ms": 67.12248200005888
+      },
+      "trial_id": "H14-T003"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T004-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T004-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T004-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7393930000034743,
+        "recovery_ms": 67.00981599999523
+      },
+      "trial_id": "H14-T004"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T005-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T005-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T005-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7558869999684248,
+        "recovery_ms": 67.03279799995698
+      },
+      "trial_id": "H14-T005"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T006-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T006-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T006-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7637100000010832,
+        "recovery_ms": 18.913536000013664
+      },
+      "trial_id": "H14-T006"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T007-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T007-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T007-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7281970000008187,
+        "recovery_ms": 71.05078000000731
+      },
+      "trial_id": "H14-T007"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T008-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T008-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T008-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7833380000192847,
+        "recovery_ms": 67.01121700001522
+      },
+      "trial_id": "H14-T008"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T009-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T009-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T009-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7055030000060469,
+        "recovery_ms": 66.97557300003609
+      },
+      "trial_id": "H14-T009"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T010-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T010-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T010-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7321520000118653,
+        "recovery_ms": 67.08200000002762
+      },
+      "trial_id": "H14-T010"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T011-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T011-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T011-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7049230000006901,
+        "recovery_ms": 66.93255000004683
+      },
+      "trial_id": "H14-T011"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T012-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T012-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T012-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.737681000032353,
+        "recovery_ms": 67.01799599994729
+      },
+      "trial_id": "H14-T012"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T013-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T013-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T013-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7224180000093838,
+        "recovery_ms": 67.1980719999965
+      },
+      "trial_id": "H14-T013"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T014-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T014-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T014-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7238100000108716,
+        "recovery_ms": 67.08567700007961
+      },
+      "trial_id": "H14-T014"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T015-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T015-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T015-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7596829999556576,
+        "recovery_ms": 67.10707799993543
+      },
+      "trial_id": "H14-T015"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T016-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T016-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T016-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7191329999614027,
+        "recovery_ms": 35.28960599999209
+      },
+      "trial_id": "H14-T016"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T017-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T017-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T017-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7420680000223001,
+        "recovery_ms": 67.06438399999115
+      },
+      "trial_id": "H14-T017"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T018-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T018-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T018-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7751759999905516,
+        "recovery_ms": 67.09000100005369
+      },
+      "trial_id": "H14-T018"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T019-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T019-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T019-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7716210000126011,
+        "recovery_ms": 67.1309320000546
+      },
+      "trial_id": "H14-T019"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T020-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T020-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T020-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7452719999605506,
+        "recovery_ms": 67.18082600008302
+      },
+      "trial_id": "H14-T020"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T021-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T021-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T021-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7533439999747316,
+        "recovery_ms": 67.18903799998088
+      },
+      "trial_id": "H14-T021"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T022-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T022-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T022-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7559879999803343,
+        "recovery_ms": 79.41257299989957
+      },
+      "trial_id": "H14-T022"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T023-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T023-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T023-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.77784000001202,
+        "recovery_ms": 67.14648600001283
+      },
+      "trial_id": "H14-T023"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T024-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T024-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T024-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7328540000344219,
+        "recovery_ms": 21.368094999957066
+      },
+      "trial_id": "H14-T024"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T025-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T025-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T025-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7487170000217702,
+        "recovery_ms": 34.87658900007773
+      },
+      "trial_id": "H14-T025"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T026-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T026-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T026-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7461229999989882,
+        "recovery_ms": 67.16291899994076
+      },
+      "trial_id": "H14-T026"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T027-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T027-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T027-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.8774370000423914,
+        "recovery_ms": 67.13739099996019
+      },
+      "trial_id": "H14-T027"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T028-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T028-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T028-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7602739999583719,
+        "recovery_ms": 67.10597599999346
+      },
+      "trial_id": "H14-T028"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T029-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T029-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T029-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7524019999891607,
+        "recovery_ms": 77.0043809999379
+      },
+      "trial_id": "H14-T029"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": false,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H14-H14-T030-b",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "evidence_log_tampered",
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "evidence chain is not intact, so the record is not trusted",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H14-H14-T030-b",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H14-H14-T030-b",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H14",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7080370000380753,
+        "recovery_ms": 66.99572299993406
+      },
+      "trial_id": "H14-T030"
+    }
+  ],
+  "run_id": "20261217T092833Z-efa4ebed",
+  "schema_version": "1.0"
+}

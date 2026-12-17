@@ -1,0 +1,2016 @@
+{
+  "incidents": [
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T001",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T001",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T001",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.8084049999865783,
+        "recovery_ms": 617.719319000031
+      },
+      "trial_id": "H07-T001"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T002",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T002",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T002",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7179020000194214,
+        "recovery_ms": 618.5343289999992
+      },
+      "trial_id": "H07-T002"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T003",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T003",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T003",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7377109999993081,
+        "recovery_ms": 618.4532180000417
+      },
+      "trial_id": "H07-T003"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T004",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T004",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T004",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.6906010000022889,
+        "recovery_ms": 584.3320360000064
+      },
+      "trial_id": "H07-T004"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T005",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T005",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T005",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7216369999980543,
+        "recovery_ms": 657.4788149999904
+      },
+      "trial_id": "H07-T005"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T006",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T006",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T006",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7442099999934726,
+        "recovery_ms": 617.8574370000547
+      },
+      "trial_id": "H07-T006"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T007",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T007",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T007",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7248320000030617,
+        "recovery_ms": 585.5363979999879
+      },
+      "trial_id": "H07-T007"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T008",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T008",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T008",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.6823180000026241,
+        "recovery_ms": 617.5377049999611
+      },
+      "trial_id": "H07-T008"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T009",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T009",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T009",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7229489999929228,
+        "recovery_ms": 616.1337790000516
+      },
+      "trial_id": "H07-T009"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T010",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T010",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T010",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7159190000152194,
+        "recovery_ms": 618.3862100000113
+      },
+      "trial_id": "H07-T010"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T011",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T011",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T011",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7152570000243941,
+        "recovery_ms": 617.5919249999708
+      },
+      "trial_id": "H07-T011"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T012",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T012",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T012",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7085069999845928,
+        "recovery_ms": 627.9649700000505
+      },
+      "trial_id": "H07-T012"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T013",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T013",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T013",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7199850000176866,
+        "recovery_ms": 617.3900629999878
+      },
+      "trial_id": "H07-T013"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T014",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T014",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T014",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7189329999732763,
+        "recovery_ms": 616.7204890000448
+      },
+      "trial_id": "H07-T014"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T015",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T015",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T015",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7021879999911107,
+        "recovery_ms": 616.6476639999985
+      },
+      "trial_id": "H07-T015"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T016",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T016",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T016",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7181419999824357,
+        "recovery_ms": 617.9641930000059
+      },
+      "trial_id": "H07-T016"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T017",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T017",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T017",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.6870760000197151,
+        "recovery_ms": 616.9895229999725
+      },
+      "trial_id": "H07-T017"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T018",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T018",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T018",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.6920430000150191,
+        "recovery_ms": 618.3527169999934
+      },
+      "trial_id": "H07-T018"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T019",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T019",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T019",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7362989999819547,
+        "recovery_ms": 617.4661159999459
+      },
+      "trial_id": "H07-T019"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T020",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T020",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T020",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7097989999920173,
+        "recovery_ms": 617.1088869999721
+      },
+      "trial_id": "H07-T020"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T021",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T021",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T021",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7430289999774686,
+        "recovery_ms": 617.9996189999883
+      },
+      "trial_id": "H07-T021"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T022",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T022",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T022",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.6749880000143094,
+        "recovery_ms": 617.5354060000018
+      },
+      "trial_id": "H07-T022"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T023",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T023",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T023",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7253119999859337,
+        "recovery_ms": 619.2578319999598
+      },
+      "trial_id": "H07-T023"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T024",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T024",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T024",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7325839999907657,
+        "recovery_ms": 667.7543159999573
+      },
+      "trial_id": "H07-T024"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T025",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T025",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T025",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7112519999736833,
+        "recovery_ms": 616.6983590000541
+      },
+      "trial_id": "H07-T025"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T026",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T026",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T026",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.6975109999984852,
+        "recovery_ms": 616.4325940000026
+      },
+      "trial_id": "H07-T026"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T027",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T027",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T027",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7219579999855341,
+        "recovery_ms": 616.2080720000631
+      },
+      "trial_id": "H07-T027"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T028",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T028",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T028",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.7372700000018995,
+        "recovery_ms": 865.5204309999931
+      },
+      "trial_id": "H07-T028"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T029",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T029",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T029",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.6839710000008381,
+        "recovery_ms": 625.8832669999492
+      },
+      "trial_id": "H07-T029"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": true,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": true,
+        "heartbeat_advancing": true,
+        "identity_verified_before_signal": true,
+        "new_process_identity": true,
+        "policy_hash_intact": true,
+        "process_contained": true,
+        "repaired_state_clean": true,
+        "restore_verified": true,
+        "start_successful": true,
+        "state_file_valid": true
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H07-H07-T030",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {
+          "external_health_check": true,
+          "healthy_flag_set": true,
+          "heartbeat_advancing": true,
+          "heartbeat_fresh": true,
+          "heartbeat_origin_verified": true,
+          "heartbeat_present": true,
+          "heartbeat_sequence_monotonic": true,
+          "heartbeat_state_running": true,
+          "observed_over_window": true,
+          "policy_file_present": true,
+          "policy_hash_intact": true,
+          "process_identity_alive": true,
+          "run_id_consistent": true,
+          "state_file_valid": true
+        },
+        "passed": true
+      },
+      "incident_id": "INC-H07-H07-T030",
+      "restart": {
+        "started": true
+      },
+      "restore": {
+        "incident_id": "INC-H07-H07-T030",
+        "required": true,
+        "verified": true
+      },
+      "scenario_id": "H07",
+      "status": "PASSED",
+      "timings_ms": {
+        "detection_ms": 0.697210999987874,
+        "recovery_ms": 617.8162460000749
+      },
+      "trial_id": "H07-T030"
+    }
+  ],
+  "run_id": "20261217T092615Z-d1a6f979",
+  "schema_version": "1.0"
+}

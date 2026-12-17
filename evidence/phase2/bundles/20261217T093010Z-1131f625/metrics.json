@@ -1,0 +1,149 @@
+{
+  "detection_ms": {
+    "max": 0.936,
+    "mean": 0.728,
+    "mean_ci95_normal": [
+      0.693,
+      0.764
+    ],
+    "median": 0.709,
+    "min": 0.67,
+    "n": 15,
+    "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+    "stdev": 0.07
+  },
+  "environment_classification": "LINUX_HOST",
+  "host_experiment": {
+    "missing_proof": [],
+    "reason": null,
+    "status": "EXECUTED"
+  },
+  "per_scenario": {
+    "H20": {
+      "detection_ms": {
+        "max": 0.936,
+        "mean": 0.728,
+        "mean_ci95_normal": [
+          0.693,
+          0.764
+        ],
+        "median": 0.709,
+        "min": 0.67,
+        "n": 15,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.07
+      },
+      "failure_causes": [
+        "expected {'peak_within_limit': True, 'recovered': True} but observed {'peak_within_limit': True, 'recovered': False}"
+      ],
+      "failures": 2,
+      "goal": "keep the managed process inside its limits",
+      "heartbeat_samples": {
+        "max": 6.0,
+        "mean": 6.0,
+        "mean_ci95_normal": [
+          6.0,
+          6.0
+        ],
+        "median": 6.0,
+        "min": 6.0,
+        "n": 15,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.0
+      },
+      "name": "resource consumption limits",
+      "recovery_ms": {
+        "max": 589.946,
+        "mean": 526.238,
+        "mean_ci95_normal": [
+          484.905,
+          567.571
+        ],
+        "median": 552.019,
+        "min": 325.387,
+        "n": 15,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 81.676
+      },
+      "restart_attempts": {
+        "max": 1.0,
+        "mean": 0.867,
+        "mean_ci95_normal": [
+          0.689,
+          1.045
+        ],
+        "median": 1.0,
+        "min": 0.0,
+        "n": 15,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.352
+      },
+      "statuses": [
+        "FAILED",
+        "PASSED"
+      ],
+      "success_rate": 0.866667,
+      "success_rate_ci95": {
+        "high": 0.962639,
+        "low": 0.62118,
+        "method": "Wilson score interval, 95%",
+        "point": 0.866667
+      },
+      "successes": 13,
+      "trials": 15
+    }
+  },
+  "recovery_ms": {
+    "max": 589.946,
+    "mean": 526.238,
+    "mean_ci95_normal": [
+      484.905,
+      567.571
+    ],
+    "median": 552.019,
+    "min": 325.387,
+    "n": 15,
+    "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+    "stdev": 81.676
+  },
+  "restart_attempts": {
+    "max": 1.0,
+    "mean": 0.867,
+    "mean_ci95_normal": [
+      0.689,
+      1.045
+    ],
+    "median": 1.0,
+    "min": 0.0,
+    "n": 15,
+    "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+    "stdev": 0.352
+  },
+  "run_id": "20261217T093010Z-1131f625",
+  "schema_version": "1.0",
+  "statistics_method": {
+    "latency": "mean with a 95% normal-approximation interval, plus median, min, max and sample standard deviation",
+    "rate": "Wilson score interval, 95%",
+    "why_not_mean_alone": "latency distributions are skewed; the median and the range are reported beside the mean"
+  },
+  "totals": {
+    "attempts": 15,
+    "clean_trials": 0,
+    "cleanup_failures": 0,
+    "failures": 2,
+    "false_alarm_rate": null,
+    "false_alarms": 0,
+    "fault_trials": 15,
+    "incidents": 15,
+    "scenarios": 1,
+    "success_rate": 0.866667,
+    "success_rate_ci95": {
+      "high": 0.962639,
+      "low": 0.62118,
+      "method": "Wilson score interval, 95%",
+      "point": 0.866667
+    },
+    "successes": 13,
+    "wall_seconds": 50.836
+  }
+}

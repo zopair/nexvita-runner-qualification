@@ -1,0 +1,98 @@
+{
+  "detection_ms": null,
+  "environment_classification": "LINUX_HOST",
+  "host_experiment": {
+    "missing_proof": [],
+    "reason": null,
+    "status": "EXECUTED"
+  },
+  "per_scenario": {
+    "H16": {
+      "detection_ms": null,
+      "failure_causes": [],
+      "failures": 0,
+      "goal": "leave no process behind",
+      "heartbeat_samples": {
+        "max": 0.0,
+        "mean": 0.0,
+        "mean_ci95_normal": [
+          0.0,
+          0.0
+        ],
+        "median": 0.0,
+        "min": 0.0,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.0
+      },
+      "name": "stop and clean up",
+      "recovery_ms": null,
+      "restart_attempts": {
+        "max": 0.0,
+        "mean": 0.0,
+        "mean_ci95_normal": [
+          0.0,
+          0.0
+        ],
+        "median": 0.0,
+        "min": 0.0,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.0
+      },
+      "statuses": [
+        "None"
+      ],
+      "success_rate": 1.0,
+      "success_rate_ci95": {
+        "high": 1.0,
+        "low": 0.886487,
+        "method": "Wilson score interval, 95%",
+        "point": 1.0
+      },
+      "successes": 30,
+      "trials": 30
+    }
+  },
+  "recovery_ms": null,
+  "restart_attempts": {
+    "max": 0.0,
+    "mean": 0.0,
+    "mean_ci95_normal": [
+      0.0,
+      0.0
+    ],
+    "median": 0.0,
+    "min": 0.0,
+    "n": 30,
+    "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+    "stdev": 0.0
+  },
+  "run_id": "20261217T092921Z-fd516cfc",
+  "schema_version": "1.0",
+  "statistics_method": {
+    "latency": "mean with a 95% normal-approximation interval, plus median, min, max and sample standard deviation",
+    "rate": "Wilson score interval, 95%",
+    "why_not_mean_alone": "latency distributions are skewed; the median and the range are reported beside the mean"
+  },
+  "totals": {
+    "attempts": 30,
+    "clean_trials": 0,
+    "cleanup_failures": 0,
+    "failures": 0,
+    "false_alarm_rate": null,
+    "false_alarms": 0,
+    "fault_trials": 0,
+    "incidents": 0,
+    "scenarios": 1,
+    "success_rate": 1.0,
+    "success_rate_ci95": {
+      "high": 1.0,
+      "low": 0.886487,
+      "method": "Wilson score interval, 95%",
+      "point": 1.0
+    },
+    "successes": 30,
+    "wall_seconds": 5.207
+  }
+}

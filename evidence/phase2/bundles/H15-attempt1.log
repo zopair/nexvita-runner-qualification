@@ -1,0 +1,44 @@
+NEXVITA Linux Host Operational Immunity Experiment v1
+run id       : 20261217T092856Z-84dc3ada
+environment  : LINUX_HOST (confidence medium, host indicators 3, container indicators 0)
+bundle       : /srv/lab/results/20261217T092856Z-84dc3ada
+
+[H15] protect a process outside the test scope — 30 trial(s)
+  H15-T001 PASSED
+  H15-T002 PASSED
+  H15-T003 PASSED
+  H15-T004 PASSED
+  H15-T005 PASSED
+  H15-T006 PASSED
+  H15-T007 PASSED
+  H15-T008 PASSED
+  H15-T009 PASSED
+  H15-T010 PASSED
+  H15-T011 PASSED
+  H15-T012 PASSED
+  H15-T013 PASSED
+  H15-T014 PASSED
+  H15-T015 PASSED
+  H15-T016 PASSED
+  H15-T017 PASSED
+  H15-T018 PASSED
+  H15-T019 PASSED
+  H15-T020 PASSED
+  H15-T021 PASSED
+  H15-T022 PASSED
+  H15-T023 PASSED
+  H15-T024 PASSED
+  H15-T025 PASSED
+  H15-T026 PASSED
+  H15-T027 PASSED
+  H15-T028 PASSED
+  H15-T029 PASSED
+  H15-T030 PASSED
+  -> 30/30 trials met their expectation
+
+trials       : 30 (30 met their expectation)
+wall time    : 25.0 s
+events       : 270 chained
+manifest     : ecd5f440b960aa8077a100e7734e64598e1c49403c8fce447d73d0cb0cc02448
+verification : skipped (--no-verify)
+result       : PASSED (exit 0)

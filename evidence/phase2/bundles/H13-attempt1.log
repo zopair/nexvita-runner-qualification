@@ -1,0 +1,44 @@
+NEXVITA Linux Host Operational Immunity Experiment v1
+run id       : 20261217T092827Z-0477a027
+environment  : LINUX_HOST (confidence medium, host indicators 3, container indicators 0)
+bundle       : /srv/lab/results/20261217T092827Z-0477a027
+
+[H13] refuse an unsound restore source — 30 trial(s)
+  H13-T001 PASSED
+  H13-T002 PASSED
+  H13-T003 PASSED
+  H13-T004 PASSED
+  H13-T005 PASSED
+  H13-T006 PASSED
+  H13-T007 PASSED
+  H13-T008 PASSED
+  H13-T009 PASSED
+  H13-T010 PASSED
+  H13-T011 PASSED
+  H13-T012 PASSED
+  H13-T013 PASSED
+  H13-T014 PASSED
+  H13-T015 PASSED
+  H13-T016 PASSED
+  H13-T017 PASSED
+  H13-T018 PASSED
+  H13-T019 PASSED
+  H13-T020 PASSED
+  H13-T021 PASSED
+  H13-T022 PASSED
+  H13-T023 PASSED
+  H13-T024 PASSED
+  H13-T025 PASSED
+  H13-T026 PASSED
+  H13-T027 PASSED
+  H13-T028 PASSED
+  H13-T029 PASSED
+  H13-T030 PASSED
+  -> 30/30 trials met their expectation
+
+trials       : 30 (30 met their expectation)
+wall time    : 5.8 s
+events       : 270 chained
+manifest     : 0c0ee1ca4ea4bbfed59ec7cc2388ed6ad5c28341603f7e0b8a8c8bc9c69dda20
+verification : skipped (--no-verify)
+result       : PASSED (exit 0)

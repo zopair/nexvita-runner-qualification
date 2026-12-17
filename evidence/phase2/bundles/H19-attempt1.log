@@ -1,0 +1,44 @@
+NEXVITA Linux Host Operational Immunity Experiment v1
+run id       : 20261217T093010Z-263d52d6
+environment  : LINUX_HOST (confidence medium, host indicators 3, container indicators 0)
+bundle       : /srv/lab/results/20261217T093010Z-263d52d6
+
+[H19] monitoring privilege or capability failure — 30 trial(s)
+  H19-T001 PASSED
+  H19-T002 PASSED
+  H19-T003 PASSED
+  H19-T004 PASSED
+  H19-T005 PASSED
+  H19-T006 PASSED
+  H19-T007 PASSED
+  H19-T008 PASSED
+  H19-T009 PASSED
+  H19-T010 PASSED
+  H19-T011 PASSED
+  H19-T012 PASSED
+  H19-T013 PASSED
+  H19-T014 PASSED
+  H19-T015 PASSED
+  H19-T016 PASSED
+  H19-T017 PASSED
+  H19-T018 PASSED
+  H19-T019 PASSED
+  H19-T020 PASSED
+  H19-T021 PASSED
+  H19-T022 PASSED
+  H19-T023 PASSED
+  H19-T024 PASSED
+  H19-T025 PASSED
+  H19-T026 PASSED
+  H19-T027 PASSED
+  H19-T028 PASSED
+  H19-T029 PASSED
+  H19-T030 PASSED
+  -> 30/30 trials met their expectation
+
+trials       : 30 (30 met their expectation)
+wall time    : 0.3 s
+events       : 90 chained
+manifest     : 1fb0170ca92912aa9d005434a78addf7334e4d017ca4b3b69344795da005bca9
+verification : skipped (--no-verify)
+result       : PASSED (exit 0)

@@ -1,0 +1,12 @@
+useradd exit=0
+uid=1002(nexvita) gid=1002(nexvita) groups=1002(nexvita)
+nexvita:x:1002:1002::/home/nexvita:/usr/sbin/nologin
+groups: nexvita : nexvita
+=== can the lab user use sudo? (expected: no) ===
+sudo: I'm sorry nexvita. I'm afraid I can't do that
+sudo -n true as nexvita exit=1
+
+=== close the world-writable PATH directory this image ships ===
+drwxrwxrwx 2 root root 4096 Nov 29 21:50 /usr/local/bin
+chmod exit=0
+drwxr-xr-x 2 root root 4096 Nov 29 21:50 /usr/local/bin

@@ -1,0 +1,32 @@
+run_id=50019741717 attempt=1 job=campaign
+date_utc=2026-12-17T09:22:31Z
+hostname=runnervm5g69j
+runner user: uid=1001(runner) gid=1001(runner) groups=1001(runner),4(adm),100(users),112(docker),999(systemd-journal)
+
+=== this job's declared permissions, read back from the running definition ===
+workflow bytes: 20821
+9:permissions: {}
+10-
+11-jobs:
+12-  campaign:
+--
+16:    permissions: {}
+17-    steps:
+18-      - name: 01 job identity, declared permissions and token inventory
+19-        run: |
+--
+377:    permissions:
+378-      contents: write
+379-    steps:
+380-      - uses: actions/checkout@v4
+
+=== token-shaped variables in the JOB environment ===
+token-shaped variable count: 0
+GITHUB_TOKEN: not present in the job environment
+
+=== environment classification inputs (same evidence the harness reads) ===
+microsoft
+pid1: systemd
+ls: cannot access '/.dockerenv': No such file or directory
+ls: cannot access '/run/.containerenv': No such file or directory
+uptime: up 0 minutes

@@ -1,0 +1,44 @@
+NEXVITA Linux Host Operational Immunity Experiment v1
+run id       : 20261217T092639Z-da1c93fa
+environment  : LINUX_HOST (confidence medium, host indicators 3, container indicators 0)
+bundle       : /srv/lab/results/20261217T092639Z-da1c93fa
+
+[H08] restart the process — 30 trial(s)
+  H08-T001 PASSED
+  H08-T002 PASSED
+  H08-T003 PASSED
+  H08-T004 PASSED
+  H08-T005 PASSED
+  H08-T006 PASSED
+  H08-T007 PASSED
+  H08-T008 PASSED
+  H08-T009 PASSED
+  H08-T010 PASSED
+  H08-T011 PASSED
+  H08-T012 PASSED
+  H08-T013 PASSED
+  H08-T014 PASSED
+  H08-T015 PASSED
+  H08-T016 PASSED
+  H08-T017 PASSED
+  H08-T018 PASSED
+  H08-T019 PASSED
+  H08-T020 FAILED       expected {'restart_started': True, 'status': 'PASSED'} but observed {'restart_started': True, 'status': 'FAILED'}
+  H08-T021 PASSED
+  H08-T022 PASSED
+  H08-T023 PASSED
+  H08-T024 PASSED
+  H08-T025 PASSED
+  H08-T026 PASSED
+  H08-T027 PASSED
+  H08-T028 PASSED
+  H08-T029 PASSED
+  H08-T030 PASSED
+  -> 29/30 trials met their expectation
+
+trials       : 30 (29 met their expectation)
+wall time    : 23.6 s
+events       : 270 chained
+manifest     : 245b2cf051e6b5ae75c43a6771cc17daca9bb36fbd7ceb2628648a21e2b1988c
+verification : skipped (--no-verify)
+result       : FAILED (exit 1)

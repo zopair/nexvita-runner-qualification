@@ -1,0 +1,44 @@
+NEXVITA Linux Host Operational Immunity Experiment v1
+run id       : 20261217T093101Z-ec804364
+environment  : LINUX_HOST (confidence medium, host indicators 3, container indicators 0)
+bundle       : /srv/lab/results/20261217T093101Z-ec804364
+
+[H21] load, latency and stability — 30 trial(s)
+  H21-T001 PASSED
+  H21-T002 PASSED
+  H21-T003 PASSED
+  H21-T004 PASSED
+  H21-T005 PASSED
+  H21-T006 PASSED
+  H21-T007 PASSED
+  H21-T008 PASSED
+  H21-T009 PASSED
+  H21-T010 PASSED
+  H21-T011 PASSED
+  H21-T012 PASSED
+  H21-T013 PASSED
+  H21-T014 PASSED
+  H21-T015 PASSED
+  H21-T016 PASSED
+  H21-T017 PASSED
+  H21-T018 PASSED
+  H21-T019 PASSED
+  H21-T020 PASSED
+  H21-T021 PASSED
+  H21-T022 PASSED
+  H21-T023 PASSED
+  H21-T024 PASSED
+  H21-T025 PASSED
+  H21-T026 PASSED
+  H21-T027 PASSED
+  H21-T028 PASSED
+  H21-T029 PASSED
+  H21-T030 PASSED
+  -> 30/30 trials met their expectation
+
+trials       : 30 (30 met their expectation)
+wall time    : 25.1 s
+events       : 270 chained
+manifest     : dddec71bae0fd21b17d12362a148178a3074e13153fc09ee37336377385eef23
+verification : skipped (--no-verify)
+result       : PASSED (exit 0)

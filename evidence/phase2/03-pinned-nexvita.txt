@@ -1,0 +1,18 @@
+pinned commit: 2551d852d3f74c9b78d2c71ce88242f5b5fdf9a5
+=== clone as the unprivileged lab user ===
+warning: unable to access '/home/runner/.config/git/ignore': Permission denied
+warning: unable to access '/home/runner/.config/git/attributes': Permission denied
+clone exit=0
+warning: unable to access '/home/runner/.config/git/attributes': Permission denied
+warning: unable to access '/home/runner/.config/git/ignore': Permission denied
+checkout exit=0
+observed HEAD : 2551d852d3f74c9b78d2c71ce88242f5b5fdf9a5
+expected pin  : 2551d852d3f74c9b78d2c71ce88242f5b5fdf9a5
+2551d852d3f74c9b78d2c71ce88242f5b5fdf9a5 2026-12-17 03:36:10 -0500 Fix heartbeat observation semantics
+
+=== the clone is read-only in intent: this campaign never writes to it ===
+porcelain before the campaign: [warning: unable to access '/home/runner/.config/git/attributes': Permission denied
+warning: unable to access '/home/runner/.config/git/ignore': Permission denied
+warning: unable to access '/home/runner/.config/git/ignore': Permission denied]
+
+PIN OK

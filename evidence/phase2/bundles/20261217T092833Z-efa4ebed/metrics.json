@@ -1,0 +1,146 @@
+{
+  "detection_ms": {
+    "max": 0.877,
+    "mean": 0.749,
+    "mean_ci95_normal": [
+      0.738,
+      0.761
+    ],
+    "median": 0.747,
+    "min": 0.705,
+    "n": 30,
+    "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+    "stdev": 0.032
+  },
+  "environment_classification": "LINUX_HOST",
+  "host_experiment": {
+    "missing_proof": [],
+    "reason": null,
+    "status": "EXECUTED"
+  },
+  "per_scenario": {
+    "H14": {
+      "detection_ms": {
+        "max": 0.877,
+        "mean": 0.749,
+        "mean_ci95_normal": [
+          0.738,
+          0.761
+        ],
+        "median": 0.747,
+        "min": 0.705,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.032
+      },
+      "failure_causes": [],
+      "failures": 0,
+      "goal": "detect an edited evidence log",
+      "heartbeat_samples": {
+        "max": 0.0,
+        "mean": 0.0,
+        "mean_ci95_normal": [
+          0.0,
+          0.0
+        ],
+        "median": 0.0,
+        "min": 0.0,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.0
+      },
+      "name": "detect evidence log tampering",
+      "recovery_ms": {
+        "max": 79.413,
+        "mean": 61.628,
+        "mean_ci95_normal": [
+          56.125,
+          67.131
+        ],
+        "median": 67.088,
+        "min": 18.914,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 15.379
+      },
+      "restart_attempts": {
+        "max": 1.0,
+        "mean": 1.0,
+        "mean_ci95_normal": [
+          1.0,
+          1.0
+        ],
+        "median": 1.0,
+        "min": 1.0,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.0
+      },
+      "statuses": [
+        "FAILED"
+      ],
+      "success_rate": 1.0,
+      "success_rate_ci95": {
+        "high": 1.0,
+        "low": 0.886487,
+        "method": "Wilson score interval, 95%",
+        "point": 1.0
+      },
+      "successes": 30,
+      "trials": 30
+    }
+  },
+  "recovery_ms": {
+    "max": 79.413,
+    "mean": 61.628,
+    "mean_ci95_normal": [
+      56.125,
+      67.131
+    ],
+    "median": 67.088,
+    "min": 18.914,
+    "n": 30,
+    "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+    "stdev": 15.379
+  },
+  "restart_attempts": {
+    "max": 1.0,
+    "mean": 1.0,
+    "mean_ci95_normal": [
+      1.0,
+      1.0
+    ],
+    "median": 1.0,
+    "min": 1.0,
+    "n": 30,
+    "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+    "stdev": 0.0
+  },
+  "run_id": "20261217T092833Z-efa4ebed",
+  "schema_version": "1.0",
+  "statistics_method": {
+    "latency": "mean with a 95% normal-approximation interval, plus median, min, max and sample standard deviation",
+    "rate": "Wilson score interval, 95%",
+    "why_not_mean_alone": "latency distributions are skewed; the median and the range are reported beside the mean"
+  },
+  "totals": {
+    "attempts": 30,
+    "clean_trials": 0,
+    "cleanup_failures": 0,
+    "failures": 0,
+    "false_alarm_rate": null,
+    "false_alarms": 0,
+    "fault_trials": 30,
+    "incidents": 30,
+    "scenarios": 1,
+    "success_rate": 1.0,
+    "success_rate_ci95": {
+      "high": 1.0,
+      "low": 0.886487,
+      "method": "Wilson score interval, 95%",
+      "point": 1.0
+    },
+    "successes": 30,
+    "wall_seconds": 23.388
+  }
+}

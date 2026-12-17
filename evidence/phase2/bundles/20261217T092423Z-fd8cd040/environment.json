@@ -1,0 +1,132 @@
+{
+  "classification": "LINUX_HOST",
+  "classification_rule": "LINUX_HOST requires at least two positive host indicators and zero container indicators; LINUX_CONTAINER requires at least two container indicators; anything else is UNSUPPORTED",
+  "code_version": {
+    "git_commit": "2551d852d3f74c9b78d2c71ce88242f5b5fdf9a5",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "tool_version": "0.1.0"
+  },
+  "confidence": "medium",
+  "container_indicators": 0,
+  "experiment": "NEXVITA Linux Host Operational Immunity Experiment v1",
+  "host_indicators": 3,
+  "missing_proof_for_host": [],
+  "raw_evidence": {
+    "collected_at_utc": "2026-12-17T09:24:23Z",
+    "filesystem": {
+      "containerenv": false,
+      "dockerenv": false,
+      "etc_os_release": [
+        "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"",
+        "NAME=\"Ubuntu\"",
+        "VERSION_ID=\"26.04\"",
+        "VERSION=\"26.04.1 LTS (Resolute Raccoon)\"",
+        "VERSION_CODENAME=resolute",
+        "ID=ubuntu",
+        "ID_LIKE=debian",
+        "HOME_URL=\"https://www.ubuntu.com/\"",
+        "SUPPORT_URL=\"https://help.ubuntu.com/\"",
+        "BUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"",
+        "PRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
+        "UBUNTU_CODENAME=resolute",
+        "LOGO=ubuntu-logo"
+      ],
+      "mount_count": 28,
+      "overlay_mounts": 0,
+      "root_mount": "28 1 259:1 / / rw,relatime shared:1 - ext4 /dev/root rw,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+      "run_systemd_system": true
+    },
+    "identity": {
+      "euid": 1002,
+      "gid": 1002,
+      "uid": 1002
+    },
+    "kernel": {
+      "osrelease": "7.0.0-1020-azure",
+      "ostype": "Linux",
+      "proc_version": "Linux version 7.0.0-1020-azure (buildd@lcy02-amd64-082) (x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026",
+      "uname": {
+        "machine": "x86_64",
+        "node": "runnervm5g69j",
+        "processor": "",
+        "release": "7.0.0-1020-azure",
+        "system": "Linux",
+        "version": "#21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026"
+      }
+    },
+    "namespaces": {
+      "pid1": {
+        "cgroup": null,
+        "pid": null
+      },
+      "self": {
+        "cgroup": "cgroup:[4026531835]",
+        "ipc": "ipc:[4026531839]",
+        "mnt": "mnt:[4026531832]",
+        "net": "net:[4026531833]",
+        "pid": "pid:[4026531836]",
+        "user": "user:[4026531837]",
+        "uts": "uts:[4026531838]"
+      }
+    },
+    "pid1": {
+      "cgroup": "0::/init.scope",
+      "comm": "systemd",
+      "status_subset": {
+        "CapEff": "000001ffffffffff",
+        "Gid": "0\t0\t0\t0",
+        "NSpid": "1",
+        "Name": "systemd",
+        "NoNewPrivs": "0",
+        "PPid": "0",
+        "Pid": "1",
+        "Uid": "0\t0\t0\t0"
+      }
+    },
+    "processes_visible": 177,
+    "self": {
+      "cgroup": "0::/system.slice/hosted-compute-agent.service",
+      "namespaces": {
+        "cgroup": "cgroup:[4026531835]",
+        "ipc": "ipc:[4026531839]",
+        "mnt": "mnt:[4026531832]",
+        "net": "net:[4026531833]",
+        "pid": "pid:[4026531836]",
+        "user": "user:[4026531837]",
+        "uts": "uts:[4026531838]"
+      },
+      "status_subset": {
+        "CapEff": "0000000000000000",
+        "Gid": "1002\t1002\t1002\t1002",
+        "NSpid": "2334",
+        "Name": "python3",
+        "NoNewPrivs": "0",
+        "PPid": "2333",
+        "Pid": "2334",
+        "Seccomp": "0",
+        "Uid": "1002\t1002\t1002\t1002"
+      }
+    },
+    "systemd": {
+      "is_system_running": {
+        "returncode": 1,
+        "stderr": "",
+        "stdout": "degraded"
+      },
+      "systemctl_present": true
+    },
+    "workspace": "/srv/lab/nexvita"
+  },
+  "reasons": [
+    "pid1_identity: PID 1 is a known host init (observed 'systemd')",
+    "run_systemd_system: a running systemd creates this directory (observed True)",
+    "systemctl_is_system_running: offline means systemd is not managing this system (observed 'degraded')"
+  ],
+  "run_id": "20261217T092423Z-fd8cd040",
+  "schema_version": "1.0",
+  "started_at_utc": "2026-12-17T09:24:23Z",
+  "unsupported_capabilities": [
+    "privileged observation (CapEff is zero: no ptrace, no other users' processes)"
+  ]
+}

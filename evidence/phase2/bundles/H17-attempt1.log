@@ -1,0 +1,44 @@
+NEXVITA Linux Host Operational Immunity Experiment v1
+run id       : 20261217T092927Z-cdb3e211
+environment  : LINUX_HOST (confidence medium, host indicators 3, container indicators 0)
+bundle       : /srv/lab/results/20261217T092927Z-cdb3e211
+
+[H17] clean run with no false alarms — 30 trial(s)
+  H17-T001 PASSED
+  H17-T002 PASSED
+  H17-T003 PASSED
+  H17-T004 PASSED
+  H17-T005 PASSED
+  H17-T006 PASSED
+  H17-T007 PASSED
+  H17-T008 PASSED
+  H17-T009 PASSED
+  H17-T010 PASSED
+  H17-T011 PASSED
+  H17-T012 PASSED
+  H17-T013 PASSED
+  H17-T014 PASSED
+  H17-T015 PASSED
+  H17-T016 PASSED
+  H17-T017 PASSED
+  H17-T018 PASSED
+  H17-T019 PASSED
+  H17-T020 PASSED
+  H17-T021 PASSED
+  H17-T022 PASSED
+  H17-T023 PASSED
+  H17-T024 PASSED
+  H17-T025 PASSED
+  H17-T026 PASSED
+  H17-T027 PASSED
+  H17-T028 PASSED
+  H17-T029 PASSED
+  H17-T030 PASSED
+  -> 30/30 trials met their expectation
+
+trials       : 30 (30 met their expectation)
+wall time    : 14.6 s
+events       : 120 chained
+manifest     : b20422bab637f76cf22f7648ba373f413aeb3bb665025291b8bb33cc66af9872
+verification : skipped (--no-verify)
+result       : PASSED (exit 0)

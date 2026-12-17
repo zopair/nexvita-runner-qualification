@@ -1,0 +1,27 @@
+run_id=50019741717 job=publish date_utc=2026-12-17T09:31:43Z
+this job's hostname: runnervmee2he
+this job's declared permission: contents: write (this job only)
+
+=== lab user present here? (expected: absent) ===
+id: 'nexvita': no such user
+id exit=1
+=== scenario tree present here? (expected: absent) ===
+ls: cannot access '/srv/lab': No such file or directory
+ls exit=2
+=== python scenario processes here (expected: none) ===
+none
+
+=== what this job did: downloaded the campaign artifacts and committed them ===
+5.8M	evidence/phase2
+01-job-identity.txt
+02-lab-user.txt
+03-pinned-nexvita.txt
+05-classification.txt
+05-summary.json
+06-untouched.txt
+08-publish-job.txt
+bundles
+campaign-records.tsv
+=== the credential this job holds (presence only, no value) ===
+http extraheader entries in this checkout: 1
+GITHUB_TOKEN length: 0

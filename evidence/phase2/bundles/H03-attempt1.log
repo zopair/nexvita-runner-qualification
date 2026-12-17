@@ -1,0 +1,44 @@
+NEXVITA Linux Host Operational Immunity Experiment v1
+run id       : 20261217T092423Z-fd8cd040
+environment  : LINUX_HOST (confidence medium, host indicators 3, container indicators 0)
+bundle       : /srv/lab/results/20261217T092423Z-fd8cd040
+
+[H03] detect a heartbeat stall — 30 trial(s)
+  H03-T001 PASSED
+  H03-T002 PASSED
+  H03-T003 PASSED
+  H03-T004 PASSED
+  H03-T005 PASSED
+  H03-T006 PASSED
+  H03-T007 PASSED
+  H03-T008 PASSED
+  H03-T009 FAILED       expected {'detected_stall': True, 'process_was_alive': True, 'status': 'PASSED'} but observed {'detected_stall': True, 'process_was_alive': True, 'status': 'FAILED'}
+  H03-T010 PASSED
+  H03-T011 PASSED
+  H03-T012 PASSED
+  H03-T013 PASSED
+  H03-T014 PASSED
+  H03-T015 PASSED
+  H03-T016 PASSED
+  H03-T017 PASSED
+  H03-T018 PASSED
+  H03-T019 PASSED
+  H03-T020 PASSED
+  H03-T021 PASSED
+  H03-T022 PASSED
+  H03-T023 PASSED
+  H03-T024 PASSED
+  H03-T025 PASSED
+  H03-T026 PASSED
+  H03-T027 PASSED
+  H03-T028 PASSED
+  H03-T029 PASSED
+  H03-T030 PASSED
+  -> 29/30 trials met their expectation
+
+trials       : 30 (29 met their expectation)
+wall time    : 41.1 s
+events       : 270 chained
+manifest     : 507e207bfeda4e28c6a8d580bd188cd1a1e9f35ccfe60ec59c09b94e3652699d
+verification : skipped (--no-verify)
+result       : FAILED (exit 1)

@@ -1,0 +1,149 @@
+{
+  "detection_ms": {
+    "max": 1.093,
+    "mean": 0.947,
+    "mean_ci95_normal": [
+      0.933,
+      0.96
+    ],
+    "median": 0.946,
+    "min": 0.885,
+    "n": 30,
+    "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+    "stdev": 0.038
+  },
+  "environment_classification": "LINUX_HOST",
+  "host_experiment": {
+    "missing_proof": [],
+    "reason": null,
+    "status": "EXECUTED"
+  },
+  "per_scenario": {
+    "H03": {
+      "detection_ms": {
+        "max": 1.093,
+        "mean": 0.947,
+        "mean_ci95_normal": [
+          0.933,
+          0.96
+        ],
+        "median": 0.946,
+        "min": 0.885,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.038
+      },
+      "failure_causes": [
+        "expected {'detected_stall': True, 'process_was_alive': True, 'status': 'PASSED'} but observed {'detected_stall': True, 'process_was_alive': True, 'status': 'FAILED'}"
+      ],
+      "failures": 1,
+      "goal": "detect a stalled heartbeat while the process is alive",
+      "heartbeat_samples": {
+        "max": 6.0,
+        "mean": 6.0,
+        "mean_ci95_normal": [
+          6.0,
+          6.0
+        ],
+        "median": 6.0,
+        "min": 6.0,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.0
+      },
+      "name": "detect a heartbeat stall",
+      "recovery_ms": {
+        "max": 715.667,
+        "mean": 602.221,
+        "mean_ci95_normal": [
+          590.396,
+          614.045
+        ],
+        "median": 586.043,
+        "min": 578.554,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 33.044
+      },
+      "restart_attempts": {
+        "max": 1.0,
+        "mean": 1.0,
+        "mean_ci95_normal": [
+          1.0,
+          1.0
+        ],
+        "median": 1.0,
+        "min": 1.0,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.0
+      },
+      "statuses": [
+        "FAILED",
+        "PASSED"
+      ],
+      "success_rate": 0.966667,
+      "success_rate_ci95": {
+        "high": 0.994091,
+        "low": 0.833296,
+        "method": "Wilson score interval, 95%",
+        "point": 0.966667
+      },
+      "successes": 29,
+      "trials": 30
+    }
+  },
+  "recovery_ms": {
+    "max": 715.667,
+    "mean": 602.221,
+    "mean_ci95_normal": [
+      590.396,
+      614.045
+    ],
+    "median": 586.043,
+    "min": 578.554,
+    "n": 30,
+    "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+    "stdev": 33.044
+  },
+  "restart_attempts": {
+    "max": 1.0,
+    "mean": 1.0,
+    "mean_ci95_normal": [
+      1.0,
+      1.0
+    ],
+    "median": 1.0,
+    "min": 1.0,
+    "n": 30,
+    "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+    "stdev": 0.0
+  },
+  "run_id": "20261217T092423Z-fd8cd040",
+  "schema_version": "1.0",
+  "statistics_method": {
+    "latency": "mean with a 95% normal-approximation interval, plus median, min, max and sample standard deviation",
+    "rate": "Wilson score interval, 95%",
+    "why_not_mean_alone": "latency distributions are skewed; the median and the range are reported beside the mean"
+  },
+  "totals": {
+    "attempts": 30,
+    "clean_trials": 0,
+    "cleanup_failures": 0,
+    "failures": 1,
+    "false_alarm_rate": null,
+    "false_alarms": 0,
+    "fault_trials": 30,
+    "incidents": 30,
+    "scenarios": 1,
+    "success_rate": 0.966667,
+    "success_rate_ci95": {
+      "high": 0.994091,
+      "low": 0.833296,
+      "method": "Wilson score interval, 95%",
+      "point": 0.966667
+    },
+    "successes": 29,
+    "wall_seconds": 41.056
+  }
+}

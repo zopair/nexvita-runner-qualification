@@ -1,0 +1,146 @@
+{
+  "detection_ms": {
+    "max": 0.891,
+    "mean": 0.728,
+    "mean_ci95_normal": [
+      0.713,
+      0.744
+    ],
+    "median": 0.721,
+    "min": 0.666,
+    "n": 30,
+    "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+    "stdev": 0.044
+  },
+  "environment_classification": "LINUX_HOST",
+  "host_experiment": {
+    "missing_proof": [],
+    "reason": null,
+    "status": "EXECUTED"
+  },
+  "per_scenario": {
+    "H13": {
+      "detection_ms": {
+        "max": 0.891,
+        "mean": 0.728,
+        "mean_ci95_normal": [
+          0.713,
+          0.744
+        ],
+        "median": 0.721,
+        "min": 0.666,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.044
+      },
+      "failure_causes": [],
+      "failures": 0,
+      "goal": "refuse a restore from a corrupted clean copy",
+      "heartbeat_samples": {
+        "max": 0.0,
+        "mean": 0.0,
+        "mean_ci95_normal": [
+          0.0,
+          0.0
+        ],
+        "median": 0.0,
+        "min": 0.0,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.0
+      },
+      "name": "refuse an unsound restore source",
+      "recovery_ms": {
+        "max": 266.76,
+        "mean": 71.838,
+        "mean_ci95_normal": [
+          58.498,
+          85.177
+        ],
+        "median": 66.228,
+        "min": 34.116,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 37.278
+      },
+      "restart_attempts": {
+        "max": 0.0,
+        "mean": 0.0,
+        "mean_ci95_normal": [
+          0.0,
+          0.0
+        ],
+        "median": 0.0,
+        "min": 0.0,
+        "n": 30,
+        "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+        "stdev": 0.0
+      },
+      "statuses": [
+        "FAILED"
+      ],
+      "success_rate": 1.0,
+      "success_rate_ci95": {
+        "high": 1.0,
+        "low": 0.886487,
+        "method": "Wilson score interval, 95%",
+        "point": 1.0
+      },
+      "successes": 30,
+      "trials": 30
+    }
+  },
+  "recovery_ms": {
+    "max": 266.76,
+    "mean": 71.838,
+    "mean_ci95_normal": [
+      58.498,
+      85.177
+    ],
+    "median": 66.228,
+    "min": 34.116,
+    "n": 30,
+    "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+    "stdev": 37.278
+  },
+  "restart_attempts": {
+    "max": 0.0,
+    "mean": 0.0,
+    "mean_ci95_normal": [
+      0.0,
+      0.0
+    ],
+    "median": 0.0,
+    "min": 0.0,
+    "n": 30,
+    "note": "mean is reported with its 95% normal-approximation interval; median and range are given because latency is not symmetric",
+    "stdev": 0.0
+  },
+  "run_id": "20261217T092827Z-0477a027",
+  "schema_version": "1.0",
+  "statistics_method": {
+    "latency": "mean with a 95% normal-approximation interval, plus median, min, max and sample standard deviation",
+    "rate": "Wilson score interval, 95%",
+    "why_not_mean_alone": "latency distributions are skewed; the median and the range are reported beside the mean"
+  },
+  "totals": {
+    "attempts": 30,
+    "clean_trials": 0,
+    "cleanup_failures": 0,
+    "failures": 0,
+    "false_alarm_rate": null,
+    "false_alarms": 0,
+    "fault_trials": 30,
+    "incidents": 30,
+    "scenarios": 1,
+    "success_rate": 1.0,
+    "success_rate_ci95": {
+      "high": 1.0,
+      "low": 0.886487,
+      "method": "Wilson score interval, 95%",
+      "point": 1.0
+    },
+    "successes": 30,
+    "wall_seconds": 5.789
+  }
+}

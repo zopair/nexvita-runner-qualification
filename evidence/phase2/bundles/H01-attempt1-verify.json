@@ -1,0 +1,130 @@
+{
+  "checks": [
+    {
+      "check": "required_files_present",
+      "detail": "all required files present",
+      "missing": [],
+      "passed": true
+    },
+    {
+      "check": "manifest_readable",
+      "detail": "8 entries",
+      "passed": true
+    },
+    {
+      "check": "manifest_covers_every_file",
+      "detail": "every file on disk is listed and nothing extra is listed",
+      "passed": true
+    },
+    {
+      "check": "manifest_hashes_match",
+      "detail": "every file matches its recorded SHA-256 and size",
+      "mismatches": [],
+      "passed": true
+    },
+    {
+      "check": "manifest_digest_recomputes",
+      "detail": "recomputed 81954576a959043e",
+      "passed": true,
+      "recomputed_manifest_sha256": "81954576a959043e4679c63f7b4da8fbc66ac40c31ec80e286554f7da23f5e5e"
+    },
+    {
+      "check": "schema_valid",
+      "detail": "all documents have the required shape",
+      "passed": true
+    },
+    {
+      "check": "events_parse",
+      "detail": "120 events, 0 unparsable lines",
+      "passed": true
+    },
+    {
+      "check": "event_hashes_recompute",
+      "detail": "0 bad hashes",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "check": "event_chain_links",
+      "detail": "0 broken links",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "check": "event_sequence_contiguous",
+      "detail": "0 gaps",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "check": "event_timestamps_ordered",
+      "detail": "timestamps never go backwards",
+      "passed": true
+    },
+    {
+      "check": "incident_ids_unique",
+      "detail": "30 incidents, duplicates=[]",
+      "passed": true
+    },
+    {
+      "check": "events_reference_known_incidents",
+      "detail": "every event belongs to a recorded incident",
+      "passed": true
+    },
+    {
+      "check": "incident_stages_present",
+      "detail": "missing stage events: []",
+      "passed": true
+    },
+    {
+      "check": "incident_stage_order",
+      "detail": "stages out of order: []",
+      "passed": true
+    },
+    {
+      "check": "no_duplicate_stage_events",
+      "detail": "duplicated stages: []",
+      "passed": true
+    },
+    {
+      "check": "identity_fields_complete",
+      "detail": "30 identity records",
+      "passed": true
+    },
+    {
+      "check": "recovery_identities_recorded",
+      "detail": "every post-recovery identity appears in process-identities.json",
+      "passed": true
+    },
+    {
+      "check": "heartbeat_records_consistent",
+      "detail": "30 records agree with identities and incidents",
+      "passed": true
+    },
+    {
+      "check": "no_report_evidence_contradictions",
+      "detail": "reports agree with their evidence",
+      "passed": true
+    },
+    {
+      "check": "metrics_match_records",
+      "detail": "metrics totals match the incident records and the event log",
+      "passed": true
+    }
+  ],
+  "checks_passed": 21,
+  "checks_total": 21,
+  "generated_at_utc": "2026-12-17T09:23:58Z",
+  "limits": [
+    "internal consistency and manifest match only; this is not a signature",
+    "does not prove who produced the bundle",
+    "does not resist an account owner who rewrites the log and the manifest together",
+    "cannot detect a fault that both the producer and its evidence agree to omit"
+  ],
+  "problems": [],
+  "run_dir": "/srv/lab/results/20261217T092343Z-532c49b6",
+  "run_id": "20261217T092343Z-532c49b6",
+  "verified": true,
+  "verifier": "nexvita-evidence-verify",
+  "verifier_version": "1.0.0"
+}

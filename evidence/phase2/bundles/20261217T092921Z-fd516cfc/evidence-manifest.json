@@ -1,0 +1,48 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "bytes": 4400,
+      "path": "environment.json",
+      "sha256": "3622361a5e3f92ab8d17f175d86205cf94dd0dc1369d74dfcf7a36e76b71586d"
+    },
+    {
+      "bytes": 558,
+      "path": "experiment-config.json",
+      "sha256": "5042c4b80357df65f528f83f44521e4c9f8d7c0e43229284f6e98bda4a9050c3"
+    },
+    {
+      "bytes": 88,
+      "path": "heartbeat-records.json",
+      "sha256": "ddecd88ffd88427c9e3935f66b86526cac3727fad408cd49f10ea6893abb86f7"
+    },
+    {
+      "bytes": 90,
+      "path": "incident-records.json",
+      "sha256": "f7af0fdaaabada21f6e5e0bd6312aa6d64b583eecd828b7d3ead363098ab5361"
+    },
+    {
+      "bytes": 2550,
+      "path": "metrics.json",
+      "sha256": "b930db57e033a18b67fd6152142738e421c6220b51005ba5f0616eb2fb850ea9"
+    },
+    {
+      "bytes": 7683,
+      "path": "process-identities.json",
+      "sha256": "bff5024fb0d600297a47e3945858b0323d1b36588453b3ce92463fc9af048578"
+    },
+    {
+      "bytes": 11412,
+      "path": "raw-events.jsonl",
+      "sha256": "cd3187d251473681b11784fc9e6befaa50cab8e6590a617442e6c577788be752"
+    },
+    {
+      "bytes": 88,
+      "path": "recovery-records.json",
+      "sha256": "ddecd88ffd88427c9e3935f66b86526cac3727fad408cd49f10ea6893abb86f7"
+    }
+  ],
+  "manifest_sha256": "fc67e2fc5da31d0811314c0e463fe7f03e4fd3a33c5d9ca5c15a26a818dc3280",
+  "note": "a hash manifest detects edits made against a trusted reference; it does not authenticate the producer and does not stop the account owner from rewriting the files and the manifest together",
+  "schema_version": "1.0"
+}

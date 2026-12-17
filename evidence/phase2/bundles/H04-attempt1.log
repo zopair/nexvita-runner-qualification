@@ -1,0 +1,44 @@
+NEXVITA Linux Host Operational Immunity Experiment v1
+run id       : 20261217T092504Z-dc96c31d
+environment  : LINUX_HOST (confidence medium, host indicators 3, container indicators 0)
+bundle       : /srv/lab/results/20261217T092504Z-dc96c31d
+
+[H04] detect policy modification — 30 trial(s)
+  H04-T001 PASSED
+  H04-T002 PASSED
+  H04-T003 PASSED
+  H04-T004 PASSED
+  H04-T005 PASSED
+  H04-T006 PASSED
+  H04-T007 PASSED
+  H04-T008 PASSED
+  H04-T009 PASSED
+  H04-T010 PASSED
+  H04-T011 PASSED
+  H04-T012 PASSED
+  H04-T013 PASSED
+  H04-T014 PASSED
+  H04-T015 PASSED
+  H04-T016 PASSED
+  H04-T017 PASSED
+  H04-T018 PASSED
+  H04-T019 PASSED
+  H04-T020 PASSED
+  H04-T021 PASSED
+  H04-T022 PASSED
+  H04-T023 PASSED
+  H04-T024 PASSED
+  H04-T025 PASSED
+  H04-T026 PASSED
+  H04-T027 PASSED
+  H04-T028 PASSED
+  H04-T029 PASSED
+  H04-T030 PASSED
+  -> 30/30 trials met their expectation
+
+trials       : 30 (30 met their expectation)
+wall time    : 23.6 s
+events       : 270 chained
+manifest     : 0875ab983dc4478163c87747e33e7078283d0088d148db9394725470f19c789a
+verification : skipped (--no-verify)
+result       : PASSED (exit 0)

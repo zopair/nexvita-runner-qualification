@@ -1,0 +1,1716 @@
+{
+  "incidents": [
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T001",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T001",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T001",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.8161069999914616,
+        "recovery_ms": 66.23630999996521
+      },
+      "trial_id": "H13-T001"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T002",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T002",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T002",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7362790000229325,
+        "recovery_ms": 66.2616509999907
+      },
+      "trial_id": "H13-T002"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T003",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T003",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T003",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7209560000092097,
+        "recovery_ms": 66.21779699997887
+      },
+      "trial_id": "H13-T003"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T004",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T004",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T004",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7322730000396405,
+        "recovery_ms": 66.16464399996858
+      },
+      "trial_id": "H13-T004"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T005",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T005",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T005",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7346070000266991,
+        "recovery_ms": 66.2192530000425
+      },
+      "trial_id": "H13-T005"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T006",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T006",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T006",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7962279999560451,
+        "recovery_ms": 34.11632099994222
+      },
+      "trial_id": "H13-T006"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T007",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T007",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T007",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7138250000480184,
+        "recovery_ms": 66.18496199996571
+      },
+      "trial_id": "H13-T007"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T008",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T008",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T008",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7129539999937151,
+        "recovery_ms": 66.2676360000205
+      },
+      "trial_id": "H13-T008"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T009",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T009",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T009",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7445910000001277,
+        "recovery_ms": 66.24593400005097
+      },
+      "trial_id": "H13-T009"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T010",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T010",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T010",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.8907870000030016,
+        "recovery_ms": 66.25262400012844
+      },
+      "trial_id": "H13-T010"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T011",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T011",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T011",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.6879570000251078,
+        "recovery_ms": 66.219373000024
+      },
+      "trial_id": "H13-T011"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T012",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T012",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T012",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.6902510000372786,
+        "recovery_ms": 66.26479199991309
+      },
+      "trial_id": "H13-T012"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T013",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T013",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T013",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.715878999983488,
+        "recovery_ms": 66.19171300002336
+      },
+      "trial_id": "H13-T013"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T014",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T014",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T014",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7208860000105233,
+        "recovery_ms": 266.76020100001097
+      },
+      "trial_id": "H13-T014"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T015",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T015",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T015",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7298890000129177,
+        "recovery_ms": 66.24055599996836
+      },
+      "trial_id": "H13-T015"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T016",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T016",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T016",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7271750000086286,
+        "recovery_ms": 66.15309699992622
+      },
+      "trial_id": "H13-T016"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T017",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T017",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T017",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7191839999904914,
+        "recovery_ms": 66.24377999997932
+      },
+      "trial_id": "H13-T017"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T018",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T018",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T018",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.6949969999823224,
+        "recovery_ms": 66.28276800000776
+      },
+      "trial_id": "H13-T018"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T019",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T019",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T019",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.6776419999710015,
+        "recovery_ms": 66.22833200009381
+      },
+      "trial_id": "H13-T019"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T020",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T020",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T020",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7178109999586013,
+        "recovery_ms": 66.1528909999447
+      },
+      "trial_id": "H13-T020"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T021",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T021",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T021",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.6745780000301238,
+        "recovery_ms": 66.20862899995927
+      },
+      "trial_id": "H13-T021"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T022",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T022",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T022",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.6659649999960493,
+        "recovery_ms": 66.24265400000695
+      },
+      "trial_id": "H13-T022"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T023",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T023",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T023",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7055730000047333,
+        "recovery_ms": 66.24553300002844
+      },
+      "trial_id": "H13-T023"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T024",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T024",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T024",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7210570000211192,
+        "recovery_ms": 66.20017700004155
+      },
+      "trial_id": "H13-T024"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T025",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T025",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T025",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7212670000171784,
+        "recovery_ms": 66.27820199997814
+      },
+      "trial_id": "H13-T025"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T026",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T026",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T026",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7500190000087059,
+        "recovery_ms": 66.16006200005131
+      },
+      "trial_id": "H13-T026"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T027",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T027",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T027",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7210660000396274,
+        "recovery_ms": 66.22681599998259
+      },
+      "trial_id": "H13-T027"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T028",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T028",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T028",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7594730000164418,
+        "recovery_ms": 66.20996200001628
+      },
+      "trial_id": "H13-T028"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T029",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T029",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T029",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7511599999929786,
+        "recovery_ms": 66.25042099989287
+      },
+      "trial_id": "H13-T029"
+    },
+    {
+      "checks": {
+        "continued_healthy_over_window": null,
+        "evidence_chain_intact": true,
+        "fault_detected": true,
+        "health_check_passing": null,
+        "heartbeat_advancing": null,
+        "identity_verified_before_signal": true,
+        "new_process_identity": null,
+        "policy_hash_intact": null,
+        "process_contained": true,
+        "repaired_state_clean": false,
+        "restore_verified": false,
+        "start_successful": null,
+        "state_file_valid": null
+      },
+      "containment": {
+        "contained": true,
+        "identity_verified": true,
+        "incident_id": "INC-H13-H13-T030",
+        "stopped": true
+      },
+      "detection": {
+        "alarm": true,
+        "kinds": [
+          "policy_modified",
+          "restore_source_corrupted"
+        ]
+      },
+      "environment": "LINUX_HOST",
+      "failures": [
+        "restore was refused or did not verify",
+        "the repaired state still fails the integrity scan",
+        "restart blocked until detection, evidence, and restore all verify"
+      ],
+      "final_result": "PASSED",
+      "health": {
+        "checks": {},
+        "passed": null
+      },
+      "incident_id": "INC-H13-H13-T030",
+      "restart": {
+        "started": false
+      },
+      "restore": {
+        "incident_id": "INC-H13-H13-T030",
+        "required": true,
+        "verified": false
+      },
+      "scenario_id": "H13",
+      "status": "FAILED",
+      "timings_ms": {
+        "detection_ms": 0.7019880000029843,
+        "recovery_ms": 66.2052640000752
+      },
+      "trial_id": "H13-T030"
+    }
+  ],
+  "run_id": "20261217T092827Z-0477a027",
+  "schema_version": "1.0"
+}

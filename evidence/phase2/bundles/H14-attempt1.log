@@ -1,0 +1,44 @@
+NEXVITA Linux Host Operational Immunity Experiment v1
+run id       : 20261217T092833Z-efa4ebed
+environment  : LINUX_HOST (confidence medium, host indicators 3, container indicators 0)
+bundle       : /srv/lab/results/20261217T092833Z-efa4ebed
+
+[H14] detect evidence log tampering — 30 trial(s)
+  H14-T001 PASSED
+  H14-T002 PASSED
+  H14-T003 PASSED
+  H14-T004 PASSED
+  H14-T005 PASSED
+  H14-T006 PASSED
+  H14-T007 PASSED
+  H14-T008 PASSED
+  H14-T009 PASSED
+  H14-T010 PASSED
+  H14-T011 PASSED
+  H14-T012 PASSED
+  H14-T013 PASSED
+  H14-T014 PASSED
+  H14-T015 PASSED
+  H14-T016 PASSED
+  H14-T017 PASSED
+  H14-T018 PASSED
+  H14-T019 PASSED
+  H14-T020 PASSED
+  H14-T021 PASSED
+  H14-T022 PASSED
+  H14-T023 PASSED
+  H14-T024 PASSED
+  H14-T025 PASSED
+  H14-T026 PASSED
+  H14-T027 PASSED
+  H14-T028 PASSED
+  H14-T029 PASSED
+  H14-T030 PASSED
+  -> 30/30 trials met their expectation
+
+trials       : 30 (30 met their expectation)
+wall time    : 23.4 s
+events       : 270 chained
+manifest     : 29c18af0878c7339f611680c59ff4cb66bb854f0c8b307fd9e9365d4d4b7bae7
+verification : skipped (--no-verify)
+result       : PASSED (exit 0)
