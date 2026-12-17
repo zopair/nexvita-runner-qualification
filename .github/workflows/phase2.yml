@@ -141,7 +141,12 @@ jobs:
               fi
               vrc=99
               if [ -n "$bundle" ]; then
-                timeout -k 5 180 python3 "$REPO/experiments/linux-host/verify_results.py" "$bundle" --json \
+                # the independent verifier, called on its own module interface.
+                # (the README's verify_results.py form passes a positional path to a CLI
+                #  that requires --run-dir; that mismatch is recorded, not worked around
+                #  by editing NEXVITA)
+                timeout -k 5 180 env PYTHONPATH="$REPO/src" python3 -m nexvita_evidence_verify.cli \
+                    --run-dir "$bundle" --json --no-write \
                     > "$LOGS/$s-attempt$attempt-verify.json" 2>&1
                 vrc=$?
               fi
