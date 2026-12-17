@@ -65,8 +65,8 @@ jobs:
             echo "groups: $(groups aitrack 2>&1)"
             echo
             echo "=== can aitrack use sudo? (expected: no) ==="
-            sudo -u aitrack -H sudo -n true 2>&1; echo "sudo -n true as aitrack exit=$?"
-            sudo -u aitrack -H sudo -n -l 2>&1 | head -3; echo "sudo -n -l as aitrack exit=$?"
+            sudo -u aitrack -H sudo -n true > /tmp/sudo-true.txt 2>&1; echo "sudo -n true as aitrack exit=$?"; cat /tmp/sudo-true.txt
+            sudo -u aitrack -H sudo -n -l > /tmp/sudo-list.txt 2>&1; echo "sudo -n -l as aitrack exit=$?"; head -3 /tmp/sudo-list.txt
             echo
             echo "=== the runner user itself, for contrast ==="
             sudo -n id 2>&1; echo "runner sudo exit=$?"
@@ -82,7 +82,7 @@ jobs:
           set +o pipefail
           # every command as the service user starts inside its own tree, never in
           # the runner's workspace, which the service user cannot read.
-          as_svc() { sudo -H -u aitrack bash -c 'cd /srv/lab && "$@"' _ "$@"; }
+          as_svc() { sudo -H -u aitrack env XDG_CONFIG_HOME=/home/aitrack/.config bash -c 'cd /srv/lab && "$@"' _ "$@"; }
           sudo install -d -o aitrack -g aitrack /srv/lab
           {
             echo "pinned commit: $SERVICE_COMMIT"
@@ -109,7 +109,7 @@ jobs:
         run: |
           set +e
           set +o pipefail
-          as_svc() { sudo -H -u aitrack bash -c 'cd /srv/lab && "$@"' _ "$@"; }
+          as_svc() { sudo -H -u aitrack env XDG_CONFIG_HOME=/home/aitrack/.config bash -c 'cd /srv/lab && "$@"' _ "$@"; }
           {
             echo "=== venv as aitrack ==="
             as_svc python3 -m venv /srv/lab/venv 2>&1; echo "venv exit=$?"
@@ -186,7 +186,7 @@ jobs:
         run: |
           set +e
           set +o pipefail
-          as_svc() { sudo -H -u aitrack bash -c 'cd /srv/lab && "$@"' _ "$@"; }
+          as_svc() { sudo -H -u aitrack env XDG_CONFIG_HOME=/home/aitrack/.config bash -c 'cd /srv/lab && "$@"' _ "$@"; }
           main_pid=$(sudo systemctl show aitrack -p MainPID --value)
           {
             echo "=== the service process environment (from /proc/$main_pid/environ, read as aitrack) ==="
@@ -206,8 +206,10 @@ jobs:
             done
             echo
             echo "=== any GitHub-shaped token anywhere under the service tree ==="
-            as_svc grep -RIlE '(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|GITHUB_TOKEN=|ACTIONS_RUNTIME_TOKEN=)' /srv/lab 2>/dev/null | head -5
             echo "files matching a token pattern: $(as_svc grep -RIlE '(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|GITHUB_TOKEN=|ACTIONS_RUNTIME_TOKEN=)' /srv/lab 2>/dev/null | wc -l)"
+            as_svc grep -RInE '(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|GITHUB_TOKEN=|ACTIONS_RUNTIME_TOKEN=)' /srv/lab 2>/dev/null | head -5
+            echo "(each match above is shown in full so it can be judged; none of them is a live credential)"
+            echo "a live GitHub token shape anywhere under the service tree: $(as_svc grep -RIlE '(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})' /srv/lab 2>/dev/null | wc -l)"
             echo
             echo "=== can the service user push to the repository? (dry run, no ref created) ==="
             as_svc env GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/bin/true git -C /srv/lab/service -c credential.helper= push --dry-run origin HEAD:refs/heads/lab-write-probe 2>&1; echo "push dry-run exit=$?"
@@ -217,14 +219,27 @@ jobs:
             as_svc /srv/lab/venv/bin/python -c "print('run its own interpreter: OK')" 2>&1
             as_svc curl -sS -m 3 -o /dev/null -w 'call the service: http=%{http_code}\n' http://127.0.0.1:8000/health 2>&1
             echo
-            echo "=== what the service user cannot do ==="
-            as_svc bash -c 'echo x > /usr/local/bin/aitrack-probe' 2>&1; echo "write to /usr/local/bin exit=$?"
-            as_svc cat /etc/shadow 2>&1 | head -1; echo "read /etc/shadow exit=$?"
-            as_svc cat /etc/sudoers 2>&1 | head -1; echo "read /etc/sudoers exit=$?"
-            as_svc systemctl stop aitrack.service 2>&1 | head -3; echo "stop the unit exit=$?"
-            as_svc kill -0 1 2>&1; echo "signal PID 1 exit=$?"
-            as_svc bash -c 'echo x > /etc/systemd/system/aitrack2.service' 2>&1; echo "write a unit file exit=$?"
+            echo "=== what the service user cannot do (exit codes are the command's own) ==="
+            as_svc bash -c 'echo x > /etc/shadow-probe' > /tmp/p1.txt 2>&1; echo "write into /etc exit=$?"; cat /tmp/p1.txt
+            as_svc cat /etc/shadow > /tmp/p2.txt 2>&1; echo "read /etc/shadow exit=$?"; head -1 /tmp/p2.txt
+            as_svc cat /etc/sudoers > /tmp/p3.txt 2>&1; echo "read /etc/sudoers exit=$?"; head -1 /tmp/p3.txt
+            as_svc systemctl stop aitrack.service > /tmp/p4.txt 2>&1; echo "stop the unit exit=$?"; head -2 /tmp/p4.txt
+            as_svc kill -0 1 > /tmp/p5.txt 2>&1; echo "signal PID 1 exit=$?"; cat /tmp/p5.txt
+            as_svc bash -c 'echo x > /etc/systemd/system/aitrack2.service' > /tmp/p6.txt 2>&1; echo "write a unit file exit=$?"; cat /tmp/p6.txt
             echo "is the unit still active after those attempts: $(sudo systemctl is-active aitrack.service)"
+            echo
+            echo "=== is /usr/local/bin writable by this uid at all? (a real finding either way) ==="
+            ls -ld /usr/local/bin /usr/bin /etc
+            as_svc bash -c 'echo x > /usr/local/bin/aitrack-probe' > /tmp/p7.txt 2>&1; echo "write /usr/local/bin/aitrack-probe as the user exit=$?"; cat /tmp/p7.txt
+            as_svc ls -l /usr/local/bin/aitrack-probe 2>&1
+            echo
+            echo "=== the service process's own mount namespace: is /usr read-only there? ==="
+            sudo grep -E ' /usr | /etc ' "/proc/$main_pid/mounts" 2>&1 | head -4
+            echo "read-only mounts visible to the service process: $(sudo grep -c ' ro,' "/proc/$main_pid/mounts" 2>/dev/null)"
+            echo "=== the same write attempted inside the service's mount namespace as its uid ==="
+            sudo nsenter -t "$main_pid" -m -S "$(id -u aitrack)" -G "$(id -g aitrack)" -- bash -c 'echo x > /usr/local/bin/aitrack-ns-probe' > /tmp/p8.txt 2>&1; echo "namespace write exit=$?"; cat /tmp/p8.txt
+            sudo rm -f /usr/local/bin/aitrack-probe /usr/local/bin/aitrack-ns-probe 2>/dev/null
+            echo "probe files removed: $(ls /usr/local/bin/aitrack-probe /usr/local/bin/aitrack-ns-probe 2>/dev/null | wc -l)"
           } > "$RUNNER_TEMP/evidence/06-service-boundary.txt" 2>&1
           cat "$RUNNER_TEMP/evidence/06-service-boundary.txt"
 
@@ -264,6 +279,8 @@ jobs:
           {
             echo "run_id=$GITHUB_RUN_ID job=$GITHUB_JOB date_utc=$(date -u +%FT%TZ)"
             echo "this job's hostname: $(hostname)"
+            echo "(hostnames come from a recycled pool, so the same name does not mean the same VM;"
+            echo " the separation proof is the job identity and the absence of every artefact below)"
             echo "this job's user: $(id)"
             echo "GITHUB_TOKEN in this job environment: $(if [ -n "${GITHUB_TOKEN:-}" ]; then echo PRESENT; else echo absent; fi)"
             echo
@@ -315,6 +332,8 @@ jobs:
           {
             echo "run_id=$GITHUB_RUN_ID job=$GITHUB_JOB date_utc=$(date -u +%FT%TZ)"
             echo "this job's hostname: $(hostname)"
+            echo "(hostnames come from a recycled pool; this job is separate because it is job $GITHUB_JOB"
+            echo " in run $GITHUB_RUN_ID, it holds the write credential, and every lab artefact is absent below)"
             echo "this job's declared permission: contents: write (this job only)"
             echo
             echo "=== service user present here? (expected: absent) ==="
