@@ -3,353 +3,338 @@ name: runner-qualification
 on:
   workflow_dispatch:
 
-permissions:
-  contents: write
+# Deny by default. Only the publish job is granted contents: write, and the
+# publish job runs no service code. The lab job that runs the service declares
+# no permissions at all and never checks the repository out, so no repository
+# token reaches its steps or the service it starts.
+permissions: {}
 
 jobs:
-  qualify:
-    name: hosted-ubuntu-host-qualification
+  lab:
+    name: lab-service-unprivileged-no-token
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
+    permissions: {}
     steps:
-      - uses: actions/checkout@v4
-
-      - name: 01 environment identity
+      - name: 01 job identity and token inventory
         run: |
           set +e
           set +o pipefail
-          mkdir -p evidence
-          echo "hostname=$(hostname) run=$GITHUB_RUN_ID" > /tmp/aitrack-marker
+          mkdir -p "$RUNNER_TEMP/evidence"
           {
             echo "run_id=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT job=$GITHUB_JOB"
             echo "date_utc=$(date -u +%FT%TZ)"
+            echo "hostname=$(hostname)"
+            echo "runner user: $(id)"
             echo
-            echo "=== uname -a ==="
-            uname -a
-            echo "=== os-release ==="
-            cat /etc/os-release
+            echo "=== this job's declared permissions, read back from the running definition ==="
+            curl -sS -m 20 "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/.github/workflows/qualify.yml" -o /tmp/wf.yml
+            echo "workflow bytes: $(wc -c < /tmp/wf.yml)"
+            grep -n -A3 -E '^permissions:|^    permissions:' /tmp/wf.yml
+            echo
+            echo "=== token-shaped variables in the JOB environment ==="
+            env | grep -iE '(^|_)(TOKEN|SECRET|PASSWORD|CREDENTIAL)' | sed 's/=.*/=<value hidden>/' | sort
+            echo "token-shaped variable count: $(env | grep -icE '(^|_)(TOKEN|SECRET|PASSWORD|CREDENTIAL)')"
+            if [ -n "${GITHUB_TOKEN:-}" ]; then echo "GITHUB_TOKEN: PRESENT"; else echo "GITHUB_TOKEN: not present in the job environment"; fi
+            echo
+            echo "=== can the job's runtime token act on the repository API? ==="
+            code=$(curl -s -o /tmp/rt.json -w '%{http_code}' -m 20 -H "Authorization: Bearer ${ACTIONS_RUNTIME_TOKEN:-none}" https://api.github.com/repos/${GITHUB_REPOSITORY})
+            echo "api.github.com with ACTIONS_RUNTIME_TOKEN -> http=$code"
+            head -c 200 /tmp/rt.json; echo
+            echo
+            echo "=== git credential configuration visible to the job ==="
+            git config --system --list --show-origin 2>&1 | head -5
+            git config --global --list --show-origin 2>&1 | head -5
+            ls -la "$HOME/.git-credentials" 2>&1
+            echo
+            echo "=== repository checkout present in this job? ==="
+            ls -la "$GITHUB_WORKSPACE" 2>&1
+          } > "$RUNNER_TEMP/evidence/01-job-identity.txt" 2>&1
+          cat "$RUNNER_TEMP/evidence/01-job-identity.txt"
+
+      - name: 02 create the unprivileged service user
+        run: |
+          set +e
+          set +o pipefail
+          {
+            echo "=== useradd aitrack: system account, no login shell, own group, no sudo ==="
+            sudo useradd --create-home --shell /usr/sbin/nologin --user-group aitrack 2>&1; echo "useradd exit=$?"
             echo "=== identity ==="
-            id
-            echo "whoami: $(whoami)"
-            echo "home: $HOME"
-            echo "hostname: $(hostname)"
-            echo "hostname_file: $(cat /etc/hostname)"
-            echo "uptime: $(uptime -p 2>/dev/null || uptime)"
+            id aitrack 2>&1
+            getent passwd aitrack
+            echo "groups: $(groups aitrack 2>&1)"
             echo
-            echo "=== /proc/1/comm ==="
-            cat /proc/1/comm
-            echo "=== /proc/1/cmdline ==="
-            tr '\0' ' ' < /proc/1/cmdline; echo
-            echo "=== /proc/1/exe ==="
-            ls -l /proc/1/exe
-            echo "=== /proc/1/status (head) ==="
-            head -12 /proc/1/status
-            echo "=== /proc/1/cgroup ==="
-            cat /proc/1/cgroup
-            echo "=== /proc/self/cgroup ==="
-            cat /proc/self/cgroup
-            echo "=== /proc/self/mountinfo (first 8) ==="
-            head -8 /proc/self/mountinfo
+            echo "=== can aitrack use sudo? (expected: no) ==="
+            sudo -u aitrack -H sudo -n true 2>&1; echo "sudo -n true as aitrack exit=$?"
+            sudo -u aitrack -H sudo -n -l 2>&1 | head -3; echo "sudo -n -l as aitrack exit=$?"
             echo
-            echo "=== /.dockerenv ==="
-            ls -l /.dockerenv 2>&1
-            echo "=== /run/.containerenv ==="
-            ls -l /run/.containerenv 2>&1
-            echo "=== /run/systemd/system ==="
-            ls -ld /run/systemd/system 2>&1
-            echo
-            echo "=== dmi and hypervisor hints ==="
-            for f in sys_vendor product_name product_version board_vendor bios_vendor chassis_vendor; do
-              printf 'dmi/%s: ' "$f"; cat "/sys/class/dmi/id/$f" 2>&1
-            done
-            echo "cpu hypervisor flag: $(grep -m1 -o hypervisor /proc/cpuinfo || echo none)"
-            echo "=== lscpu extract ==="
-            lscpu | grep -Ei 'architecture|hypervisor|model name|cpu\(s\)|virtualization'
-            echo "=== systemd-detect-virt ==="
-            systemd-detect-virt 2>&1; echo "exit=$?"
-            echo "=== /proc/version ==="
-            cat /proc/version
-            echo "=== mounts (first 12) ==="
-            mount | head -12
-            echo
-            echo "=== runner env ==="
-            env | grep -E '^(RUNNER_|GITHUB_ACTIONS|GITHUB_WORKSPACE|ImageOS|ImageVersion|CI)=' | sort
-          } > evidence/01-environment.txt 2>&1
-          cat evidence/01-environment.txt
+            echo "=== the runner user itself, for contrast ==="
+            sudo -n id 2>&1; echo "runner sudo exit=$?"
+          } > "$RUNNER_TEMP/evidence/02-service-user.txt" 2>&1
+          cat "$RUNNER_TEMP/evidence/02-service-user.txt"
 
-      - name: 02 systemd as PID 1
+      - name: 03 clone the service at a pinned commit as the service user
+        env:
+          SERVICE_REPO: https://github.com/zopair/ai-engineering-track.git
+          SERVICE_COMMIT: 2293f2f0f6fa522a1959464a5d14b5b0ecd88e46
+        run: |
+          set +e
+          set +o pipefail
+          sudo install -d -o aitrack -g aitrack /srv/lab
+          {
+            echo "pinned commit: $SERVICE_COMMIT"
+            echo "=== clone as aitrack ==="
+            sudo -u aitrack -H git clone --quiet "$SERVICE_REPO" /srv/lab/service 2>&1; echo "clone exit=$?"
+            echo "=== check out the pinned commit (never a moving ref) ==="
+            sudo -u aitrack -H git -C /srv/lab/service checkout --quiet "$SERVICE_COMMIT" 2>&1; echo "checkout exit=$?"
+            head_sha=$(sudo -u aitrack -H git -C /srv/lab/service rev-parse HEAD)
+            echo "observed HEAD : $head_sha"
+            echo "expected pin  : $SERVICE_COMMIT"
+            sudo -u aitrack -H git -C /srv/lab/service log -1 --format='%H %ci %s'
+            echo
+            echo "=== the clone's git config (must carry no credential) ==="
+            sudo -u aitrack -H git -C /srv/lab/service config --list --show-origin 2>&1
+            echo "credential helper configured: $(sudo -u aitrack -H git -C /srv/lab/service config --get credential.helper || echo none)"
+            echo "http extraheader entries: $(sudo -u aitrack -H git -C /srv/lab/service config --get-all http.https://github.com/.extraheader | wc -l)"
+            echo
+            if [ "$head_sha" = "$SERVICE_COMMIT" ]; then echo "PIN OK: HEAD equals the pinned commit"; else echo "PIN MISMATCH: refusing to continue"; fi
+          } > "$RUNNER_TEMP/evidence/03-pinned-service.txt" 2>&1
+          cat "$RUNNER_TEMP/evidence/03-pinned-service.txt"
+          grep -q "PIN OK" "$RUNNER_TEMP/evidence/03-pinned-service.txt" || exit 1
+
+      - name: 04 install dependencies as the service user
         run: |
           set +e
           set +o pipefail
           {
-            echo "=== command -v systemctl ==="
-            command -v systemctl || echo "systemctl not found"
-            echo "=== systemctl --version ==="
-            systemctl --version 2>&1 | head -3
-            echo
-            echo "=== systemctl is-system-running ==="
-            systemctl is-system-running 2>&1; echo "exit=$?"
-            echo
-            echo "=== systemctl list-units --type=service ==="
-            systemctl list-units --type=service --no-pager 2>&1 | head -20; echo "exit=$?"
-            echo
-            echo "=== systemctl status dbus ==="
-            systemctl status dbus --no-pager 2>&1 | head -8; echo "exit=$?"
-            echo
-            echo "=== system bus socket ==="
-            ls -l /run/dbus/system_bus_socket 2>&1
-            echo "=== busctl list ==="
-            busctl list 2>&1 | head -5; echo "exit=$?"
-            echo "=== dbus-send ping ==="
-            dbus-send --system --print-reply --dest=org.freedesktop.DBus / org.freedesktop.DBus.ListNames 2>&1 | head -4; echo "exit=$?"
-            echo
-            echo "=== systemctl --user is-system-running ==="
-            XDG_RUNTIME_DIR="/run/user/$(id -u)" systemctl --user is-system-running 2>&1; echo "exit=$?"
-            echo
-            echo "=== ps -p 1 ==="
-            ps -p 1 -o pid,ppid,user,comm,args
-            echo "=== process table head ==="
-            ps -eo pid,ppid,comm --sort=pid | head -12
-            echo "=== journalctl ==="
-            journalctl -n 3 --no-pager 2>&1 | head -6; echo "exit=$?"
-          } > evidence/02-systemd.txt 2>&1
-          cat evidence/02-systemd.txt
-
-      - name: 03 sudo and privilege boundary
-        run: |
-          set +e
-          set +o pipefail
-          {
-            echo "=== sudo -n true ==="
-            sudo -n true 2>&1; echo "exit=$?"
-            echo "=== sudo -n id ==="
-            sudo -n id 2>&1; echo "exit=$?"
-            echo "=== sudo -n -l ==="
-            sudo -n -l 2>&1 | head -20; echo "exit=$?"
-            echo "=== write outside home ==="
-            sudo -n sh -c 'echo ok > /usr/local/bin/_probe' 2>&1; echo "exit=$?"
-            sudo -n rm -f /usr/local/bin/_probe 2>/dev/null
-            echo "=== systemctl start via sudo ==="
-            sudo -n systemctl start definitely-not-a-unit 2>&1; echo "exit=$?"
-            echo "=== copy a unit into /etc/systemd/system ==="
-            sudo -n cp /etc/hostname /etc/systemd/system/_probe.service 2>&1; echo "exit=$?"
-            sudo -n rm -f /etc/systemd/system/_probe.service 2>/dev/null
-            echo "=== apt available as root ==="
-            sudo -n apt-get --version 2>&1 | head -1; echo "exit=$?"
-          } > evidence/03-sudo.txt 2>&1
-          cat evidence/03-sudo.txt
-
-      - name: 04 clone the real service and install dependencies
-        run: |
-          set +e
-          set +o pipefail
-          {
-            echo "=== clone zopair/ai-engineering-track ==="
-            git clone --depth 1 https://github.com/zopair/ai-engineering-track.git service 2>&1; echo "clone exit=$?"
-            ( cd service && echo "commit: $(git rev-parse HEAD)" && git log -1 --format='%H %ci %s' )
-            echo "=== venv ==="
-            python3 -m venv venv 2>&1; echo "venv exit=$?"
-            ./venv/bin/pip install -q -r service/requirements.txt > /tmp/pip.log 2>&1; echo "pip exit=$?"
+            echo "=== venv as aitrack ==="
+            sudo -u aitrack -H python3 -m venv /srv/lab/venv 2>&1; echo "venv exit=$?"
+            echo "=== pip install as aitrack ==="
+            sudo -u aitrack -H /srv/lab/venv/bin/pip install -q -r /srv/lab/service/requirements.txt > /tmp/pip.log 2>&1; echo "pip exit=$?"
             tail -3 /tmp/pip.log
-            ./venv/bin/python -c "import sys, fastapi, uvicorn; print('python', sys.version.split()[0]); print('fastapi', fastapi.__version__); print('uvicorn', uvicorn.__version__)"
-          } > evidence/04-service-setup.txt 2>&1
-          cat evidence/04-service-setup.txt
+            sudo -u aitrack -H /srv/lab/venv/bin/python -c "import sys, fastapi, uvicorn; print('python', sys.version.split()[0]); print('fastapi', fastapi.__version__); print('uvicorn', uvicorn.__version__)"
+            echo
+            echo "=== ownership of the service tree ==="
+            stat -c '%U:%G %a %n' /srv/lab /srv/lab/service /srv/lab/venv
+          } > "$RUNNER_TEMP/evidence/04-dependencies.txt" 2>&1
+          cat "$RUNNER_TEMP/evidence/04-dependencies.txt"
 
-      - name: 05 run the service as a systemd unit
+      - name: 05 run the service as the unprivileged user under systemd
         run: |
           set +e
           set +o pipefail
-          WS="$GITHUB_WORKSPACE"
-          {
-            echo "=== write unit file ==="
-            cat > /tmp/aitrack.service <<UNIT
+          sudo tee /etc/systemd/system/aitrack.service > /dev/null <<'UNIT'
           [Unit]
-          Description=aitrack FastAPI service (qualification)
+          Description=aitrack FastAPI service (qualification, unprivileged)
           After=network.target
 
           [Service]
           Type=simple
-          WorkingDirectory=$WS/service
-          ExecStart=$WS/venv/bin/uvicorn aitrack.service:app --host 127.0.0.1 --port 8000
+          User=aitrack
+          Group=aitrack
+          WorkingDirectory=/srv/lab/service
+          ExecStart=/srv/lab/venv/bin/uvicorn aitrack.service:app --host 127.0.0.1 --port 8000
           Restart=no
+          NoNewPrivileges=yes
+          PrivateTmp=yes
+          ProtectSystem=strict
+          ProtectHome=yes
+          ReadWritePaths=/srv/lab
 
           [Install]
           WantedBy=multi-user.target
           UNIT
-            echo "unit lines: $(wc -l < /tmp/aitrack.service)"
-            sudo -n cp /tmp/aitrack.service /etc/systemd/system/aitrack.service 2>&1; echo "cp exit=$?"
-            echo "=== systemctl daemon-reload ==="
-            sudo -n systemctl daemon-reload 2>&1; echo "exit=$?"
-            echo "=== systemctl start aitrack.service ==="
-            sudo -n systemctl start aitrack.service 2>&1; echo "exit=$?"
-            echo "=== systemctl is-active ==="
-            sudo -n systemctl is-active aitrack.service 2>&1; echo "exit=$?"
+          {
+            echo "=== the unit file as installed ==="
+            cat /etc/systemd/system/aitrack.service
+            echo
+            echo "=== daemon-reload and start ==="
+            sudo systemctl daemon-reload 2>&1; echo "daemon-reload exit=$?"
+            sudo systemctl start aitrack.service 2>&1; echo "start exit=$?"
+            echo "is-active: $(sudo systemctl is-active aitrack.service 2>&1) exit=$?"
+            echo
+            echo "=== who owns the process ==="
+            main_pid=$(sudo systemctl show aitrack -p MainPID --value)
+            echo "MainPID: $main_pid"
+            sudo systemctl show aitrack -p User -p Group -p NoNewPrivileges -p ProtectSystem -p PrivateTmp 2>&1
+            ps -o pid,user,group,args -p "$main_pid" 2>&1
+            sudo grep -E '^(Uid|Gid|Groups):' "/proc/$main_pid/status" 2>&1
+            echo "expected service uid: $(id -u aitrack)"
+            echo
             echo "=== wait up to 30s for /health through the unit ==="
             for i in $(seq 1 30); do
               code=$(curl -s -o /tmp/h.txt -w '%{http_code}' -m 2 http://127.0.0.1:8000/health 2>/dev/null)
               if [ "$code" = "200" ]; then echo "healthy after ${i}s"; break; fi
               sleep 1
             done
-            echo "=== /health response through the systemd unit ==="
             curl -sS -m 3 -w '\nhttp_code=%{http_code}\n' http://127.0.0.1:8000/health
             echo "=== listener owner ==="
-            sudo -n ss -ltnp 2>/dev/null | grep ':8000'
+            sudo ss -ltnp 2>/dev/null | grep ':8000'
+            echo
             echo "=== systemctl status ==="
-            sudo -n systemctl status aitrack.service --no-pager 2>&1 | head -14
+            sudo systemctl status aitrack.service --no-pager 2>&1 | head -14
             echo "=== journalctl -u aitrack.service ==="
-            sudo -n journalctl -u aitrack.service -n 6 --no-pager 2>&1
-            echo
-            echo "=== stop the unit so the next step has a free port ==="
-            sudo -n systemctl stop aitrack.service 2>&1; echo "stop exit=$?"
-            sudo -n systemctl is-active aitrack.service 2>&1; echo "is-active exit=$?"
-            echo "port 8000 after stop: $(ss -ltn 2>/dev/null | grep -c ':8000')"
-          } > evidence/05-systemd-unit-attempt.txt 2>&1
-          cat evidence/05-systemd-unit-attempt.txt
+            sudo journalctl -u aitrack.service -n 6 --no-pager 2>&1
+          } > "$RUNNER_TEMP/evidence/05-unprivileged-service.txt" 2>&1
+          cat "$RUNNER_TEMP/evidence/05-unprivileged-service.txt"
 
-      - name: 06 plain process plus independent monitor
+      - name: 06 what the service user and the service process can and cannot reach
         run: |
           set +e
           set +o pipefail
-          WS="$GITHUB_WORKSPACE"
-          mkdir -p monitor
-          cat > monitor/health_monitor.sh <<'MON'
-          #!/usr/bin/env bash
-          # Independent health monitor: separate process, knows only the URL.
-          # It does not import, call or share any code with the service.
-          URL="${1:-http://127.0.0.1:8000/health}"
-          INTERVAL="${2:-2}"
-          COUNT="${3:-20}"
-          OUT="${4:-monitor/monitor.log}"
-          : > "$OUT"
-          for i in $(seq 1 "$COUNT"); do
-            ts=$(date -u +%H:%M:%SZ)
-            code=$(curl -s -o /tmp/mon.body -w '%{http_code}' --max-time 2 "$URL" 2>/dev/null)
-            body=$(tr -d '\n' < /tmp/mon.body 2>/dev/null | cut -c1-120)
-            echo "$ts check=$i http=$code body=$body" >> "$OUT"
-            sleep "$INTERVAL"
-          done
-          MON
-          chmod +x monitor/health_monitor.sh
+          main_pid=$(sudo systemctl show aitrack -p MainPID --value)
           {
-            echo "port 8000 listeners before start: $(ss -ltn 2>/dev/null | grep -c ':8000')"
-            echo "=== start service as a plain background process ==="
-            cd "$WS/service"
-            nohup "$WS/venv/bin/uvicorn" aitrack.service:app --host 127.0.0.1 --port 8000 > "$WS/service.log" 2>&1 &
-            SVC=$!
-            echo "$SVC" > "$WS/service.pid"
-            echo "uvicorn pid=$SVC"
-            cd "$WS"
-            for i in $(seq 1 30); do
-              if curl -fsS -m 2 http://127.0.0.1:8000/health > /dev/null 2>&1; then echo "healthy after ${i}s"; break; fi
-              sleep 1
+            echo "=== the service process environment (from /proc/$main_pid/environ, read as aitrack) ==="
+            sudo -u aitrack -H cat "/proc/$main_pid/environ" | tr '\0' '\n' | sort
+            echo
+            echo "token-shaped entries in the service environment: $(sudo -u aitrack -H cat "/proc/$main_pid/environ" | tr '\0' '\n' | grep -icE '(^|_)(TOKEN|SECRET|PASSWORD|CREDENTIAL)')"
+            echo "GITHUB_TOKEN in the service environment: $(sudo -u aitrack -H cat "/proc/$main_pid/environ" | tr '\0' '\n' | grep -c '^GITHUB_TOKEN=')"
+            echo "ACTIONS_RUNTIME_TOKEN in the service environment: $(sudo -u aitrack -H cat "/proc/$main_pid/environ" | tr '\0' '\n' | grep -c '^ACTIONS_RUNTIME_TOKEN=')"
+            echo "systemd Environment= for the unit: [$(sudo systemctl show aitrack -p Environment --value)]"
+            echo
+            echo "=== the service user's own shell environment ==="
+            sudo -u aitrack -H env | sort
+            echo
+            echo "=== credential files reachable from the service user's side ==="
+            for p in /home/aitrack/.git-credentials /home/aitrack/.netrc /etc/gitconfig "$HOME/.git-credentials" "$GITHUB_WORKSPACE/.git/config" /home/runner/.config/gh/hosts.yml; do
+              printf '%s: ' "$p"; sudo -u aitrack -H test -r "$p" && echo "READABLE" || echo "not readable or absent"
             done
-            echo "process alive after start: $(kill -0 "$SVC" 2>/dev/null && echo yes || echo no)"
-            echo "=== /health response (plain process) ==="
-            curl -sS -m 3 -w '\nhttp_code=%{http_code}\n' http://127.0.0.1:8000/health
-            echo "=== listener owner ==="
-            ss -ltnp 2>/dev/null | grep ':8000'
-            echo "=== one real POST /rag ==="
-            curl -sS -m 10 -X POST http://127.0.0.1:8000/rag -H 'content-type: application/json' -d '{"query":"What is the standard warranty period?","k":2}' -w '\nhttp_code=%{http_code}\n' | head -c 600
             echo
-            echo "=== service log tail ==="
-            tail -3 "$WS/service.log"
+            echo "=== any GitHub-shaped token anywhere under the service tree ==="
+            sudo -u aitrack -H grep -RIlE '(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|GITHUB_TOKEN=|ACTIONS_RUNTIME_TOKEN=)' /srv/lab 2>/dev/null | head -5
+            echo "files matching a token pattern: $(sudo -u aitrack -H grep -RIlE '(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|GITHUB_TOKEN=|ACTIONS_RUNTIME_TOKEN=)' /srv/lab 2>/dev/null | wc -l)"
             echo
-            echo "=== independent monitor: run, kill the service, restart it ==="
-            ./monitor/health_monitor.sh http://127.0.0.1:8000/health 2 20 monitor/monitor.log &
-            MONPID=$!
-            sleep 8
-            echo "--- kill service pid $SVC at $(date -u +%H:%M:%SZ) ---"
-            kill "$SVC" 2>&1; echo "kill exit=$?"
-            sleep 3
-            echo "port 8000 listeners after kill: $(ss -ltn 2>/dev/null | grep -c ':8000')"
-            sleep 7
-            echo "--- restart service at $(date -u +%H:%M:%SZ) ---"
-            cd "$WS/service"
-            nohup "$WS/venv/bin/uvicorn" aitrack.service:app --host 127.0.0.1 --port 8000 > "$WS/service2.log" 2>&1 &
-            SVC2=$!
-            echo "second uvicorn pid=$SVC2"
-            cd "$WS"
-            wait "$MONPID"
+            echo "=== can the service user push to the repository? (dry run, no ref created) ==="
+            sudo -u aitrack -H env GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/bin/true git -C /srv/lab/service -c credential.helper= push --dry-run origin HEAD:refs/heads/lab-write-probe 2>&1; echo "push dry-run exit=$?"
             echo
-            echo "=== monitor log ==="
-            cat monitor/monitor.log
-            echo "=== second service log tail ==="
-            tail -2 "$WS/service2.log"
-            kill "$SVC2" 2>/dev/null
-          } > evidence/06-plain-process-and-monitor.txt 2>&1
-          cat evidence/06-plain-process-and-monitor.txt
+            echo "=== what the service user can do ==="
+            sudo -u aitrack -H sh -c 'echo write-ok > /srv/lab/write-probe && echo "write inside /srv/lab: OK" && rm -f /srv/lab/write-probe' 2>&1
+            sudo -u aitrack -H /srv/lab/venv/bin/python -c "print('run its own interpreter: OK')" 2>&1
+            sudo -u aitrack -H curl -sS -m 3 -o /dev/null -w 'call the service: http=%{http_code}\n' http://127.0.0.1:8000/health 2>&1
+            echo
+            echo "=== what the service user cannot do ==="
+            sudo -u aitrack -H sh -c 'echo x > /usr/local/bin/aitrack-probe' 2>&1; echo "write to /usr/local/bin exit=$?"
+            sudo -u aitrack -H cat /etc/shadow 2>&1 | head -1; echo "read /etc/shadow exit=$?"
+            sudo -u aitrack -H cat /etc/sudoers 2>&1 | head -1; echo "read /etc/sudoers exit=$?"
+            sudo -u aitrack -H systemctl stop aitrack.service 2>&1 | head -3; echo "stop the unit exit=$?"
+            sudo -u aitrack -H kill -0 1 2>&1; echo "signal PID 1 exit=$?"
+            sudo -u aitrack -H sh -c 'echo x > /etc/systemd/system/aitrack2.service' 2>&1; echo "write a unit file exit=$?"
+            echo "is the unit still active after those attempts: $(sudo systemctl is-active aitrack.service)"
+          } > "$RUNNER_TEMP/evidence/06-service-boundary.txt" 2>&1
+          cat "$RUNNER_TEMP/evidence/06-service-boundary.txt"
 
-      - name: 07 environment limits
-        run: |
-          set +e
-          set +o pipefail
-          {
-            echo "=== cpu ==="
-            nproc
-            lscpu | grep -E '^(CPU\(s\)|Model name|Thread|Core|Socket)'
-            echo "=== memory ==="
-            free -h
-            echo "=== disk ==="
-            df -h / "$GITHUB_WORKSPACE"
-            echo "=== ulimits ==="
-            ulimit -a
-            echo "=== load ==="
-            cat /proc/loadavg
-            echo "=== docker ==="
-            command -v docker || echo "no docker binary"
-            ls -l /var/run/docker.sock 2>&1
-            echo "=== outbound network ==="
-            curl -sS -o /dev/null -w 'api.github.com http=%{http_code}\n' -m 10 https://api.github.com/
-            echo "=== listening ports ==="
-            ss -ltn 2>/dev/null | head -10
-            echo "=== runner identity ==="
-            echo "RUNNER_NAME=$RUNNER_NAME RUNNER_OS=$RUNNER_OS RUNNER_ARCH=$RUNNER_ARCH RUNNER_ENVIRONMENT=$RUNNER_ENVIRONMENT"
-            echo "ImageOS=$ImageOS ImageVersion=$ImageVersion"
-            echo "GITHUB_WORKFLOW=$GITHUB_WORKFLOW GITHUB_RUN_ID=$GITHUB_RUN_ID GITHUB_RUN_ATTEMPT=$GITHUB_RUN_ATTEMPT"
-          } > evidence/07-limits.txt 2>&1
-          cat evidence/07-limits.txt
-
-      - name: 08 publish evidence to the repository
+      - name: 07 stop the service and clean up this job
         if: always()
         run: |
           set +e
-          git config user.name "qualification-runner"
-          git config user.email "actions@users.noreply.github.com"
-          ls -la evidence
-          git add evidence
-          git commit -m "evidence: qualification run $GITHUB_RUN_ID" 2>&1 | tail -3
-          git push 2>&1 | tail -5
+          {
+            sudo systemctl stop aitrack.service 2>&1; echo "stop exit=$?"
+            sudo systemctl is-active aitrack.service 2>&1; echo "is-active exit=$?"
+            echo "listeners on 8000 after stop: $(ss -ltn 2>/dev/null | grep -c ':8000')"
+            sudo systemctl disable aitrack.service 2>&1 | tail -1
+            sudo rm -f /etc/systemd/system/aitrack.service
+            sudo systemctl daemon-reload 2>&1
+            echo "unit file present after cleanup: $(ls /etc/systemd/system/aitrack.service 2>/dev/null | wc -l)"
+          } > "$RUNNER_TEMP/evidence/07-cleanup.txt" 2>&1
+          cat "$RUNNER_TEMP/evidence/07-cleanup.txt"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidence-lab
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: error
 
   persistence:
-    name: state-after-the-job
-    needs: qualify
+    name: state-after-the-lab-job
+    needs: lab
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
     steps:
-      - uses: actions/checkout@v4
-
-      - name: 09 check for state left behind by the previous job
+      - name: 08 check for state left behind by the lab job
         run: |
           set +e
           set +o pipefail
-          mkdir -p evidence
+          mkdir -p "$RUNNER_TEMP/evidence"
           {
-            echo "this job hostname: $(hostname)"
-            echo "=== marker file written by the first job ==="
-            ls -l /tmp/aitrack-marker 2>&1
-            echo "=== service.pid from the first job ==="
-            ls -l "$GITHUB_WORKSPACE/service.pid" 2>&1
+            echo "run_id=$GITHUB_RUN_ID job=$GITHUB_JOB date_utc=$(date -u +%FT%TZ)"
+            echo "this job's hostname: $(hostname)"
+            echo "this job's user: $(id)"
+            echo "GITHUB_TOKEN in this job environment: $(if [ -n "${GITHUB_TOKEN:-}" ]; then echo PRESENT; else echo absent; fi)"
+            echo
+            echo "=== service user from the lab job ==="
+            id aitrack 2>&1; echo "id exit=$?"
+            echo "=== /srv/lab from the lab job ==="
+            ls -la /srv/lab 2>&1; echo "ls exit=$?"
+            echo "=== unit file from the lab job ==="
+            ls -l /etc/systemd/system/aitrack.service 2>&1
             echo "=== listener on port 8000 ==="
             ss -ltn 2>/dev/null | grep ':8000' || echo "no listener on 8000"
             echo "=== uvicorn processes ==="
             pgrep -af uvicorn || echo "none"
-            echo "=== workspace contents ==="
+            echo "=== workspace ==="
             ls -a "$GITHUB_WORKSPACE"
-          } > evidence/09-state-after-job.txt 2>&1
-          cat evidence/09-state-after-job.txt
-          git config user.name "qualification-runner"
+          } > "$RUNNER_TEMP/evidence/08-state-after-job.txt" 2>&1
+          cat "$RUNNER_TEMP/evidence/08-state-after-job.txt"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidence-persistence
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: error
+
+  publish:
+    name: publish-evidence-no-service-code
+    needs: [lab, persistence]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: evidence-lab
+          path: evidence/phase1
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: evidence-persistence
+          path: evidence/phase1
+
+      - name: 09 prove this job runs no service code, then commit the evidence
+        run: |
+          set +e
+          set +o pipefail
+          {
+            echo "run_id=$GITHUB_RUN_ID job=$GITHUB_JOB date_utc=$(date -u +%FT%TZ)"
+            echo "this job's hostname: $(hostname)"
+            echo "this job's declared permission: contents: write (this job only)"
+            echo
+            echo "=== service user present here? (expected: absent) ==="
+            id aitrack 2>&1; echo "id exit=$?"
+            echo "=== service tree present here? (expected: absent) ==="
+            ls -la /srv/lab 2>&1; echo "ls exit=$?"
+            echo "=== unit present here? (expected: absent) ==="
+            ls -l /etc/systemd/system/aitrack.service 2>&1
+            echo "=== uvicorn or aitrack processes here (expected: none) ==="
+            pgrep -af 'uvicorn|aitrack' || echo "none"
+            echo "=== listener on 8000 (expected: none) ==="
+            ss -ltn 2>/dev/null | grep ':8000' || echo "no listener on 8000"
+            echo
+            echo "=== what this job did: downloaded the lab artifacts and committed them ==="
+            ls -la evidence/phase1
+            echo "=== the credential this job holds (presence only, no value) ==="
+            echo "http extraheader entries in this checkout: $(git config --get-all http.https://github.com/.extraheader | wc -l)"
+            echo "GITHUB_TOKEN length: ${#GITHUB_TOKEN}"
+          } > evidence/phase1/09-publish-job.txt 2>&1
+          cat evidence/phase1/09-publish-job.txt
+          git config user.name "qualification-evidence"
           git config user.email "actions@users.noreply.github.com"
-          git add evidence
-          git commit -m "evidence: post-job state check" 2>&1 | tail -3
+          git add evidence/phase1
+          git commit -m "evidence: phase 1 privilege separation, run $GITHUB_RUN_ID" 2>&1 | tail -3 || echo "nothing new to commit"
           git pull --rebase 2>&1 | tail -2
           git push 2>&1 | tail -3
           echo "push exit=$?"
+          echo "published commit: $(git rev-parse HEAD)"
